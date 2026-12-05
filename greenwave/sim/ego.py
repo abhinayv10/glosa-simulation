@@ -62,6 +62,9 @@ class DriverModel:
     bias_sd_kmh: each driver has a persistent offset ~ N(0, sd) from the speed they intend.
     reaction_s: delay before a changed advice is acted upon.
     noisy: imperfect speed keeping (SUMO Krauss dawdling, sigma=0.5).
+
+    The same model drives unadvised cars too (fair baseline, review fix F3): such a driver behaves as if the
+    advice were always "drive at the limit", with the same personal bias and speed keeping.
     """
     compliance: float = 1.0
     bias_sd_kmh: float = 0.0
@@ -71,6 +74,16 @@ class DriverModel:
     @property
     def vtype(self) -> str:
         return "ego_noisy" if self.noisy else "ego"
+
+    def applied_speed(self, v_lim: float, target: float, bias: float) -> float:
+        """Speed the driver actually sets for an advised `target` (m/s): part of the slow-down, plus the
+        personal bias, never above the limit and never below 3 m/s. An unadvised driver has target = v_lim."""
+        return min(max(v_lim - self.compliance * (v_lim - target) + bias, 3.0), v_lim)
+
+    def bias(self, seed: int, depart: float) -> float:
+        """Personal speed offset (m/s) of the driver in this departure slot. Keyed by seed and departure, not
+        vehicle id, so the advised and unadvised runs of a pair have the same driver."""
+        return random.Random(f"{seed}-{depart}").gauss(0, self.bias_sd_kmh) * KMH
 
 
 PERFECT = DriverModel()
@@ -115,6 +128,7 @@ class TripLog:
             "stops": stops, "near_stops": count_events(self.v, CRAWL_SPEED, CRAWL_RESUME_SPEED),
             "wait": wait, "fuel_g": self.fuel_mg / 1000, "elec_wh": self.elec_wh,
             "replans": len(self.advice), "advice_changes": changes,
+            "lost_alignment": sum(1 for a in self.advice if a.reason.startswith("lost alignment")),
         }
 
 
@@ -167,11 +181,11 @@ def run_corridor(sc: Scenario, cfg_path: Path, egos: list[EgoSpec], forecaster: 
         ctrls = {e.id: AdvisoryController(stop_lines, forecaster, band_cfg, veh, weights, queue,
                                           powertrain if energy_aware else None)
                  for e in egos if e.advised}
-        bias = {e.id: random.Random(f"{seed}-{e.id}").gauss(0, driver.bias_sd_kmh) * KMH for e in egos}
+        bias = {e.id: driver.bias(seed, e.depart) for e in egos}
         pending_speed: dict[str, list[tuple[float, float]]] = {e.id: [] for e in egos}
         last_target: dict[str, float] = {}
         for e in egos:
-            vtype = driver.vtype if e.advised else "ego"
+            vtype = driver.vtype
             if powertrain.kind == "ev":
                 vtype = vtype.replace("ego", "ego_ev", 1)
             traci.vehicle.add(e.id, "ego_route", typeID=vtype,
@@ -198,12 +212,14 @@ def run_corridor(sc: Scenario, cfg_path: Path, egos: list[EgoSpec], forecaster: 
                 if powertrain.kind == "ev":
                     log.elec_wh += traci.vehicle.getElectricityConsumption(vid) * dt   # Wh/s * s
                 if vid not in ctrls:
+                    if bias[vid] and vid not in last_target:          # unadvised: the driver's own speed
+                        traci.vehicle.setMaxSpeed(vid, driver.applied_speed(v_lim, v_lim, bias[vid]))
+                        last_target[vid] = v_lim
                     continue
                 if t >= next_tick[vid]:
                     target = ctrls[vid].tick(t, x, v)
                     if target != last_target.get(vid):
-                        applied = v_lim - driver.compliance * (v_lim - target) + bias[vid]
-                        applied = min(max(applied, 3.0), v_lim)
+                        applied = driver.applied_speed(v_lim, target, bias[vid])
                         pending_speed[vid].append((t + driver.reaction_s, applied))
                         last_target[vid] = target
                     next_tick[vid] = t + control_interval

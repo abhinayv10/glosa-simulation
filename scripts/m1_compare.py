@@ -18,6 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from greenwave.manifest import write_manifest  # noqa: E402
 from greenwave.scenario import load_scenario  # noqa: E402
 from greenwave.signals.fixed_time import FixedTimeForecaster  # noqa: E402
 from greenwave.sim import corridor  # noqa: E402
@@ -58,6 +59,9 @@ def main(scenario_path: Path) -> None:
     adv = df[df.advised]
     print(f"\nadvised: replans/trip {adv.replans.mean():.1f}, advice changes/trip {adv.advice_changes.mean():.1f}")
     (res_dir / "summary.json").write_text(summary.round(3).to_json(indent=2))
+    write_manifest(res_dir, ROOT, __file__, {"evaluation": 1},
+                   {"scenario": Path(scenario_path).name, "departures": departs, "forecaster": "fixed-time plan",
+                    "profile": "balanced", "queue_model": False})
 
 
 if __name__ == "__main__":

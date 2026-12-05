@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from greenwave.analysis import broken_promises, forecast_quality  # noqa: E402
+from greenwave.manifest import write_manifest  # noqa: E402
 from greenwave.scenario import load_scenario  # noqa: E402
 from greenwave.signals.actuated import ActuatedForecaster  # noqa: E402
 from greenwave.signals.fixed_time import FixedTimeForecaster  # noqa: E402
@@ -162,6 +163,9 @@ def main():
     df.to_csv(OUT / "trips.csv", index=False)
     summary.to_csv(OUT / "summary.csv")
     (OUT / "forecast_quality.json").write_text(json.dumps(fq, indent=2))
+    write_manifest(OUT, ROOT, __file__, {"history": HIST_SEED, "evaluation": EVAL_SEED},
+                   {"scenarios": ["corridor_fixed.yaml", "corridor_actuated.yaml"], "probe_rates": RATES,
+                    "windows_s": WINDOWS_S, "trip_rates": TRIP_RATES, "departures": departure_times()})
 
 
 if __name__ == "__main__":

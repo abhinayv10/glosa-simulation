@@ -16,7 +16,7 @@ fq = pd.DataFrame(json.loads((RES / "forecast_quality.json").read_text())).T
 mode = theme_mode()
 
 METRICS = {"Stops per trip": ("stops", ".2f"), "Broken promises per trip": ("broken_promises", ".2f"),
-           "Trips with no stop (%)": ("zero_stop_pct", ".0f"), "Waiting at red (s)": ("wait_s", ".1f"),
+           "Trips with no stop (%)": ("zero_stop_pct", ".0f"), "Time stopped (s)": ("wait_s", ".1f"),
            "Travel time (s)": ("travel_s", ".1f"), "Fuel (g)": ("fuel_g", ".1f")}
 
 st.title("Robustness")

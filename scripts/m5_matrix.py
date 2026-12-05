@@ -20,7 +20,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from greenwave.evaluation import (REFERENCE, SCENARIOS, SWEEPS, demand_levels, matrix,  # noqa: E402
+from greenwave.manifest import write_manifest  # noqa: E402
+from greenwave.evaluation import (HIST_SEED, REFERENCE, SCENARIOS, SWEEPS, demand_levels, matrix,  # noqa: E402
                                   paired_effects, prepare, run_cell, vs_reference)
 
 OUT = ROOT / "results" / "m5"
@@ -59,7 +60,11 @@ def main():
             print(f"  [{i}/{len(todo)}] {key} ({dt:.0f}s)", flush=True)
     print(f"matrix done in {time.time() - t0:.0f}s", flush=True)
 
-    trips = pd.concat([pd.read_csv(CELLS / f"{c.key}.csv", dtype={"level": str}) for c in cells], ignore_index=True)
+    # live_state comes from the cell's configuration (cells cached before the dial existed lack the column);
+    # lost_alignment exists only for cells simulated after it was added and is left empty for older ones.
+    # min_gap_prev_m (F4) likewise exists only for cells simulated after it was added.
+    trips = pd.concat([pd.read_csv(CELLS / f"{c.key}.csv", dtype={"level": str})
+                       .assign(live_state=c.live_state, subset=c.subset) for c in cells], ignore_index=True)
     trips.to_csv(OUT / "trips.csv", index=False)
     eff = paired_effects(trips)
     eff.round(4).to_csv(OUT / "effects.csv", index=False)
@@ -70,6 +75,11 @@ def main():
         "seeds": seeds, "reference": REFERENCE, "sweeps": SWEEPS, "cells": len(cells),
         "trips": len(trips), "trips_expected": sum(expected.values()), "min_trips_per_cell": int(got.min()),
     }, indent=2))
+
+    write_manifest(OUT, ROOT, __file__, {"history": HIST_SEED, "evaluation": seeds},
+                   {"reference": REFERENCE, "sweeps": SWEEPS, "workers": args.workers, "cells": len(cells),
+                    "cells_simulated_this_run": len(todo), "cells_reused_from_cache": len(cells) - len(todo),
+                    "cache": "build/m5/cells (simulations from earlier runs; statistics recomputed now)"})
 
     pd.set_option("display.width", 220)
     show = eff[eff.metric.isin(["stops", "travel_time", "fuel_g", "broken_promises"])]

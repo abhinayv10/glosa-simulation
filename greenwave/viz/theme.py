@@ -19,6 +19,7 @@ TOKENS = {
 }
 # Status colours are mode-invariant and reserved for meaning (signal go / no-go), always labelled.
 STATUS_GOOD = "#0ca30c"
+STATUS_WARNING = "#fbb315"     # yellow light; under 3:1 on light, so always paired with a text label
 STATUS_CRITICAL = "#d03b3b"
 
 FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'

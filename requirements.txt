@@ -1,3 +1,5 @@
+# Exact versions that produced the saved results (each results folder's manifest records them too).
+
 # Simulation
 eclipse-sumo==1.28.0
 traci==1.28.0
@@ -5,15 +7,15 @@ libsumo==1.28.0
 sumolib==1.28.0
 
 # Core
-numpy
-pandas
-pyyaml
+numpy==2.5.4
+pandas==3.1.1
+PyYAML==6.0.3
 
 # Dashboard
-streamlit
-plotly
-pyarrow==23.*   # must match the libarrow libsumo is compiled against (ADR-0001)
+streamlit==1.67.0
+plotly==7.1.0
+pyarrow==23.0.1   # must match the libarrow libsumo is compiled against (ADR-0001)
 
 # Dev
-pytest
-kaleido        # static chart export (PNG) for reports
+pytest==9.2.0
+kaleido==1.5.0    # static chart export (PNG) for reports

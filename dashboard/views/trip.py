@@ -36,7 +36,7 @@ st.caption(f"Scenario **{sc.name}** · {len(sc.intersections)} fixed-time signal
 
 base, adv = df[~df.advised], df[df.advised]
 c = st.columns(4)
-for col, (m, label, f) in zip(c, [("stops", "Stops per trip", ".2f"), ("wait", "Waiting at red (s)", ".0f"),
+for col, (m, label, f) in zip(c, [("stops", "Stops per trip", ".2f"), ("wait", "Time stopped (s)", ".0f"),
                                   ("travel_time", "Travel time (s)", ".0f"), ("fuel_g", "Fuel (g)", ".0f")]):
     col.metric(label, f"{adv[m].mean():{f}}", pct(base[m].mean(), adv[m].mean()), delta_color="inverse")
 st.caption(f"Advised vs drive-at-limit, mean over {len(adv)} departures (one every 59 s, each at a different signal "

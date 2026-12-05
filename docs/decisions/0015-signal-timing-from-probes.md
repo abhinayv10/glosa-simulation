@@ -85,5 +85,5 @@ Actuated main-green start forecast 60 s ahead (MAE): controller logs 1.06 s; pro
   error and irregular reporting), a known intergreen, and timing that does not change during the observation
   window (time-of-day plans would need change-point detection). The queue model still comes from stop-line
   detectors (ADR-0010); probe-only queue estimation is not attempted.
-- Inference is fast (folding ~10⁴ samples × 4,000 candidate cycles in seconds), so re-estimating every few
+- Inference is fast (folding ~10⁴ samples at 2,281 candidate cycles (2,201 coarse + 80 fine) in seconds), so re-estimating every few
   minutes from a rolling window is practical.

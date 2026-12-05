@@ -24,9 +24,28 @@ def stop_events(log: TripLog, stop_lines: list[tuple[str, float]]) -> list[dict]
     return out
 
 
+def min_gaps(logs) -> dict[str, float]:
+    """For each test car, the smallest distance (m) to the test car that departed just before it in the same
+    run, over the time both were on the route (negative: it got ahead). NaN for the first car or no overlap.
+    Measures how much the test cars of one run meet each other (review fix F4)."""
+    order = sorted(logs.values(), key=lambda lg: lg.depart)
+    out = {order[0].id: float("nan")} if order else {}
+    for prev, cur in zip(order, order[1:]):
+        xp = dict(zip(prev.t, prev.x))
+        gaps = [xp[t] - x for t, x in zip(cur.t, cur.x) if t in xp]
+        out[cur.id] = float(min(gaps)) if gaps else float("nan")
+    return out
+
+
 def broken_promises(log: TripLog, stop_lines: list[tuple[str, float]]) -> int:
     """Stops at a signal the advice had planned as green: the failures that cost driver trust."""
     return sum(1 for s in stop_events(log, stop_lines) if s["planned_green"])
+
+
+def forecast_quality_by_lead(sc, fc_factory, truth, leads=(5.0, 10.0, 20.0, 30.0, 60.0), p=0.85) -> list[dict]:
+    """forecast_quality at several lead times. Live signal state can only matter for a green that is about to
+    start (short leads); a single 60 s lead cannot show it (ADR-0009 addendum)."""
+    return [dict(lead_s=lead, **forecast_quality(sc, fc_factory, truth, lead_s=lead, p=p)) for lead in leads]
 
 
 def forecast_quality(sc, fc_factory, truth, lead_s=60.0, p=0.85):

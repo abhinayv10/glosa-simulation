@@ -11,7 +11,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
-SUMO comes from PyPI (`eclipse-sumo`); no system install or `SUMO_HOME` needed.
+SUMO comes from PyPI (`eclipse-sumo`); no system install or `SUMO_HOME` needed. All dependency versions are pinned to
+the ones that produced the saved results.
 
 ## Build and run the synthetic corridor
 ```powershell
@@ -35,7 +36,9 @@ SUMO comes from PyPI (`eclipse-sumo`); no system install or `SUMO_HOME` needed.
 
 ## Run the M5 evaluation matrix
 ```powershell
-.\.venv\Scripts\python.exe scripts\m5_matrix.py --seeds 5 --workers 12   # 220 SUMO runs, ~13 min; resumes if stopped
+.\.venv\Scripts\python.exe scripts\m5_matrix.py --seeds 5 --workers 12   # 235 SUMO runs (220 took ~13 min); resumes if stopped
+.\.venv\Scripts\python.exe scripts\m5_independence.py --seeds 5       # do test cars interfere? 40 more runs, ~3 min
+.\.venv\Scripts\python.exe scripts\m5_heldout.py                      # held-out seeds 1001-1010 (ADR-0017), 70 runs, ~4 min
 ```
 
 ## Run the M1 experiment and dashboard
@@ -43,12 +46,17 @@ SUMO comes from PyPI (`eclipse-sumo`); no system install or `SUMO_HOME` needed.
 .\.venv\Scripts\python.exe scripts\m1_compare.py        # SUMO: 51 advised + 51 unadvised test vehicles
 .\.venv\Scripts\streamlit.exe run dashboard\app.py
 ```
-The dashboard has one page per question: evaluation matrix (M5), single trip (M1), robustness (M2),
-route choice & energy (M3), timing from probes (M4). It reads `results/`; run the matching script first.
+The dashboard has one page per question: evaluation matrix (M5), trip replay, single trip (M1),
+robustness (M2), route choice & energy (M3), timing from probes (M4). It reads `results/`; run the matching
+script first. **Trip replay** animates an advised car and a drive-at-the-limit car along the fixed-time
+corridor, with each light's state and countdown, from the trips recorded by `scripts/m2_robustness.py`
+(only the two test cars: background traffic and queues are not recorded).
 
 ## Results so far
 All results use 51 test departures, one every 59 s, so each meets the 90 s signal cycle at a different phase
 (ADR-0014; an earlier 60 s grid sampled only 3 phases and inflated the effects).
+Each `results/m*/` folder has a `manifest_<script>.json` per script: run date, git commit (and whether the
+working tree had uncommitted changes), command, Python and package versions, seeds and configuration.
 
 **M1 (fixed-time corridor, exact signal knowledge, 500 veh/h background):**
 
@@ -56,7 +64,7 @@ All results use 51 test departures, one every 59 s, so each meets the 90 s signa
 |---|---|---|---|
 | Stops / trip | 1.86 | 1.24 | −33% |
 | Near-stops / trip (< 10 km/h) | 2.24 | 1.39 | −38% |
-| Waiting at red (s) | 25.4 | 8.3 | −67% |
+| Time stopped (s) | 25.4 | 8.3 | −67% |
 | Travel time (s) | 334.6 | 349.0 | +4.3% |
 | Fuel (g, SUMO HBEFA) | 220.8 | 216.3 | −2.0% |
 
@@ -76,7 +84,8 @@ Fixed-time corridor:
 | Drive at limit | 1.86 | 2.24 | 0% | n/a | 25.4 | 334.6 | 220.8 |
 | Advised, exact plan (M1) | 1.24 | 1.39 | 12% | 0.27 | 8.3 | 349.0 | 216.3 |
 | + queue model | **0.57** | **0.90** | **65%** | **0.00** | 4.3 | 350.9 | 215.4 |
-| + queue, realistic driver | 0.98 | 1.18 | 33% | 0.00 | 10.6 | 355.9 | 208.3 |
+| + queue, realistic driver | 0.92 | 1.16 | 39% | 0.00 | 8.8 | 353.2 | 206.8 |
+| Drive at limit, realistic driver | 1.51 | 1.96 | 4% | n/a | 22.6 | 339.9 | 216.9 |
 
 Actuated corridor:
 
@@ -88,7 +97,8 @@ Actuated corridor:
 | Advised, history conditioned on cross demand | 0.27 | 0.37 | 78% | 1.3 | 322.8 | 204.0 |
 | + live signal state | 0.27 | 0.35 | 78% | 1.2 | 324.3 | 205.9 |
 | Advised, oracle (recorded truth) | 0.12 | 0.16 | 88% | 0.8 | 322.7 | 203.1 |
-| Demand-conditioned + live, realistic driver | 0.41 | 0.43 | 67% | 2.2 | 327.8 | 195.7 |
+| Demand-conditioned + live, realistic driver | 0.39 | 0.53 | 71% | 2.2 | 327.1 | 195.8 |
+| Drive at limit, realistic driver | 1.29 | 1.53 | 37% | 11.2 | 315.5 | 201.6 |
 
 On the actuated corridor, every advised condition avoids most stops; what better signal knowledge buys is
 **time**: the nominal plan is 14 s slower than history-based forecasts because it waits for green starts that
@@ -96,11 +106,17 @@ actuation brings forward.
 
 Near-stops count every drop below 10 km/h (stops included), so a crawl behind a queue counts too (ADR-0012).
 
+Compare a realistic-driver row with the realistic driver at the limit, not with the perfect one: the realistic
+driver's personal bias (capped at the limit) and imperfect speed keeping make it slower and more frugal on its
+own (fixed: 216.9 vs 220.8 g, 1.51 vs 1.86 stops). Both arms have the same drivers (ADR-0011 addendum).
+
 \*Stops at a signal the advice had planned as green (trust metric). All advised actuated conditions: 0.00.
 
 Forecasting the main-green start 60 s ahead (361 windows): nominal plan MAE 22.6 s; history 2.4 s (p90 8.5 s);
 **history conditioned on cross-street demand 1.06 s (p90 4.0 s)**; reliable start (p = 0.85) not too early in
-92% of windows.
+92% of windows. Live signal state does not change the 60 s figure (nothing has started yet that far ahead); it
+helps only close to the green: MAE 0.92 → 0.74 s at 5 s ahead, 0.94 → 0.87 s at 10 s, no change from 20 s
+(`results/m2/forecast_quality_by_lead.csv`). In trips it costs slightly: see the M5 note below and ADR-0009.
 
 **M3 (route choice and energy; ADR-0013):** route A is the fixed-time arterial (3.8 km, 50 km/h, 8 signals),
 route B a bypass (6.1 km, 70 km/h, 2 signals). Every option (route × {limit, eco, balanced, fastest} × fuel
@@ -173,14 +189,33 @@ samples. Folding them over candidate cycle lengths recovers the cycle, then each
 | Actuated | 1.50 → 0.26 (−83%) | +4.7% | −1.9% | 0 |
 
 - **The planning horizon of 4 is not the best; 3 is.** Stops 0.55 → 0.28 (fixed) and 0.26 → 0.18
-  (actuated) at the same travel time and fuel, and horizon 8 is worse still (0.89). The planner gives each candidate one constant speed through every signal in its horizon, so with a long horizon it
-  plans a stop to stay in sync with signals that it would re-plan for anyway. Default left at 4 for now
-  (M1–M4 report at 4); see the open item below.
+  (actuated) at about the same travel time (+0.1 s fixed, +1.0 s actuated) and fuel, and horizon 8 is worse still (0.89). The planner gives each candidate one constant speed through every signal in its horizon, so with a long horizon it
+  plans a stop to stay in sync with signals that it would re-plan for anyway. **Confirmed on 10 held-out
+  seeds** never used before, under a rule written down before the run (ADR-0017): stops −0.26 (fixed) / −0.10
+  (actuated), with small real costs (+0.4 g fuel fixed, +0.5 s actuated). The same held-out seeds reproduce
+  the headline effects (fixed −1.35 stops, actuated −1.23). Default left at 4 for now, because M1–M5 all report
+  at 4; see the open item below.
 - **Compliance matters most:** drivers who apply half the advised slow-down get ~40% of the benefit; a
   quarter gives almost nothing on the actuated corridor.
-- **The realistic driver** keeps −50% / −71% of stops and saves the most fuel (−6%), at +5.5% travel time.
+- **The realistic driver**, compared with the same drivers without advice: stops −38% (fixed) / −67%
+  (actuated), fuel −4.3% / −3.1%, travel time +4.5% / +3.8%. An earlier version compared it with a perfect
+  driver at the limit and reported −50% / −71% of stops and −6% fuel; about a third (fixed) to a half
+  (actuated) of that fuel saving was the driving style, not the advice.
 - **More traffic, less benefit:** stop reduction −88% → −46% (fixed) from 0.6× to 1.4× demand; fuel saving
-  fades to zero. p = 0.5 would give slightly fewer stops than 0.85 with no broken promises in simulation.
+  fades to zero. p = 0.5 would give slightly fewer stops than 0.85 with no broken promises in simulation
+  (−0.07 on development seeds, −0.09 held out); 0.85 stays until real forecasts show how well calibrated they are.
+- **Live signal state does not help here** (actuated): the same stops on all 255 paired trips, +1.2 s and
+  +1.7 g per trip. A light still red near arrival pushes the reliable green start later and the advice slows
+  the car, without avoiding any stop: lost-alignment re-plans rise from 0.09 to 0.68 per trip.
+  Not a bug; ADR-0009 addendum.
+
+**How sure are these numbers? (ADR-0016 addendum.)** The 51 test cars of a run do meet: 18–34% of consecutive
+pairs come within 100 m. Re-running with every other car (none within 100 m) changes no effect beyond its
+interval: stops by at most 0.09 per trip (of −1.24 to −1.34), travel time by at most 2.5 s (of +14 s), fuel by
+at most 1.1 g (of −3.9 to −6.4 g; the actuated fuel saving is the least certain). Every effect has two 95%
+intervals: a bootstrap over trips and a t-interval over the 5 seeds. A difference is called real only if both
+exclude zero. The headline effects pass both (e.g. fixed-time stops −1.34, trips −1.46 to −1.21, seeds −1.45
+to −1.22).
 
 ## Layout
 | Path | Role |
@@ -199,6 +234,7 @@ samples. Folding them over candidate cycle lengths recovers the cycle, then each
 | `greenwave/advisory.py` | Turns plans into advice, decides when to re-plan |
 | `greenwave/evaluation.py` | M5 evaluation matrix: cells, worker runner, paired effects with bootstrap CIs |
 | `greenwave/viz/` | Plotly charts (time-space, speed-vs-cost, sweeps, Pareto, condition bars, probe accuracy) |
+| `greenwave/viz/replay.py` | Animated trip replay: light states over time, recorded trips resampled for playback |
 | `dashboard/` | Streamlit app: `app.py` (navigation), `views/` (one page per milestone question) |
 | `scripts/` | Experiments |
 | `docs/decisions/` | Architecture Decision Records: why every major choice was made |
@@ -219,6 +255,8 @@ samples. Folding them over candidate cycle lengths recovers the cycle, then each
     (all to test on Lankershim in M6)
 - [x] **M5** Evaluation matrix + Streamlit dashboard (ADR-0016)
   - done: dashboard pages for M2–M4 (Robustness, Route choice & energy, Timing from probes)
-  - open: the horizon finding: set the default to 3 and re-run M1–M4, or make the planner re-plan-aware
-    (a speed per segment, chosen again at each signal); interactions between dials are not measured
+  - done: test-car independence and seed-level intervals (ADR-0016 addendum); horizon 3 confirmed on held-out
+    seeds (ADR-0017)
+  - open: apply horizon 3 as the default and re-run M1–M5, or make the planner re-plan-aware (a speed per
+    segment, chosen again at each signal); interactions between dials are not measured
 - [ ] **M6** L3: NGSIM Lankershim Blvd (ADR-0004)

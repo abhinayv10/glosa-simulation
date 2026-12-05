@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from greenwave.energy import EV, ICE  # noqa: E402
+from greenwave.manifest import write_manifest  # noqa: E402
 from greenwave.sim import network  # noqa: E402
 from greenwave.sim.sumo_env import binary  # noqa: E402
 
@@ -108,6 +109,8 @@ def main():
     for kind, r in val.items():
         print(f"{kind.upper()} per-trip model vs SUMO:", {k: round(v, 3) if isinstance(v, float) else v for k, v in r.items()})
     (OUT / "energy_calibration.json").write_text(json.dumps({"ice_fit": fit, "validation": val}, indent=2))
+    write_manifest(OUT, ROOT, __file__, {"fit": 7, "validation": 11},
+                   {"network": "two_route.yaml", "sim_end_s": 3000, "ice_reference": "HBEFA4 PC_petrol_Euro-4"})
 
 
 if __name__ == "__main__":

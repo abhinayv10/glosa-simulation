@@ -13,6 +13,7 @@ st.set_page_config(page_title="Green-Wave Advisory", layout="wide")
 nav = st.navigation({
     "Results": [
         st.Page("views/matrix.py", title="Evaluation matrix", icon=":material/grid_view:", default=True),
+        st.Page("views/replay.py", title="Trip replay", icon=":material/play_circle:"),
         st.Page("views/trip.py", title="Single trip", icon=":material/timeline:"),
         st.Page("views/robustness.py", title="Robustness", icon=":material/shield:"),
         st.Page("views/routes.py", title="Route choice & energy", icon=":material/alt_route:"),

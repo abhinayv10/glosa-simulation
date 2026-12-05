@@ -1,0 +1,12 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "cells": 60,
+  "trips": 2040,
+  "meet_threshold_m": 100.0
+}

@@ -20,7 +20,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from greenwave.analysis import broken_promises, forecast_quality  # noqa: E402
+from greenwave.analysis import broken_promises, forecast_quality, forecast_quality_by_lead  # noqa: E402
+from greenwave.manifest import write_manifest  # noqa: E402
 from greenwave.optimizer.band import BandConfig  # noqa: E402
 from greenwave.scenario import load_scenario  # noqa: E402
 from greenwave.signals.actuated import ActuatedForecaster, RecordedForecaster  # noqa: E402
@@ -68,6 +69,8 @@ def main():
         ("advised: exact plan", dict(advised=True, fc=fx)),
         ("advised: exact plan + queue", dict(advised=True, fc=fx, queue=q)),
         ("advised: exact plan + queue, realistic driver", dict(advised=True, fc=fx, queue=q, driver=REALISTIC)),
+        # the same realistic drivers without advice: the fair baseline for the row above (review fix F3)
+        ("drive at limit, realistic driver", dict(advised=False, driver=REALISTIC)),
     ]:
         rows, res = run(sc, cfg, label, **kw)
         all_rows += [dict(r, scenario=sc.name) for r in rows]
@@ -99,8 +102,10 @@ def main():
         "history | cross demand + live state": lambda: ActuatedForecaster(sc, hist, use_live_state=True),
         "oracle (recorded truth)": lambda: RecordedForecaster(truth),
     }
+    by_lead = []
     for name, f in factories.items():
         quality[name] = forecast_quality(sc, f, truth)
+        by_lead += [dict(forecaster=name, **r) for r in forecast_quality_by_lead(sc, f, truth)]
     for name, f in factories.items():
         rows, res = run(sc, cfg, f"advised: {name} + queue", advised=True, fc=f(), queue=q)
         all_rows += [dict(r, scenario=sc.name) for r in rows]
@@ -112,6 +117,9 @@ def main():
     rows, _ = run(sc, cfg, "advised: history | cross demand + live state + queue, realistic driver",
                   advised=True, fc=factories["history | cross demand + live state"](), queue=q, driver=REALISTIC)
     all_rows += [dict(r, scenario=sc.name) for r in rows]
+    rows, res = run(sc, cfg, "drive at limit, realistic driver", advised=False, driver=REALISTIC)
+    all_rows += [dict(r, scenario=sc.name) for r in rows]
+    store[(sc.name, "drive at limit, realistic driver")] = res.logs
 
     # ---------------- report ----------------
     df = pd.DataFrame(all_rows)
@@ -127,8 +135,16 @@ def main():
     print(pd.DataFrame(quality).T.round(2).to_string())
     summary.to_csv(OUT / "summary.csv")
     (OUT / "forecast_quality.json").write_text(json.dumps(quality, indent=2))
+    lead_df = pd.DataFrame(by_lead)
+    lead_df.round(3).to_csv(OUT / "forecast_quality_by_lead.csv", index=False)
+    print()
+    print("Forecast start error (s) by lead time:")
+    print(lead_df.pivot(index="lead_s", columns="forecaster", values="start_MAE_s").round(2).to_string())
     with open(OUT / "runs.pkl", "wb") as fh:
         pickle.dump(store, fh)
+    write_manifest(OUT, ROOT, __file__, {"history": HIST_SEED, "evaluation": EVAL_SEED},
+                   {"scenarios": ["corridor_fixed.yaml", "corridor_actuated.yaml"], "departures": DEPARTS,
+                    "conditions": list(df.condition.unique()), "profile": "balanced"})
 
 
 if __name__ == "__main__":

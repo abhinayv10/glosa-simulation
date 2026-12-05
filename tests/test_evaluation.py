@@ -15,9 +15,13 @@ def test_matrix_shape():
     assert len({c.key for c in cells}) == len(cells)                       # keys unique (cache files)
     fixed = [c for c in cells if c.scenario == "fixed"]
     assert not any(c.factor == "p_required" for c in fixed)                # p is meaningless for exact windows
-    # every demand level has its own drive-at-limit baseline per seed
+    assert not any(c.factor == "live_state" or c.live_state for c in fixed)  # no live-state model for fixed time
+    live = [c for c in cells if c.factor == "live_state"]
+    assert len(live) == 2 and all(c.live_state and c.scenario == "actuated" for c in live)
+    assert not any(c.live_state for c in cells if c.factor != "live_state")   # reference stays history-only
+    # every demand level has its own (perfect-driver) drive-at-limit baseline per seed
     for d in [REFERENCE["demand"]] + SWEEPS["demand"]:
-        assert sum(c.factor == "baseline" and c.demand == d for c in fixed) == 2
+        assert sum(c.factor == "baseline" and c.demand == d and c.driver == "perfect" for c in fixed) == 2
     hz = [c for c in cells if c.factor == "horizon"]
     assert all(c.horizon == c.level and c.p_required == REFERENCE["p_required"] for c in hz)
 
@@ -41,7 +45,7 @@ def test_paired_effects_pairs_by_departure():
     for seed in (1, 2):
         for dep in range(10):
             b = dict(scenario="fixed", demand=1.0, seed=seed, depart=dep, stops=2 + dep % 2, wait=0, travel_time=300,
-                     fuel_g=200, near_stops=0, broken_promises=0)
+                     fuel_g=200, near_stops=0, broken_promises=0, driver="perfect")
             rows.append(dict(b, factor="baseline", level="1.0"))
             rows.append(dict(b, factor="reference", level="-", stops=b["stops"] - 1, travel_time=310))
             rows.append(dict(b, factor="horizon", level="2", stops=b["stops"], travel_time=305))

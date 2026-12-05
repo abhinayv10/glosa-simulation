@@ -10,6 +10,7 @@ from greenwave.scenario import load_scenario
 from greenwave.signals.fixed_time import FixedTimeForecaster
 from greenwave.sim import corridor
 from greenwave.sim.sumo_env import binary
+from greenwave.viz.replay import signal_state
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIO = ROOT / "scenarios" / "corridor_fixed.yaml"
@@ -46,13 +47,20 @@ def test_sumo_matches_fixed_time_model(sumo_run):
     # TraCI convention: after simulationStep() the clock reads the END of the step just executed (t), while
     # the reported signal state is the one that was in force DURING that step, i.e. from t - dt.
     dt = traci.simulation.getDeltaT()
-    mismatches = []
+    mismatches, state_mismatches = [], []
+    as_state = {"G": "green", "g": "green", "y": "yellow", "Y": "yellow", "r": "red"}
     while traci.simulation.getTime() < 380:
         traci.simulationStep()
         t = traci.simulation.getTime()
         for tls in ids:
-            sumo_green = traci.trafficlight.getRedYellowGreenState(tls)[idx[tls]] in "Gg"
+            c = traci.trafficlight.getRedYellowGreenState(tls)[idx[tls]]
+            sumo_green = c in "Gg"
             model_green = fc.plan(tls).is_green(t - dt)
             if sumo_green != model_green:
                 mismatches.append((t, tls, sumo_green, model_green))
+            # The replay's three states (green / yellow for yellow_s after green / red) must match SUMO too.
+            shown = signal_state(fc, tls, t - dt, sc.timing.yellow_s).state
+            if as_state.get(c) != shown:
+                state_mismatches.append((t, tls, c, shown))
     assert not mismatches, f"{len(mismatches)} mismatches, first: {mismatches[:5]}"
+    assert not state_mismatches, f"{len(state_mismatches)} light-state mismatches, first: {state_mismatches[:5]}"

@@ -11,7 +11,8 @@
     "p_required": 0.85,
     "compliance": 1.0,
     "driver": "perfect",
-    "demand": 1.0
+    "demand": 1.0,
+    "live_state": false
   },
   "sweeps": {
     "horizon": [
@@ -41,10 +42,13 @@
       0.8,
       1.2,
       1.4
+    ],
+    "live_state": [
+      true
     ]
   },
-  "cells": 220,
-  "trips": 11220,
-  "trips_expected": 11220,
+  "cells": 235,
+  "trips": 11985,
+  "trips_expected": 11985,
   "min_trips_per_cell": 51
 }

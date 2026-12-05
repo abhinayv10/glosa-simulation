@@ -1,0 +1,53 @@
+{
+  "script": "scripts/m5_independence.py",
+  "command": [
+    "m5_independence.py"
+  ],
+  "date_utc": "2026-12-05T13:02:50+00:00",
+  "git_commit": "f2de09e481a0dafc561a8e4342269c75eb472aa8",
+  "git_branch": "fix/f4-independence",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "history": 101,
+    "evaluation": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "config": {
+    "reference": {
+      "horizon": 4,
+      "p_required": 0.85,
+      "compliance": 1.0,
+      "driver": "perfect",
+      "demand": 1.0,
+      "live_state": false
+    },
+    "subsets": [
+      "all",
+      "even",
+      "odd"
+    ],
+    "workers": 12,
+    "cells": 60,
+    "cells_simulated_this_run": 60,
+    "cells_reused_from_cache": 0,
+    "cache": "build/m5/cells"
+  }
+}

@@ -21,3 +21,17 @@ driver's bias; it sees only position and speed, which is what feeds the loss-of-
 ## Consequences
 - Compliance is a population/engagement dial for M5 sweeps (0 to 1).
 - Speeding above the limit is not modelled (applied speed is capped at the limit).
+
+## Addendum 2026-12-05: fair baseline (review fix F3)
+Unadvised test cars used to be perfect drivers whatever the driver model, so a realistic driver *with* advice
+was compared with a perfect driver *without* it. The realistic driver is slower on its own (a bias capped at
+the limit is negative on average, and dawdling slows it further), so that comparison credited its driving
+style to the advice. Now:
+- the driver model applies to unadvised cars too: same vehicle type (speed keeping) and the same personal
+  bias, applied as if the advice were always "drive at the limit" (`DriverModel.applied_speed`);
+- the bias is keyed by seed and departure slot (`DriverModel.bias`), not vehicle id, so the advised and
+  unadvised runs of a pair have the same driver. This re-drew the biases, so realistic-driver results from
+  before this change differ slightly (M2 fixed: 0.98 → 0.92 stops);
+- M2 has a "drive at limit, realistic driver" row per corridor, and M5 pairs each driver model with its own
+  drive-at-limit baseline (ADR-0016).
+Perfect-driver runs are unchanged to the last digit.

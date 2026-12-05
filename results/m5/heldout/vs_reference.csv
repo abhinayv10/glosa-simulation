@@ -1,0 +1,13 @@
+scenario,factor,level,metric,n,delta,delta_lo,delta_hi,delta_seed_lo,delta_seed_hi
+fixed,horizon,3,stops,510,-0.2588,-0.3039,-0.2196,-0.2955,-0.2221
+fixed,horizon,3,travel_time,510,0.0402,-0.4403,0.4972,-0.8192,0.8996
+fixed,horizon,3,fuel_g,510,0.3753,0.234,0.53,0.1744,0.5761
+fixed,horizon,3,broken_promises,510,0.0,0.0,0.0,0.0,0.0
+actuated,horizon,3,stops,510,-0.1039,-0.1392,-0.0686,-0.1269,-0.081
+actuated,horizon,3,travel_time,510,0.5069,0.148,0.8716,0.0895,0.9242
+actuated,horizon,3,fuel_g,510,-0.1857,-0.4144,0.0508,-0.4112,0.0397
+actuated,horizon,3,broken_promises,510,0.0,0.0,0.0,0.0,0.0
+actuated,p_required,0.5,stops,510,-0.0941,-0.1216,-0.0667,-0.1137,-0.0745
+actuated,p_required,0.5,travel_time,510,-0.2088,-0.5334,0.1265,-0.6479,0.2303
+actuated,p_required,0.5,fuel_g,510,-0.197,-0.3676,-0.0293,-0.4252,0.0311
+actuated,p_required,0.5,broken_promises,510,0.0,0.0,0.0,0.0,0.0

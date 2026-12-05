@@ -1,0 +1,166 @@
+{
+  "rule": {
+    "candidate": 3,
+    "current": 4,
+    "max_travel_increase_pct": 1.0,
+    "max_fuel_increase_pct": 1.0,
+    "max_broken_promise_increase": 0.01
+  },
+  "corridors": {
+    "fixed": {
+      "checks": {
+        "fewer_stops": true,
+        "travel_time_ok": true,
+        "fuel_ok": true,
+        "broken_promises_ok": true
+      },
+      "passed": true,
+      "effects": {
+        "stops": {
+          "n": 510,
+          "delta": -0.2588,
+          "delta_lo": -0.3039,
+          "delta_hi": -0.2196,
+          "delta_seed_lo": -0.2955,
+          "delta_seed_hi": -0.2221
+        },
+        "travel_time": {
+          "n": 510,
+          "delta": 0.0402,
+          "delta_lo": -0.4403,
+          "delta_hi": 0.4972,
+          "delta_seed_lo": -0.8192,
+          "delta_seed_hi": 0.8996
+        },
+        "fuel_g": {
+          "n": 510,
+          "delta": 0.3753,
+          "delta_lo": 0.234,
+          "delta_hi": 0.53,
+          "delta_seed_lo": 0.1744,
+          "delta_seed_hi": 0.5761
+        },
+        "broken_promises": {
+          "n": 510,
+          "delta": 0.0,
+          "delta_lo": 0.0,
+          "delta_hi": 0.0,
+          "delta_seed_lo": 0.0,
+          "delta_seed_hi": 0.0
+        }
+      },
+      "current_travel_time": 348.9107843137255,
+      "current_fuel_g": 215.10342903411757
+    },
+    "actuated": {
+      "checks": {
+        "fewer_stops": true,
+        "travel_time_ok": true,
+        "fuel_ok": true,
+        "broken_promises_ok": true
+      },
+      "passed": true,
+      "effects": {
+        "stops": {
+          "n": 510,
+          "delta": -0.1039,
+          "delta_lo": -0.1392,
+          "delta_hi": -0.0686,
+          "delta_seed_lo": -0.1269,
+          "delta_seed_hi": -0.081
+        },
+        "travel_time": {
+          "n": 510,
+          "delta": 0.5069,
+          "delta_lo": 0.148,
+          "delta_hi": 0.8716,
+          "delta_seed_lo": 0.0895,
+          "delta_seed_hi": 0.9242
+        },
+        "fuel_g": {
+          "n": 510,
+          "delta": -0.1857,
+          "delta_lo": -0.4144,
+          "delta_hi": 0.0508,
+          "delta_seed_lo": -0.4112,
+          "delta_seed_hi": 0.0397
+        },
+        "broken_promises": {
+          "n": 510,
+          "delta": 0.0,
+          "delta_lo": 0.0,
+          "delta_hi": 0.0,
+          "delta_seed_lo": 0.0,
+          "delta_seed_hi": 0.0
+        }
+      },
+      "current_travel_time": 323.71666666666664,
+      "current_fuel_g": 203.97432515609452
+    }
+  },
+  "adopt_candidate": true,
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "trips": 3570,
+  "cells": 70,
+  "p_report_only": [
+    {
+      "scenario": "actuated",
+      "factor": "p_required",
+      "level": "0.5",
+      "metric": "stops",
+      "n": 510,
+      "delta": -0.0941,
+      "delta_lo": -0.1216,
+      "delta_hi": -0.0667,
+      "delta_seed_lo": -0.1137,
+      "delta_seed_hi": -0.0745
+    },
+    {
+      "scenario": "actuated",
+      "factor": "p_required",
+      "level": "0.5",
+      "metric": "travel_time",
+      "n": 510,
+      "delta": -0.2088,
+      "delta_lo": -0.5334,
+      "delta_hi": 0.1265,
+      "delta_seed_lo": -0.6479,
+      "delta_seed_hi": 0.2303
+    },
+    {
+      "scenario": "actuated",
+      "factor": "p_required",
+      "level": "0.5",
+      "metric": "fuel_g",
+      "n": 510,
+      "delta": -0.197,
+      "delta_lo": -0.3676,
+      "delta_hi": -0.0293,
+      "delta_seed_lo": -0.4252,
+      "delta_seed_hi": 0.0311
+    },
+    {
+      "scenario": "actuated",
+      "factor": "p_required",
+      "level": "0.5",
+      "metric": "broken_promises",
+      "n": 510,
+      "delta": 0.0,
+      "delta_lo": 0.0,
+      "delta_hi": 0.0,
+      "delta_seed_lo": 0.0,
+      "delta_seed_hi": 0.0
+    }
+  ]
+}

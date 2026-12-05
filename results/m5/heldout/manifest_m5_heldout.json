@@ -1,0 +1,58 @@
+{
+  "script": "scripts/m5_heldout.py",
+  "command": [
+    "m5_heldout.py"
+  ],
+  "date_utc": "2026-12-05T13:20:33+00:00",
+  "git_commit": "f2de09e481a0dafc561a8e4342269c75eb472aa8",
+  "git_branch": "fix/f5-heldout-seeds",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "history": 101,
+    "heldout": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010
+    ]
+  },
+  "config": {
+    "reference": {
+      "horizon": 4,
+      "p_required": 0.85,
+      "compliance": 1.0,
+      "driver": "perfect",
+      "demand": 1.0,
+      "live_state": false
+    },
+    "rule": {
+      "candidate": 3,
+      "current": 4,
+      "max_travel_increase_pct": 1.0,
+      "max_fuel_increase_pct": 1.0,
+      "max_broken_promise_increase": 0.01
+    },
+    "cells": 70,
+    "cells_simulated_this_run": 10,
+    "workers": 12
+  }
+}

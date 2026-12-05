@@ -1,0 +1,26 @@
+forecaster,lead_s,windows,start_MAE_s,start_p90_err_s,reliable_start_not_early_%
+nominal plan (ignores actuation),5.0,361,22.612,29.0,100.0
+nominal plan (ignores actuation),10.0,361,22.612,29.0,100.0
+nominal plan (ignores actuation),20.0,361,22.612,29.0,100.0
+nominal plan (ignores actuation),30.0,361,22.612,29.0,100.0
+nominal plan (ignores actuation),60.0,361,22.612,29.0,100.0
+"history, unconditioned",5.0,361,2.422,8.5,93.075
+"history, unconditioned",10.0,361,2.422,8.5,93.075
+"history, unconditioned",20.0,361,2.422,8.5,93.075
+"history, unconditioned",30.0,361,2.422,8.5,93.075
+"history, unconditioned",60.0,361,2.422,8.5,93.075
+history | cross demand,5.0,361,0.924,3.0,92.798
+history | cross demand,10.0,361,0.94,3.0,92.798
+history | cross demand,20.0,361,0.949,3.0,93.075
+history | cross demand,30.0,361,1.025,3.5,92.521
+history | cross demand,60.0,361,1.06,4.0,92.244
+history | cross demand + live state,5.0,361,0.74,2.5,94.737
+history | cross demand + live state,10.0,361,0.87,3.0,93.352
+history | cross demand + live state,20.0,361,0.949,3.0,93.075
+history | cross demand + live state,30.0,361,1.025,3.5,92.521
+history | cross demand + live state,60.0,361,1.06,4.0,92.244
+oracle (recorded truth),5.0,361,0.0,0.0,100.0
+oracle (recorded truth),10.0,361,0.0,0.0,100.0
+oracle (recorded truth),20.0,361,0.0,0.0,100.0
+oracle (recorded truth),30.0,361,0.0,0.0,100.0
+oracle (recorded truth),60.0,361,0.0,0.0,100.0

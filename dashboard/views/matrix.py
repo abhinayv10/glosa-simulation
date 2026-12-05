@@ -22,8 +22,9 @@ FACTORS = {
     "compliance": ("Driver compliance", "Share of the advised slow-down drivers apply (0 = ignore advice)"),
     "driver": ("Driver realism", ""),
     "demand": ("Traffic demand", "Background traffic (× nominal)"),
+    "live_state": ("Live signal state", ""),
 }
-METRICS = {"stops": ("Stops per trip", ".2f"), "wait": ("Waiting at red (s)", ".1f"),
+METRICS = {"stops": ("Stops per trip", ".2f"), "wait": ("Time stopped (s)", ".1f"),
            "travel_time": ("Travel time (s)", ".1f"), "fuel_g": ("Fuel (g)", ".1f"),
            "near_stops": ("Near-stops per trip (< 10 km/h)", ".2f"),
            "broken_promises": ("Broken promises per trip", ".3f")}
@@ -31,7 +32,8 @@ METRICS = {"stops": ("Stops per trip", ".2f"), "wait": ("Waiting at red (s)", ".
 st.title("Evaluation matrix")
 st.caption(f"One dial at a time around the deployed configuration, {len(meta['seeds'])} evaluation seeds × 51 "
            f"departures per point ({meta['trips']:,} trips in all). Every advised trip is compared with the "
-           "drive-at-limit trip on the same traffic, seed and departure time; ranges are 95% bootstrap intervals.")
+           "drive-at-limit trip on the same traffic, seed and departure time; ranges are 95% bootstrap intervals over "
+           "trips. The table view adds 95% intervals over seeds; a difference counts only if both exclude zero.")
 
 c1, c2 = st.columns([1, 2])
 scen = c1.radio("Corridor", ["fixed", "actuated"], horizontal=True, format_func=str.capitalize)
@@ -46,7 +48,8 @@ for col, m in zip(cols, ["stops", "wait", "travel_time", "fuel_g"]):
     r = ref.loc[m]
     label, fmt = METRICS[m]
     col.metric(label, f"{r['mean']:{fmt}}", f"{r.delta_pct:+.0f}%", delta_color="inverse")
-    col.caption(f"Change {r.delta:+{fmt}} (95% CI {r.delta_lo:+{fmt}} to {r.delta_hi:+{fmt}})")
+    col.caption(f"Change {r.delta:+{fmt}} (95% CI over trips {r.delta_lo:+{fmt}} to {r.delta_hi:+{fmt}}; "
+                f"over seeds {r.delta_seed_lo:+{fmt}} to {r.delta_seed_hi:+{fmt}})")
 ref_desc = ("timing plan" if scen == "fixed" else "controller logs | cross demand") + \
     ", queue model, horizon 4, p 0.85, perfect compliance, nominal demand"
 st.caption(f"Deployed configuration: {ref_desc}. Broken promises: {ref.loc['broken_promises', 'mean']:.3f} per trip.")
@@ -55,7 +58,7 @@ st.caption(f"Deployed configuration: {ref_desc}. Broken promises: {ref.loc['brok
 st.divider()
 name, x_title = FACTORS[factor]
 st.subheader(name)
-cat = factor == "driver"
+cat = factor in ("driver", "live_state")
 grid = st.columns(2)
 for i, m in enumerate(["stops", "travel_time", "fuel_g", "broken_promises"]):
     sw = sweep(eff, scen, factor, m)
@@ -70,9 +73,14 @@ NOTES = {
                   "windows are exact).",
     "compliance": "Drivers who apply only part of the advised slow-down. At 0 the advised car drives at the limit, "
                   "so it matches the baseline.",
-    "driver": "Realistic: compliance 0.8, a personal speed bias (±2 km/h), 2 s reaction and imperfect speed keeping.",
+    "driver": "Realistic: compliance 0.8, a personal speed bias (±2 km/h), 2 s reaction and imperfect speed keeping. "
+              "Compared with the same realistic drivers without advice (the orange point), not with a perfect "
+              "driver at the limit.",
     "demand": "All background traffic scaled. The queue model and forecaster are relearned at each demand, and "
               "each demand has its own drive-at-limit baseline (the orange line moves too).",
+    "live_state": "The actuated forecaster also sees whether each light is green now (SPaT-like). It sharpens "
+                  "forecasts only in the last ~10 s before a green, and makes the advice back off when a light "
+                  "stays red near arrival: more re-plans, slightly more time and fuel, no fewer stops here.",
 }
 st.caption(NOTES[factor])
 

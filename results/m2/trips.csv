@@ -1,562 +1,664 @@
-id,depart,advised,travel_time,stops,near_stops,wait,fuel_g,replans,advice_changes,broken_promises,condition,scenario
-base_300,300,False,314.0,1,1,21.5,215.11157243236877,0,0,,drive at limit,corridor_fixed
-base_359,359,False,341.5,4,4,37.0,241.75971221861843,0,0,,drive at limit,corridor_fixed
-base_418,418,False,313.5,1,1,7.5,199.76000352517448,0,0,,drive at limit,corridor_fixed
-base_477,477,False,320.0,1,1,20.5,207.9913949796712,0,0,,drive at limit,corridor_fixed
-base_536,536,False,349.5,2,2,28.5,225.39119068607317,0,0,,drive at limit,corridor_fixed
-base_595,595,False,297.0,1,1,6.5,195.87739932028708,0,0,,drive at limit,corridor_fixed
-base_654,654,False,322.0,1,2,21.0,222.70507930070534,0,0,,drive at limit,corridor_fixed
-base_713,713,False,352.5,2,3,32.0,230.55411392518752,0,0,,drive at limit,corridor_fixed
-base_772,772,False,304.5,1,1,11.5,198.49176537586047,0,0,,drive at limit,corridor_fixed
-base_831,831,False,332.0,1,1,18.5,210.38185397387355,0,0,,drive at limit,corridor_fixed
-base_890,890,False,367.0,2,2,31.5,222.51574706344255,0,0,,drive at limit,corridor_fixed
-base_949,949,False,306.5,1,1,13.0,197.87990640973857,0,0,,drive at limit,corridor_fixed
-base_1008,1008,False,334.5,1,2,18.5,208.8052811731056,0,0,,drive at limit,corridor_fixed
-base_1067,1067,False,359.0,3,4,46.5,252.15145511765965,0,0,,drive at limit,corridor_fixed
-base_1126,1126,False,321.5,1,1,14.5,198.85925528482946,0,0,,drive at limit,corridor_fixed
-base_1185,1185,False,335.0,1,2,19.0,215.9051624089779,0,0,,drive at limit,corridor_fixed
-base_1244,1244,False,360.0,5,5,52.5,258.1539017378601,0,0,,drive at limit,corridor_fixed
-base_1303,1303,False,307.5,1,1,15.5,199.0164284309189,0,0,,drive at limit,corridor_fixed
-base_1362,1362,False,333.5,1,3,22.0,235.371888133751,0,0,,drive at limit,corridor_fixed
-base_1421,1421,False,374.5,2,3,43.5,231.60087713370575,0,0,,drive at limit,corridor_fixed
-base_1480,1480,False,321.0,1,1,16.5,201.06628275364054,0,0,,drive at limit,corridor_fixed
-base_1539,1539,False,338.0,1,2,19.5,222.02335844131005,0,0,,drive at limit,corridor_fixed
-base_1598,1598,False,381.0,2,3,42.5,232.23632793379562,0,0,,drive at limit,corridor_fixed
-base_1657,1657,False,311.0,1,1,14.5,199.53340089157876,0,0,,drive at limit,corridor_fixed
-base_1716,1716,False,373.5,2,2,13.5,219.70890973472365,0,0,,drive at limit,corridor_fixed
-base_1775,1775,False,382.5,2,3,38.5,226.77533754735228,0,0,,drive at limit,corridor_fixed
-base_1834,1834,False,312.0,1,1,12.5,202.27418738073078,0,0,,drive at limit,corridor_fixed
-base_1893,1893,False,337.5,4,4,33.5,240.76033977314347,0,0,,drive at limit,corridor_fixed
-base_1952,1952,False,368.5,5,5,64.5,261.12666208563394,0,0,,drive at limit,corridor_fixed
-base_2011,2011,False,327.0,1,1,14.5,198.3227971387663,0,0,,drive at limit,corridor_fixed
-base_2070,2070,False,343.5,2,2,28.5,232.3487062053073,0,0,,drive at limit,corridor_fixed
-base_2129,2129,False,371.5,5,5,65.0,262.36238780693446,0,0,,drive at limit,corridor_fixed
-base_2188,2188,False,322.0,1,1,16.5,205.89954174152248,0,0,,drive at limit,corridor_fixed
-base_2247,2247,False,343.5,2,3,30.5,238.53829881468405,0,0,,drive at limit,corridor_fixed
-base_2306,2306,False,302.0,1,1,6.0,192.88407514585631,0,0,,drive at limit,corridor_fixed
-base_2365,2365,False,319.0,1,2,22.5,217.708467646282,0,0,,drive at limit,corridor_fixed
-base_2424,2424,False,351.0,2,2,33.0,226.70107546934807,0,0,,drive at limit,corridor_fixed
-base_2483,2483,False,299.0,1,1,11.0,198.2378016536469,0,0,,drive at limit,corridor_fixed
-base_2542,2542,False,322.0,1,3,20.5,224.51455610174887,0,0,,drive at limit,corridor_fixed
-base_2601,2601,False,356.0,2,3,34.5,232.54458404794966,0,0,,drive at limit,corridor_fixed
-base_2660,2660,False,304.0,1,1,12.0,196.5273072481828,0,0,,drive at limit,corridor_fixed
-base_2719,2719,False,329.0,2,2,23.0,225.93005954823303,0,0,,drive at limit,corridor_fixed
-base_2778,2778,False,372.5,3,5,28.0,239.04261380785158,0,0,,drive at limit,corridor_fixed
-base_2837,2837,False,301.5,1,1,10.0,197.89111595271254,0,0,,drive at limit,corridor_fixed
-base_2896,2896,False,331.5,2,3,22.0,230.90718489158058,0,0,,drive at limit,corridor_fixed
-base_2955,2955,False,359.0,4,4,51.5,253.86002562778137,0,0,,drive at limit,corridor_fixed
-base_3014,3014,False,306.5,1,1,14.5,198.97900494609868,0,0,,drive at limit,corridor_fixed
-base_3073,3073,False,331.5,1,1,26.0,224.24384125678196,0,0,,drive at limit,corridor_fixed
-base_3132,3132,False,358.5,5,5,54.5,256.19566208563396,0,0,,drive at limit,corridor_fixed
-base_3191,3191,False,309.5,2,1,9.5,199.98598704375732,0,0,,drive at limit,corridor_fixed
-base_3250,3250,False,336.0,2,3,24.5,232.17718173992571,0,0,,drive at limit,corridor_fixed
-adv_300,300,True,324.0,0,1,0.0,206.81346951944235,9,5,0.0,advised: exact plan,corridor_fixed
-adv_359,359,True,371.5,1,2,8.0,224.62344128562083,9,4,0.0,advised: exact plan,corridor_fixed
-adv_418,418,True,396.5,2,2,29.0,236.05936220765903,9,3,0.0,advised: exact plan,corridor_fixed
-adv_477,477,True,337.5,0,1,0.0,205.55297603171843,9,5,0.0,advised: exact plan,corridor_fixed
-adv_536,536,True,368.5,2,2,8.5,224.12678570647395,9,5,0.0,advised: exact plan,corridor_fixed
-adv_595,595,True,308.0,1,1,1.5,198.75509588650246,9,4,1.0,advised: exact plan,corridor_fixed
-adv_654,654,True,335.5,1,1,2.0,208.61508212671203,9,5,1.0,advised: exact plan,corridor_fixed
-adv_713,713,True,367.0,2,2,9.0,224.67324333139513,9,4,0.0,advised: exact plan,corridor_fixed
-adv_772,772,True,306.0,0,1,0.0,196.76791203235678,9,3,0.0,advised: exact plan,corridor_fixed
-adv_831,831,True,338.5,1,1,6.0,212.3834338184921,9,5,0.0,advised: exact plan,corridor_fixed
-adv_890,890,True,369.5,2,2,13.0,227.962868582254,9,5,0.0,advised: exact plan,corridor_fixed
-adv_949,949,True,309.0,1,1,2.5,199.6745271376017,9,4,1.0,advised: exact plan,corridor_fixed
-adv_1008,1008,True,344.0,1,1,6.5,215.52334337063263,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1067,1067,True,368.0,2,2,15.0,229.18353026396744,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1126,1126,True,307.5,1,1,1.5,202.15710519277607,9,5,1.0,advised: exact plan,corridor_fixed
-adv_1185,1185,True,346.0,1,1,6.5,213.78825859968563,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1244,1244,True,371.0,2,2,17.0,229.23219677662732,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1303,1303,True,313.5,1,1,3.5,201.36372270611344,9,5,1.0,advised: exact plan,corridor_fixed
-adv_1362,1362,True,343.0,1,1,5.0,214.4840011080769,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1421,1421,True,379.5,2,2,14.5,228.49197538614058,9,3,0.0,advised: exact plan,corridor_fixed
-adv_1480,1480,True,325.0,0,1,0.0,201.816254322621,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1539,1539,True,351.0,1,1,6.5,214.23513526417284,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1598,1598,True,379.5,2,2,21.5,232.77622767856133,9,4,0.0,advised: exact plan,corridor_fixed
-adv_1657,1657,True,319.5,1,1,1.5,204.37646606735876,9,5,1.0,advised: exact plan,corridor_fixed
-adv_1716,1716,True,355.0,1,1,8.0,219.73409149389892,9,6,0.0,advised: exact plan,corridor_fixed
-adv_1775,1775,True,388.5,2,2,25.5,236.8749477857135,9,3,0.0,advised: exact plan,corridor_fixed
-adv_1834,1834,True,328.0,1,1,4.5,208.92223688495602,9,5,1.0,advised: exact plan,corridor_fixed
-adv_1893,1893,True,355.5,1,1,6.0,219.00182689255743,9,5,0.0,advised: exact plan,corridor_fixed
-adv_1952,1952,True,398.0,2,2,25.0,235.17586344329348,9,3,0.0,advised: exact plan,corridor_fixed
-adv_2011,2011,True,340.0,1,1,1.5,207.57680306111038,9,6,1.0,advised: exact plan,corridor_fixed
-adv_2070,2070,True,360.0,1,2,6.5,221.78248988812715,9,6,0.0,advised: exact plan,corridor_fixed
-adv_2129,2129,True,397.5,2,2,29.5,237.4374567889537,9,4,0.0,advised: exact plan,corridor_fixed
-adv_2188,2188,True,337.0,1,1,2.0,205.59984851655489,9,4,1.0,advised: exact plan,corridor_fixed
-adv_2247,2247,True,360.0,2,2,8.0,224.6745197693397,9,5,0.0,advised: exact plan,corridor_fixed
-adv_2306,2306,True,408.5,2,2,33.0,239.88543109107795,9,4,0.0,advised: exact plan,corridor_fixed
-adv_2365,2365,True,348.0,1,1,3.5,212.4306351594307,9,5,1.0,advised: exact plan,corridor_fixed
-adv_2424,2424,True,364.5,2,2,8.0,227.17521472461934,9,4,0.0,advised: exact plan,corridor_fixed
-adv_2483,2483,True,304.0,0,1,0.0,199.4184825221147,9,3,0.0,advised: exact plan,corridor_fixed
-adv_2542,2542,True,335.5,0,1,0.0,206.06060102635414,9,5,0.0,advised: exact plan,corridor_fixed
-adv_2601,2601,True,368.0,2,2,11.0,227.61480013132652,9,5,0.0,advised: exact plan,corridor_fixed
-adv_2660,2660,True,307.5,1,1,2.5,200.65487092658648,9,3,1.0,advised: exact plan,corridor_fixed
-adv_2719,2719,True,331.5,1,1,3.5,211.59818475452266,9,5,0.0,advised: exact plan,corridor_fixed
-adv_2778,2778,True,373.5,2,2,12.0,228.98895416315926,9,4,0.0,advised: exact plan,corridor_fixed
-adv_2837,2837,True,312.5,1,1,1.5,200.94505885891826,9,5,1.0,advised: exact plan,corridor_fixed
-adv_2896,2896,True,342.0,1,1,5.0,213.79523304042743,9,5,0.0,advised: exact plan,corridor_fixed
-adv_2955,2955,True,380.5,2,2,15.5,227.46708278353094,9,5,0.0,advised: exact plan,corridor_fixed
-adv_3014,3014,True,323.0,1,1,2.0,200.25045926274925,9,5,1.0,advised: exact plan,corridor_fixed
-adv_3073,3073,True,359.0,1,1,6.0,215.64528605170196,9,5,0.0,advised: exact plan,corridor_fixed
-adv_3132,3132,True,371.5,2,2,16.5,229.32762483182455,9,4,0.0,advised: exact plan,corridor_fixed
-adv_3191,3191,True,315.0,1,1,1.5,203.30529233524695,9,5,1.0,advised: exact plan,corridor_fixed
-adv_3250,3250,True,354.5,1,1,5.0,215.87753408565547,9,5,0.0,advised: exact plan,corridor_fixed
-adv_300,300,True,324.0,0,0,0.0,205.2951973696075,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_359,359,True,363.0,0,2,0.0,223.53223933666732,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_418,418,True,382.0,1,1,25.0,236.08489725002045,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_477,477,True,330.5,0,0,0.0,203.93262752843327,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_536,536,True,398.0,1,2,1.5,229.03211431689894,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_595,595,True,305.5,0,0,0.0,194.47495732404695,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_654,654,True,336.0,0,0,0.0,208.75850766827213,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_713,713,True,364.0,2,2,3.5,226.28718444159202,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_772,772,True,306.5,0,0,0.0,194.43597245906994,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_831,831,True,351.5,0,0,0.0,213.08028076092364,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_890,890,True,367.5,1,2,6.0,226.06107686590204,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_949,949,True,310.0,0,0,0.0,197.79518490957437,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1008,1008,True,341.5,0,0,0.0,206.6384900546242,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1067,1067,True,372.5,2,2,9.0,229.15898526662292,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_1126,1126,True,315.5,0,0,0.0,198.4591676339256,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1185,1185,True,342.0,0,1,0.0,212.53977213589008,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1244,1244,True,374.5,2,2,12.0,230.47210965176336,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_1303,1303,True,313.5,0,0,0.0,201.7980702745166,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1362,1362,True,344.0,0,1,0.0,213.29027912353828,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1421,1421,True,380.5,1,2,12.0,229.93136233232156,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1480,1480,True,323.0,0,0,0.0,202.73303111822136,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1539,1539,True,345.0,0,1,0.0,214.51528959951705,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1598,1598,True,393.0,2,2,17.0,235.90315726367797,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1657,1657,True,333.0,0,0,0.0,202.33516440157572,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1716,1716,True,367.0,0,1,0.0,217.77727870107498,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1775,1775,True,381.0,2,2,21.0,235.68788273834755,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1834,1834,True,323.5,0,1,0.0,207.01338301036097,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_1893,1893,True,360.5,0,1,0.0,217.74196784848337,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_1952,1952,True,398.0,1,2,21.0,234.80179896512976,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_2011,2011,True,340.5,0,0,0.0,203.23595444866808,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_2070,2070,True,357.0,0,1,0.0,222.38130614682782,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_2129,2129,True,397.5,1,2,24.0,237.89334442127353,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_2188,2188,True,337.0,0,0,0.0,204.84954576381315,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_2247,2247,True,358.5,1,2,1.5,222.08005486397525,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_2306,2306,True,407.5,2,2,28.5,239.58790568139304,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_2365,2365,True,347.0,0,0,0.0,210.38364852878976,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_2424,2424,True,386.5,2,2,1.5,227.04568534494786,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_2483,2483,True,326.0,0,0,0.0,195.26106772908238,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_2542,2542,True,332.0,0,0,0.0,206.63411782395767,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_2601,2601,True,367.5,2,2,5.0,227.45521115615617,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_2660,2660,True,307.0,0,0,0.0,194.7824182410793,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_2719,2719,True,333.0,0,0,0.0,208.4326626526556,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_2778,2778,True,370.5,2,2,8.5,229.62012571246143,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_2837,2837,True,310.0,0,0,0.0,200.16151978899805,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_2896,2896,True,342.0,0,0,0.0,212.08196961246858,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_2955,2955,True,382.5,2,2,11.5,227.37208728118344,9,3,0.0,advised: exact plan + queue,corridor_fixed
-adv_3014,3014,True,327.0,0,0,0.0,205.71517426342763,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_3073,3073,True,357.5,0,1,0.0,214.13427066390074,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_3132,3132,True,380.0,2,2,12.5,229.55850399369643,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_3191,3191,True,322.5,0,0,0.0,201.08808726555563,9,5,0.0,advised: exact plan + queue,corridor_fixed
-adv_3250,3250,True,358.0,0,1,0.0,216.15739054559432,9,4,0.0,advised: exact plan + queue,corridor_fixed
-adv_300,300,True,328.5,1,1,10.0,201.48180309458567,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_359,359,True,363.5,2,2,8.5,215.23412903670672,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_418,418,True,393.0,1,1,25.5,217.77184391422406,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_477,477,True,336.0,0,0,0.0,195.44724724637973,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_536,536,True,398.5,1,2,6.0,218.3731170598081,9,3,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_595,595,True,400.5,2,2,37.5,226.2531932653715,11,6,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_654,654,True,340.0,0,0,0.0,202.0476173293022,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_713,713,True,365.5,2,2,18.0,215.6892968386334,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_772,772,True,305.5,0,0,0.0,190.69693063619948,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_831,831,True,351.0,0,0,0.0,195.89567013453214,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_890,890,True,367.5,2,2,22.5,218.06554723611944,11,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_949,949,True,319.5,0,0,0.0,194.01063408856496,17,12,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1008,1008,True,343.5,1,1,2.5,205.11031674080613,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1067,1067,True,369.5,2,2,22.0,219.00669833102555,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1126,1126,True,308.0,1,1,2.5,193.12588404008642,11,7,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1185,1185,True,343.5,0,1,0.0,199.64033589352647,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1244,1244,True,375.0,2,2,22.0,217.6945832538678,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1303,1303,True,314.0,0,1,0.0,191.8549168067095,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1362,1362,True,342.5,1,1,9.0,203.8155419041899,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1421,1421,True,385.5,1,1,11.5,214.60386828216414,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1480,1480,True,324.5,0,0,0.0,200.62130722704424,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1539,1539,True,358.0,0,0,0.0,196.3047601536713,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1598,1598,True,391.5,2,2,29.5,222.00198194079036,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1657,1657,True,334.0,0,0,0.0,195.66433400210857,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1716,1716,True,367.5,1,1,1.0,207.0539583552827,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1775,1775,True,398.0,1,1,17.0,218.32647587675535,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1834,1834,True,338.5,0,1,0.0,197.13988594235346,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1893,1893,True,359.0,1,1,6.0,210.36317906849,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_1952,1952,True,398.5,2,2,30.0,229.43542482659694,10,6,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2011,2011,True,340.0,1,1,1.0,206.25055784030764,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2070,2070,True,359.0,1,2,7.5,210.30613311611137,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2129,2129,True,399.5,2,2,35.5,238.14643830112422,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2188,2188,True,341.0,0,1,0.0,202.81691039980694,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2247,2247,True,361.5,2,2,9.0,212.16550866246536,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2306,2306,True,408.5,2,2,42.5,230.34588034575071,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2365,2365,True,349.0,0,1,0.0,204.79751863830305,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2424,2424,True,385.5,2,2,5.5,215.7498575794691,9,3,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2483,2483,True,305.5,0,1,0.0,191.2718777478443,10,7,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2542,2542,True,332.5,1,1,6.0,197.9153815290414,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2601,2601,True,367.0,2,2,12.0,215.3853449517072,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2660,2660,True,309.5,0,0,0.0,189.65750544367344,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2719,2719,True,339.0,0,0,0.0,196.91620391117124,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2778,2778,True,361.5,2,2,16.5,215.10713643642637,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2837,2837,True,310.0,0,1,0.0,189.34291274824457,10,6,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2896,2896,True,343.5,1,1,7.5,208.0340032839631,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_2955,2955,True,381.0,2,2,24.5,221.62903775397214,10,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_3014,3014,True,323.5,1,1,8.0,199.94305620056792,11,7,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_3073,3073,True,355.5,1,1,4.5,204.02587145956832,9,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_3132,3132,True,384.0,1,2,12.0,217.04919720912002,9,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_3191,3191,True,416.0,2,2,56.5,234.65987450995954,17,9,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-adv_3250,3250,True,356.5,1,1,8.5,207.99437108828556,10,5,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
-base_300,300,False,292.5,2,2,2.0,203.53003141218574,0,0,,drive at limit,corridor_actuated
-base_359,359,False,321.5,3,3,23.0,227.01361634202723,0,0,,drive at limit,corridor_actuated
-base_418,418,False,277.0,0,0,0.0,185.20615474859676,0,0,,drive at limit,corridor_actuated
-base_477,477,False,300.0,0,1,0.0,197.28119584924622,0,0,,drive at limit,corridor_actuated
-base_536,536,False,330.0,1,3,2.5,204.92067317701205,0,0,,drive at limit,corridor_actuated
-base_595,595,False,278.5,0,0,0.0,183.8842125351171,0,0,,drive at limit,corridor_actuated
-base_654,654,False,304.5,2,2,8.0,205.31532584533366,0,0,,drive at limit,corridor_actuated
-base_713,713,False,327.5,3,3,31.5,224.1594681171296,0,0,,drive at limit,corridor_actuated
-base_772,772,False,286.0,0,0,0.0,185.12123309113184,0,0,,drive at limit,corridor_actuated
-base_831,831,False,307.5,2,2,11.5,205.85752338636289,0,0,,drive at limit,corridor_actuated
-base_890,890,False,330.5,3,3,23.0,230.74539418504878,0,0,,drive at limit,corridor_actuated
-base_949,949,False,278.5,0,0,0.0,185.60354075622908,0,0,,drive at limit,corridor_actuated
-base_1008,1008,False,305.0,2,2,14.5,210.75808419728537,0,0,,drive at limit,corridor_actuated
-base_1067,1067,False,297.0,1,1,2.0,199.53984881125652,0,0,,drive at limit,corridor_actuated
-base_1126,1126,False,289.5,0,0,0.0,193.3016611167632,0,0,,drive at limit,corridor_actuated
-base_1185,1185,False,312.0,1,1,20.0,206.27490625133672,0,0,,drive at limit,corridor_actuated
-base_1244,1244,False,345.5,4,4,42.5,238.59345418934626,0,0,,drive at limit,corridor_actuated
-base_1303,1303,False,295.0,0,1,0.0,194.29046161196598,0,0,,drive at limit,corridor_actuated
-base_1362,1362,False,326.0,2,2,14.5,208.53901123445777,0,0,,drive at limit,corridor_actuated
-base_1421,1421,False,346.5,3,3,35.0,222.9168414572068,0,0,,drive at limit,corridor_actuated
-base_1480,1480,False,297.0,1,1,1.0,194.15657136441118,0,0,,drive at limit,corridor_actuated
-base_1539,1539,False,336.0,2,2,9.5,204.34664492032172,0,0,,drive at limit,corridor_actuated
-base_1598,1598,False,350.5,3,3,46.5,242.77141925924758,0,0,,drive at limit,corridor_actuated
-base_1657,1657,False,297.0,1,1,1.5,194.83468266994979,0,0,,drive at limit,corridor_actuated
-base_1716,1716,False,320.0,2,2,26.5,221.60730678648778,0,0,,drive at limit,corridor_actuated
-base_1775,1775,False,351.5,4,4,53.0,244.87508371944804,0,0,,drive at limit,corridor_actuated
-base_1834,1834,False,297.5,1,2,5.5,202.69502489919248,0,0,,drive at limit,corridor_actuated
-base_1893,1893,False,327.0,2,3,32.0,224.1220030177623,0,0,,drive at limit,corridor_actuated
-base_1952,1952,False,357.0,3,3,54.5,244.8160709954541,0,0,,drive at limit,corridor_actuated
-base_2011,2011,False,299.5,1,1,9.0,200.7683558378026,0,0,,drive at limit,corridor_actuated
-base_2070,2070,False,330.0,2,2,31.5,222.107886033576,0,0,,drive at limit,corridor_actuated
-base_2129,2129,False,279.0,0,0,0.0,183.97617998722595,0,0,,drive at limit,corridor_actuated
-base_2188,2188,False,319.5,1,1,2.0,194.69278760162504,0,0,,drive at limit,corridor_actuated
-base_2247,2247,False,332.5,2,2,19.5,207.9692298654628,0,0,,drive at limit,corridor_actuated
-base_2306,2306,False,279.0,0,0,0.0,184.46630162991067,0,0,,drive at limit,corridor_actuated
-base_2365,2365,False,293.5,1,1,3.5,199.79443400897483,0,0,,drive at limit,corridor_actuated
-base_2424,2424,False,328.0,3,3,19.0,230.4981251965081,0,0,,drive at limit,corridor_actuated
-base_2483,2483,False,279.5,0,0,0.0,184.40347716023032,0,0,,drive at limit,corridor_actuated
-base_2542,2542,False,320.5,1,1,6.0,195.64081061577366,0,0,,drive at limit,corridor_actuated
-base_2601,2601,False,331.0,3,3,24.0,227.89720020638643,0,0,,drive at limit,corridor_actuated
-base_2660,2660,False,288.0,0,0,0.0,185.7796978607996,0,0,,drive at limit,corridor_actuated
-base_2719,2719,False,303.5,2,2,11.5,206.26863492101222,0,0,,drive at limit,corridor_actuated
-base_2778,2778,False,332.5,3,3,32.0,238.16583942360415,0,0,,drive at limit,corridor_actuated
-base_2837,2837,False,281.5,0,0,0.0,183.55144846506994,0,0,,drive at limit,corridor_actuated
-base_2896,2896,False,310.5,2,2,15.0,209.33484252260064,0,0,,drive at limit,corridor_actuated
-base_2955,2955,False,338.5,4,5,33.5,242.63812820732934,0,0,,drive at limit,corridor_actuated
-base_3014,3014,False,289.0,0,0,0.0,188.4462257077802,0,0,,drive at limit,corridor_actuated
-base_3073,3073,False,309.0,2,2,13.0,213.6690056260483,0,0,,drive at limit,corridor_actuated
-base_3132,3132,False,338.5,4,5,36.0,244.78050360485537,0,0,,drive at limit,corridor_actuated
-base_3191,3191,False,287.0,0,0,0.0,185.07533395697024,0,0,,drive at limit,corridor_actuated
-base_3250,3250,False,314.0,2,2,12.0,215.94142497498132,0,0,,drive at limit,corridor_actuated
-adv_300,300,True,318.5,0,0,0.0,201.36484703078625,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_359,359,True,348.5,0,0,0.0,214.80883887564391,9,7,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_418,418,True,379.5,1,1,2.5,229.34779792438843,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_477,477,True,321.5,0,0,0.0,202.98991034558114,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_536,536,True,351.5,0,0,0.0,216.11869860965461,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_595,595,True,298.0,0,0,0.0,194.33855956249784,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_654,654,True,325.0,0,0,0.0,204.73897449164048,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_713,713,True,354.0,0,0,0.0,216.56302417985688,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_772,772,True,301.0,0,0,0.0,194.72090316739155,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_831,831,True,328.5,0,0,0.0,205.17823061519906,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_890,890,True,357.0,0,0,0.0,218.2978191235122,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_949,949,True,305.5,0,0,0.0,195.1119502075486,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1008,1008,True,330.5,0,0,0.0,207.16120271740996,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1067,1067,True,360.0,0,0,0.0,219.51652099611465,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1126,1126,True,307.0,0,0,0.0,196.22940115538964,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1185,1185,True,334.0,0,0,0.0,207.71859718389666,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1244,1244,True,363.5,0,0,0.0,220.6387659844223,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1303,1303,True,310.0,0,0,0.0,197.85128752274434,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1362,1362,True,336.0,0,0,0.0,209.26755761199118,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1421,1421,True,365.5,0,1,0.0,223.48132110774154,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1480,1480,True,308.5,0,0,0.0,197.84046240095205,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1539,1539,True,339.5,0,0,0.0,210.08269401493763,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1598,1598,True,372.5,1,1,4.5,225.8899907883313,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1657,1657,True,312.0,0,0,0.0,198.84662341985518,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1716,1716,True,346.0,0,0,0.0,210.82747915352965,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1775,1775,True,372.0,1,1,6.5,227.0347483251898,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1834,1834,True,315.0,0,0,0.0,199.33671371493023,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1893,1893,True,345.0,0,0,0.0,213.06040584613075,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_1952,1952,True,375.0,1,1,7.5,228.6275238645643,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2011,2011,True,317.5,0,0,0.0,201.62931529394018,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2070,2070,True,347.5,0,0,0.0,214.44962272391635,9,7,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2129,2129,True,378.0,1,1,13.5,229.964820305913,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2188,2188,True,320.5,0,0,0.0,202.73516163246603,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2247,2247,True,350.5,0,0,0.0,215.49625429295304,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2306,2306,True,384.0,1,1,16.5,231.9265175712092,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2365,2365,True,323.5,0,0,0.0,203.91503659563077,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2424,2424,True,353.5,0,0,0.0,217.00995628803994,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2483,2483,True,300.0,0,0,0.0,194.6372271874806,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2542,2542,True,326.5,0,0,0.0,205.9922014372172,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2601,2601,True,358.0,0,0,0.0,216.43113654766782,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2660,2660,True,302.5,0,0,0.0,193.65248622241137,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2719,2719,True,329.5,0,0,0.0,206.05544609051069,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2778,2778,True,359.0,0,0,0.0,218.47949692145724,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2837,2837,True,306.0,0,0,0.0,195.33004587380597,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2896,2896,True,332.5,0,0,0.0,207.3011683590831,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_2955,2955,True,362.0,0,0,0.0,220.27437022736666,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_3014,3014,True,308.5,0,0,0.0,196.49619615983923,9,4,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_3073,3073,True,335.5,0,0,0.0,208.85349041330758,9,6,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_3132,3132,True,365.0,0,0,0.0,221.07647428357194,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_3191,3191,True,307.5,0,0,0.0,196.93688762048455,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_3250,3250,True,338.5,0,0,0.0,210.0345694035455,9,5,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
-adv_300,300,True,305.0,0,0,0.0,195.0428876121369,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_359,359,True,336.0,0,0,0.0,209.12934263779633,9,4,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_418,418,True,365.5,1,2,4.0,227.29723888672913,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_477,477,True,310.5,0,0,0.0,196.5768745976258,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_536,536,True,337.0,0,0,0.0,210.63085705758235,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_595,595,True,285.5,0,0,0.0,187.32568619204926,9,1,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_654,654,True,311.0,0,0,0.0,198.51124515177173,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_713,713,True,341.5,0,0,0.0,211.36253220255355,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_772,772,True,287.0,0,0,0.0,187.74691274403963,9,1,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_831,831,True,314.0,0,0,0.0,199.75578578761994,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_890,890,True,343.5,0,0,0.0,213.20430507110999,9,6,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_949,949,True,288.5,0,0,0.0,188.30354276003797,9,1,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1008,1008,True,317.0,0,0,0.0,200.82796261945833,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1067,1067,True,351.5,0,0,0.0,215.97729902931178,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1126,1126,True,291.0,0,0,0.0,189.18789906219118,9,3,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1185,1185,True,321.5,0,0,0.0,202.8079153058492,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1244,1244,True,349.0,1,3,1.0,223.89705351295495,10,7,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1303,1303,True,295.5,0,0,0.0,190.0875238054243,9,3,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1362,1362,True,331.0,0,0,0.0,201.37434867089522,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1421,1421,True,356.0,2,2,7.5,221.62691520834576,9,7,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1480,1480,True,297.0,0,0,0.0,190.48378937849313,9,4,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1539,1539,True,340.5,0,0,0.0,203.24325686560564,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1598,1598,True,358.0,2,2,12.5,221.17843546930516,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1657,1657,True,297.5,0,0,0.0,192.2690837224777,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1716,1716,True,335.5,0,0,0.0,207.45030362526347,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1775,1775,True,359.5,1,1,10.5,226.10610440141994,9,7,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1834,1834,True,302.5,0,0,0.0,190.02930751303958,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1893,1893,True,335.0,0,0,0.0,204.13996869852028,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_1952,1952,True,366.5,2,2,14.0,228.67144663970777,9,6,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2011,2011,True,303.5,0,0,0.0,196.2578018120302,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2070,2070,True,337.5,0,0,0.0,209.22797339962128,9,4,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2129,2129,True,367.0,2,2,18.5,227.08883845726254,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2188,2188,True,317.0,0,0,0.0,198.88903730228827,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2247,2247,True,336.5,0,1,0.0,213.57600592990184,9,4,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2306,2306,True,367.0,1,1,18.0,229.34491677525494,9,6,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2365,2365,True,310.5,0,0,0.0,198.12031478503937,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2424,2424,True,339.0,0,0,0.0,211.72004022328818,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2483,2483,True,287.0,0,0,0.0,187.9179481624996,9,1,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2542,2542,True,317.0,0,0,0.0,197.60684604023749,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2601,2601,True,342.5,0,0,0.0,213.0323062982409,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2660,2660,True,294.0,0,0,0.0,187.82020097252254,9,1,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2719,2719,True,316.0,0,0,0.0,200.60456349691646,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2778,2778,True,345.5,0,0,0.0,214.50186729489283,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2837,2837,True,289.5,0,0,0.0,189.09615308659633,9,2,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2896,2896,True,319.0,0,0,0.0,200.93154856151355,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_2955,2955,True,348.0,0,0,0.0,215.72485587002083,9,6,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_3014,3014,True,292.0,0,0,0.0,188.97951872632723,9,4,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_3073,3073,True,322.5,0,0,0.0,203.13196326374853,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_3132,3132,True,351.5,0,2,0.0,220.33941533936186,9,5,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_3191,3191,True,294.5,0,0,0.0,191.46588718639117,9,4,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_3250,3250,True,323.5,0,0,0.0,205.46258067673847,9,6,0.0,"advised: history, unconditioned + queue",corridor_actuated
-adv_300,300,True,297.5,0,0,0.0,190.76089966584473,9,4,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_359,359,True,329.5,0,0,0.0,206.78070091772253,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_418,418,True,360.5,1,2,1.0,224.31326504546814,9,7,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_477,477,True,300.0,0,0,0.0,192.46321330585673,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_536,536,True,335.0,1,1,1.5,213.8281647262601,10,7,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_595,595,True,285.5,0,0,0.0,187.38945470692875,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_654,654,True,305.0,0,0,0.0,194.89117056189374,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_713,713,True,343.5,0,1,0.0,213.5722523313238,9,7,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_772,772,True,289.5,0,0,0.0,188.97724799046037,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_831,831,True,307.5,0,0,0.0,196.13160248803874,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_890,890,True,336.0,0,1,0.0,214.57947481496043,9,7,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_949,949,True,287.5,0,0,0.0,187.61192623809535,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1008,1008,True,324.0,0,0,0.0,201.34145731106776,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1067,1067,True,349.0,1,1,3.0,222.87066988639606,10,8,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1126,1126,True,292.5,0,0,0.0,190.51144469881277,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1185,1185,True,321.5,1,1,5.0,206.36163282132014,10,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1244,1244,True,350.0,0,1,0.0,220.52809261988986,11,7,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1303,1303,True,296.0,0,0,0.0,189.2920739641414,9,3,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1362,1362,True,333.0,0,0,0.0,201.5391421519961,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1421,1421,True,356.0,1,1,2.0,222.59059518402046,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1480,1480,True,296.5,0,0,0.0,191.9890318553213,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1539,1539,True,339.0,0,0,0.0,206.3778084460594,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1598,1598,True,358.5,2,2,4.0,223.2481312965751,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1657,1657,True,298.5,0,0,0.0,192.45378133635006,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1716,1716,True,348.5,0,0,0.0,208.94188662371792,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1775,1775,True,361.5,1,1,5.0,223.27215822764026,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1834,1834,True,304.0,0,0,0.0,192.9746016337845,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1893,1893,True,335.0,0,0,0.0,205.48871329044903,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_1952,1952,True,366.5,2,2,10.0,227.07851754369918,9,4,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2011,2011,True,306.0,0,0,0.0,195.010194544253,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2070,2070,True,336.0,1,1,2.0,215.39134493008314,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2129,2129,True,368.0,2,2,15.5,226.7423760979708,9,7,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2188,2188,True,310.5,0,0,0.0,194.7724416769333,9,4,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2247,2247,True,336.0,0,1,0.0,213.3461017381392,9,4,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2306,2306,True,367.0,1,1,15.0,228.75616364376836,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2365,2365,True,311.0,0,0,0.0,198.19644034796102,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2424,2424,True,332.5,0,0,0.0,208.78584465858611,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2483,2483,True,287.0,0,0,0.0,187.77064516493658,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2542,2542,True,318.5,0,0,0.0,198.73422474624198,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2601,2601,True,337.5,0,0,0.0,210.0890583618153,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2660,2660,True,294.5,0,0,0.0,188.28360809222818,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2719,2719,True,309.0,0,0,0.0,196.8314507915299,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2778,2778,True,341.0,0,0,0.0,209.35266151283756,9,4,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2837,2837,True,287.5,0,0,0.0,188.03564846407727,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2896,2896,True,312.0,0,0,0.0,198.1835096520916,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_2955,2955,True,343.5,0,0,0.0,216.0105088482697,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_3014,3014,True,288.0,0,0,0.0,187.50269385278548,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_3073,3073,True,316.0,0,0,0.0,198.9667899064404,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_3132,3132,True,344.0,0,0,0.0,213.74434027719064,9,6,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_3191,3191,True,290.5,0,0,0.0,188.59167324900844,9,1,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_3250,3250,True,319.5,0,0,0.0,200.39324631215035,9,5,0.0,advised: history | cross demand + queue,corridor_actuated
-adv_300,300,True,302.0,0,0,0.0,196.75400278438372,10,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_359,359,True,332.5,0,0,0.0,211.24318125905836,10,7,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_418,418,True,366.0,1,2,1.0,233.35127615069254,12,10,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_477,477,True,304.5,0,0,0.0,199.12685752968872,10,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_536,536,True,337.0,1,1,1.0,221.77147179473687,13,11,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_595,595,True,292.5,0,0,0.0,192.3642134264069,10,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_654,654,True,308.5,0,0,0.0,199.58835258002205,10,7,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_713,713,True,338.5,0,0,0.0,224.24157394230508,12,10,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_772,772,True,296.0,0,0,0.0,194.48261086179488,10,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_831,831,True,310.5,0,0,0.0,201.73188548451128,10,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_890,890,True,339.5,0,1,0.0,221.59891329094864,11,9,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_949,949,True,298.5,0,0,0.0,196.09979017101188,10,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1008,1008,True,309.0,0,0,0.0,197.18216289335462,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1067,1067,True,348.5,1,1,1.0,224.93329734579294,13,10,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1126,1126,True,293.0,0,0,0.0,192.70090587195457,10,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1185,1185,True,321.5,1,1,5.0,207.4978562622723,10,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1244,1244,True,354.0,0,1,0.0,226.34160728336465,12,9,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1303,1303,True,296.0,0,0,0.0,190.3847863260006,10,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1362,1362,True,332.5,0,0,0.0,200.9106401958838,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1421,1421,True,355.5,1,1,2.5,221.39449356706257,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1480,1480,True,322.0,0,0,0.0,193.88028584278328,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1539,1539,True,342.5,0,0,0.0,202.49261124033154,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1598,1598,True,358.0,2,2,4.5,221.06882600839657,9,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1657,1657,True,299.0,0,0,0.0,192.65025181393875,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1716,1716,True,345.0,0,0,0.0,208.19038561577736,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1775,1775,True,362.0,1,1,5.0,222.20552916736904,9,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1834,1834,True,304.5,0,0,0.0,193.1179320484037,9,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1893,1893,True,335.5,0,0,0.0,206.4557593557346,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_1952,1952,True,365.5,2,2,10.0,227.1701810309326,9,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2011,2011,True,305.0,0,0,0.0,195.03249131976065,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2070,2070,True,335.0,1,1,2.0,213.11594031394495,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2129,2129,True,369.5,2,2,15.0,227.22768931713188,9,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2188,2188,True,311.0,0,0,0.0,196.6047706047414,9,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2247,2247,True,337.0,0,1,0.0,213.5580435366851,9,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2306,2306,True,366.5,1,1,15.0,229.32110224903946,9,7,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2365,2365,True,310.5,0,0,0.0,197.96012171707565,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2424,2424,True,334.5,0,0,0.0,206.50877472418068,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2483,2483,True,287.0,0,0,0.0,188.07861565164407,9,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2542,2542,True,315.5,0,0,0.0,198.04816156942218,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2601,2601,True,337.5,0,0,0.0,210.28071861169613,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2660,2660,True,293.5,0,0,0.0,187.3656803463287,9,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2719,2719,True,309.0,0,0,0.0,196.82845585930585,9,5,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2778,2778,True,344.5,0,0,0.0,210.93622024825325,9,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2837,2837,True,287.5,0,0,0.0,187.50518982887147,9,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2896,2896,True,312.5,0,0,0.0,199.63215363563575,10,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_2955,2955,True,349.0,0,0,0.0,219.011344272607,11,7,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_3014,3014,True,293.5,0,0,0.0,194.03175899286717,10,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_3073,3073,True,315.5,0,0,0.0,200.69122461231476,10,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_3132,3132,True,345.0,0,0,0.0,215.32482382901142,10,7,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_3191,3191,True,291.5,0,0,0.0,188.95528696917563,9,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_3250,3250,True,318.5,0,0,0.0,201.67958362320465,10,6,0.0,advised: history | cross demand + live state + queue,corridor_actuated
-adv_300,300,True,297.5,0,0,0.0,190.52610763399957,9,4,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_359,359,True,329.0,0,0,0.0,209.30914823668112,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_418,418,True,360.0,1,1,1.0,218.371017938539,9,7,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_477,477,True,299.5,0,0,0.0,193.58915410135486,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_536,536,True,335.5,0,0,0.0,211.00621598716816,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_595,595,True,285.5,0,0,0.0,187.41348342818478,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_654,654,True,306.5,0,0,0.0,196.4378199483779,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_713,713,True,333.0,0,0,0.0,210.60832300740745,9,7,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_772,772,True,287.0,0,0,0.0,188.0373204483935,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_831,831,True,306.5,0,0,0.0,195.53911450809622,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_890,890,True,337.5,0,0,0.0,213.06280396972204,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_949,949,True,287.5,0,0,0.0,188.15635626636407,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1008,1008,True,325.5,0,0,0.0,199.85167114457164,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1067,1067,True,350.0,0,0,0.0,215.45780382977182,9,8,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1126,1126,True,295.0,0,0,0.0,188.98677830936987,9,3,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1185,1185,True,321.5,0,0,0.0,204.185754261032,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1244,1244,True,354.5,0,0,0.0,215.88126382339402,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1303,1303,True,294.0,0,0,0.0,190.22682984286422,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1362,1362,True,333.0,0,0,0.0,202.53701308163673,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1421,1421,True,356.0,0,1,0.0,220.32538377618368,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1480,1480,True,296.5,0,0,0.0,190.92512040445624,9,3,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1539,1539,True,338.0,0,0,0.0,210.20139350088658,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1598,1598,True,357.0,1,1,3.0,221.77212610533397,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1657,1657,True,296.5,0,0,0.0,191.44960451771135,9,4,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1716,1716,True,370.0,0,0,0.0,212.1487426391919,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1775,1775,True,357.0,1,1,5.0,223.0329786737391,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1834,1834,True,301.5,0,0,0.0,190.59479756700955,9,4,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1893,1893,True,332.0,0,0,0.0,207.4881329197597,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_1952,1952,True,363.5,1,2,6.0,226.69936442027534,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2011,2011,True,302.5,0,0,0.0,196.37948218010797,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2070,2070,True,335.0,0,0,0.0,210.24747765989875,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2129,2129,True,370.0,1,1,12.0,227.64212055833724,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2188,2188,True,312.5,0,0,0.0,198.54914526074617,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2247,2247,True,335.5,0,0,0.0,208.9566879545033,9,4,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2306,2306,True,362.5,1,1,15.0,225.90695813626928,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2365,2365,True,306.0,0,0,0.0,194.01154560537896,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2424,2424,True,336.0,0,0,0.0,206.2137862575615,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2483,2483,True,287.0,0,0,0.0,187.85936575982907,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2542,2542,True,317.0,0,0,0.0,197.77536388759972,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2601,2601,True,339.5,0,0,0.0,208.828334908807,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2660,2660,True,294.5,0,0,0.0,187.75155962954702,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2719,2719,True,308.0,0,0,0.0,196.8799215276926,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2778,2778,True,339.0,0,0,0.0,210.90924418857463,9,7,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2837,2837,True,287.5,0,0,0.0,187.80038773218905,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2896,2896,True,316.0,0,0,0.0,197.2470028409289,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_2955,2955,True,343.0,0,0,0.0,211.72227188534868,9,6,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_3014,3014,True,289.0,0,0,0.0,187.47323968505506,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_3073,3073,True,315.0,0,0,0.0,199.06496427388606,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_3132,3132,True,347.5,0,0,0.0,212.46826025212968,9,7,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_3191,3191,True,289.5,0,0,0.0,188.008351005086,9,1,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_3250,3250,True,320.5,0,0,0.0,199.84266179070627,9,5,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
-adv_300,300,True,297.5,0,0,0.0,185.88178746364636,14,10,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_359,359,True,329.5,0,0,0.0,199.19823220549048,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_418,418,True,371.0,1,1,1.5,217.34104893866913,12,10,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_477,477,True,319.0,0,0,0.0,190.68917689260175,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_536,536,True,336.5,0,0,0.0,201.92975733033518,12,10,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_595,595,True,368.0,1,1,9.5,213.40300867328807,13,10,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_654,654,True,316.0,0,0,0.0,189.16754191825316,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_713,713,True,336.0,1,1,1.0,205.71498446172933,13,11,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_772,772,True,295.0,0,0,0.0,180.5680733369684,10,2,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_831,831,True,332.5,0,0,0.0,190.03491631264043,10,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_890,890,True,338.5,1,1,3.0,206.06827006553638,14,11,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_949,949,True,308.5,0,0,0.0,184.5156184779043,9,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1008,1008,True,312.5,0,0,0.0,185.88765637906087,9,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1067,1067,True,346.0,1,1,6.0,217.6228596814667,15,13,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1126,1126,True,289.0,0,0,0.0,182.04773586396925,14,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1185,1185,True,325.0,1,1,3.5,196.81460894721573,10,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1244,1244,True,354.0,2,2,1.5,212.14002720796628,13,9,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1303,1303,True,304.0,0,0,0.0,188.51686360504632,10,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1362,1362,True,329.5,1,1,6.0,205.8678899970468,9,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1421,1421,True,362.5,0,0,0.0,206.3305667470711,9,7,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1480,1480,True,297.5,0,0,0.0,180.3790888193691,9,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1539,1539,True,343.0,0,0,0.0,193.49124993755865,9,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1598,1598,True,356.0,2,2,12.5,209.59130801976912,11,7,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1657,1657,True,302.5,0,0,0.0,182.9084724099626,9,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1716,1716,True,338.5,0,0,0.0,194.5689703635384,9,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1775,1775,True,378.0,1,1,4.0,207.06156514371676,9,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1834,1834,True,306.0,0,0,0.0,184.59656091596713,9,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1893,1893,True,335.5,1,1,4.5,201.39360738732407,9,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_1952,1952,True,366.5,2,2,13.5,219.93127499517155,11,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2011,2011,True,306.0,0,0,0.0,187.65040385197804,9,3,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2070,2070,True,337.0,1,1,3.0,203.50874828394836,9,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2129,2129,True,371.0,2,2,18.0,221.40981987809974,11,8,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2188,2188,True,316.0,0,0,0.0,188.50026291053337,9,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2247,2247,True,340.0,1,1,0.5,204.84076507818136,11,7,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2306,2306,True,366.5,1,1,19.5,215.2119918651525,11,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2365,2365,True,318.0,0,0,0.0,186.80023025288125,9,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2424,2424,True,337.0,0,0,0.0,192.46767931769733,9,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2483,2483,True,282.0,0,0,0.0,176.9822346030591,9,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2542,2542,True,313.5,0,0,0.0,188.2855795680724,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2601,2601,True,340.5,0,0,0.0,194.82407426187,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2660,2660,True,297.0,0,0,0.0,183.07925618729686,9,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2719,2719,True,315.0,0,0,0.0,186.87827356588167,9,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2778,2778,True,341.0,0,1,0.0,203.88995115751047,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2837,2837,True,286.5,0,0,0.0,177.47088001774677,9,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2896,2896,True,314.5,0,0,0.0,187.52261085214698,10,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_2955,2955,True,345.0,1,1,2.0,202.90788339386316,13,8,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_3014,3014,True,287.5,0,0,0.0,183.07866687283123,10,2,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_3073,3073,True,317.0,0,0,0.0,188.16079659678581,10,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_3132,3132,True,349.5,0,0,0.0,195.63592495412826,9,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_3191,3191,True,323.5,0,0,0.0,186.2228220169315,9,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
-adv_3250,3250,True,317.0,0,0,0.0,193.54225695732606,9,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+id,depart,advised,travel_time,stops,near_stops,wait,fuel_g,elec_wh,replans,advice_changes,lost_alignment,broken_promises,condition,scenario
+base_300,300,False,314.0,1,1,21.5,215.11157243236877,0.0,0,0,0,,drive at limit,corridor_fixed
+base_359,359,False,341.5,4,4,37.0,241.75971221861843,0.0,0,0,0,,drive at limit,corridor_fixed
+base_418,418,False,313.5,1,1,7.5,199.76000352517448,0.0,0,0,0,,drive at limit,corridor_fixed
+base_477,477,False,320.0,1,1,20.5,207.9913949796712,0.0,0,0,0,,drive at limit,corridor_fixed
+base_536,536,False,349.5,2,2,28.5,225.39119068607317,0.0,0,0,0,,drive at limit,corridor_fixed
+base_595,595,False,297.0,1,1,6.5,195.87739932028708,0.0,0,0,0,,drive at limit,corridor_fixed
+base_654,654,False,322.0,1,2,21.0,222.70507930070534,0.0,0,0,0,,drive at limit,corridor_fixed
+base_713,713,False,352.5,2,3,32.0,230.55411392518752,0.0,0,0,0,,drive at limit,corridor_fixed
+base_772,772,False,304.5,1,1,11.5,198.49176537586047,0.0,0,0,0,,drive at limit,corridor_fixed
+base_831,831,False,332.0,1,1,18.5,210.38185397387355,0.0,0,0,0,,drive at limit,corridor_fixed
+base_890,890,False,367.0,2,2,31.5,222.51574706344255,0.0,0,0,0,,drive at limit,corridor_fixed
+base_949,949,False,306.5,1,1,13.0,197.87990640973857,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1008,1008,False,334.5,1,2,18.5,208.8052811731056,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1067,1067,False,359.0,3,4,46.5,252.15145511765965,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1126,1126,False,321.5,1,1,14.5,198.85925528482946,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1185,1185,False,335.0,1,2,19.0,215.9051624089779,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1244,1244,False,360.0,5,5,52.5,258.1539017378601,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1303,1303,False,307.5,1,1,15.5,199.0164284309189,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1362,1362,False,333.5,1,3,22.0,235.371888133751,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1421,1421,False,374.5,2,3,43.5,231.60087713370575,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1480,1480,False,321.0,1,1,16.5,201.06628275364054,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1539,1539,False,338.0,1,2,19.5,222.02335844131005,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1598,1598,False,381.0,2,3,42.5,232.23632793379562,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1657,1657,False,311.0,1,1,14.5,199.53340089157876,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1716,1716,False,373.5,2,2,13.5,219.70890973472365,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1775,1775,False,382.5,2,3,38.5,226.77533754735228,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1834,1834,False,312.0,1,1,12.5,202.27418738073078,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1893,1893,False,337.5,4,4,33.5,240.76033977314347,0.0,0,0,0,,drive at limit,corridor_fixed
+base_1952,1952,False,368.5,5,5,64.5,261.12666208563394,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2011,2011,False,327.0,1,1,14.5,198.3227971387663,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2070,2070,False,343.5,2,2,28.5,232.3487062053073,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2129,2129,False,371.5,5,5,65.0,262.36238780693446,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2188,2188,False,322.0,1,1,16.5,205.89954174152248,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2247,2247,False,343.5,2,3,30.5,238.53829881468405,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2306,2306,False,302.0,1,1,6.0,192.88407514585631,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2365,2365,False,319.0,1,2,22.5,217.708467646282,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2424,2424,False,351.0,2,2,33.0,226.70107546934807,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2483,2483,False,299.0,1,1,11.0,198.2378016536469,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2542,2542,False,322.0,1,3,20.5,224.51455610174887,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2601,2601,False,356.0,2,3,34.5,232.54458404794966,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2660,2660,False,304.0,1,1,12.0,196.5273072481828,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2719,2719,False,329.0,2,2,23.0,225.93005954823303,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2778,2778,False,372.5,3,5,28.0,239.04261380785158,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2837,2837,False,301.5,1,1,10.0,197.89111595271254,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2896,2896,False,331.5,2,3,22.0,230.90718489158058,0.0,0,0,0,,drive at limit,corridor_fixed
+base_2955,2955,False,359.0,4,4,51.5,253.86002562778137,0.0,0,0,0,,drive at limit,corridor_fixed
+base_3014,3014,False,306.5,1,1,14.5,198.97900494609868,0.0,0,0,0,,drive at limit,corridor_fixed
+base_3073,3073,False,331.5,1,1,26.0,224.24384125678196,0.0,0,0,0,,drive at limit,corridor_fixed
+base_3132,3132,False,358.5,5,5,54.5,256.19566208563396,0.0,0,0,0,,drive at limit,corridor_fixed
+base_3191,3191,False,309.5,2,1,9.5,199.98598704375732,0.0,0,0,0,,drive at limit,corridor_fixed
+base_3250,3250,False,336.0,2,3,24.5,232.17718173992571,0.0,0,0,0,,drive at limit,corridor_fixed
+adv_300,300,True,324.0,0,1,0.0,206.81346951944235,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_359,359,True,371.5,1,2,8.0,224.62344128562083,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_418,418,True,396.5,2,2,29.0,236.05936220765903,0.0,9,3,0,0.0,advised: exact plan,corridor_fixed
+adv_477,477,True,337.5,0,1,0.0,205.55297603171843,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_536,536,True,368.5,2,2,8.5,224.12678570647395,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_595,595,True,308.0,1,1,1.5,198.75509588650246,0.0,9,4,0,1.0,advised: exact plan,corridor_fixed
+adv_654,654,True,335.5,1,1,2.0,208.61508212671203,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_713,713,True,367.0,2,2,9.0,224.67324333139513,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_772,772,True,306.0,0,1,0.0,196.76791203235678,0.0,9,3,0,0.0,advised: exact plan,corridor_fixed
+adv_831,831,True,338.5,1,1,6.0,212.3834338184921,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_890,890,True,369.5,2,2,13.0,227.962868582254,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_949,949,True,309.0,1,1,2.5,199.6745271376017,0.0,9,4,0,1.0,advised: exact plan,corridor_fixed
+adv_1008,1008,True,344.0,1,1,6.5,215.52334337063263,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1067,1067,True,368.0,2,2,15.0,229.18353026396744,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1126,1126,True,307.5,1,1,1.5,202.15710519277607,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_1185,1185,True,346.0,1,1,6.5,213.78825859968563,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1244,1244,True,371.0,2,2,17.0,229.23219677662732,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1303,1303,True,313.5,1,1,3.5,201.36372270611344,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_1362,1362,True,343.0,1,1,5.0,214.4840011080769,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1421,1421,True,379.5,2,2,14.5,228.49197538614058,0.0,9,3,0,0.0,advised: exact plan,corridor_fixed
+adv_1480,1480,True,325.0,0,1,0.0,201.816254322621,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1539,1539,True,351.0,1,1,6.5,214.23513526417284,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1598,1598,True,379.5,2,2,21.5,232.77622767856133,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_1657,1657,True,319.5,1,1,1.5,204.37646606735876,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_1716,1716,True,355.0,1,1,8.0,219.73409149389892,0.0,9,6,0,0.0,advised: exact plan,corridor_fixed
+adv_1775,1775,True,388.5,2,2,25.5,236.8749477857135,0.0,9,3,0,0.0,advised: exact plan,corridor_fixed
+adv_1834,1834,True,328.0,1,1,4.5,208.92223688495602,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_1893,1893,True,355.5,1,1,6.0,219.00182689255743,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_1952,1952,True,398.0,2,2,25.0,235.17586344329348,0.0,9,3,0,0.0,advised: exact plan,corridor_fixed
+adv_2011,2011,True,340.0,1,1,1.5,207.57680306111038,0.0,9,6,0,1.0,advised: exact plan,corridor_fixed
+adv_2070,2070,True,360.0,1,2,6.5,221.78248988812715,0.0,9,6,0,0.0,advised: exact plan,corridor_fixed
+adv_2129,2129,True,397.5,2,2,29.5,237.4374567889537,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_2188,2188,True,337.0,1,1,2.0,205.59984851655489,0.0,9,4,0,1.0,advised: exact plan,corridor_fixed
+adv_2247,2247,True,360.0,2,2,8.0,224.6745197693397,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_2306,2306,True,408.5,2,2,33.0,239.88543109107795,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_2365,2365,True,348.0,1,1,3.5,212.4306351594307,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_2424,2424,True,364.5,2,2,8.0,227.17521472461934,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_2483,2483,True,304.0,0,1,0.0,199.4184825221147,0.0,9,3,0,0.0,advised: exact plan,corridor_fixed
+adv_2542,2542,True,335.5,0,1,0.0,206.06060102635414,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_2601,2601,True,368.0,2,2,11.0,227.61480013132652,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_2660,2660,True,307.5,1,1,2.5,200.65487092658648,0.0,9,3,0,1.0,advised: exact plan,corridor_fixed
+adv_2719,2719,True,331.5,1,1,3.5,211.59818475452266,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_2778,2778,True,373.5,2,2,12.0,228.98895416315926,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_2837,2837,True,312.5,1,1,1.5,200.94505885891826,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_2896,2896,True,342.0,1,1,5.0,213.79523304042743,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_2955,2955,True,380.5,2,2,15.5,227.46708278353094,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_3014,3014,True,323.0,1,1,2.0,200.25045926274925,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_3073,3073,True,359.0,1,1,6.0,215.64528605170196,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_3132,3132,True,371.5,2,2,16.5,229.32762483182455,0.0,9,4,0,0.0,advised: exact plan,corridor_fixed
+adv_3191,3191,True,315.0,1,1,1.5,203.30529233524695,0.0,9,5,0,1.0,advised: exact plan,corridor_fixed
+adv_3250,3250,True,354.5,1,1,5.0,215.87753408565547,0.0,9,5,0,0.0,advised: exact plan,corridor_fixed
+adv_300,300,True,324.0,0,0,0.0,205.2951973696075,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_359,359,True,363.0,0,2,0.0,223.53223933666732,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_418,418,True,382.0,1,1,25.0,236.08489725002045,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_477,477,True,330.5,0,0,0.0,203.93262752843327,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_536,536,True,398.0,1,2,1.5,229.03211431689894,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_595,595,True,305.5,0,0,0.0,194.47495732404695,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_654,654,True,336.0,0,0,0.0,208.75850766827213,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_713,713,True,364.0,2,2,3.5,226.28718444159202,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_772,772,True,306.5,0,0,0.0,194.43597245906994,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_831,831,True,351.5,0,0,0.0,213.08028076092364,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_890,890,True,367.5,1,2,6.0,226.06107686590204,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_949,949,True,310.0,0,0,0.0,197.79518490957437,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1008,1008,True,341.5,0,0,0.0,206.6384900546242,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1067,1067,True,372.5,2,2,9.0,229.15898526662292,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1126,1126,True,315.5,0,0,0.0,198.4591676339256,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1185,1185,True,342.0,0,1,0.0,212.53977213589008,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1244,1244,True,374.5,2,2,12.0,230.47210965176336,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1303,1303,True,313.5,0,0,0.0,201.7980702745166,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1362,1362,True,344.0,0,1,0.0,213.29027912353828,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1421,1421,True,380.5,1,2,12.0,229.93136233232156,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1480,1480,True,323.0,0,0,0.0,202.73303111822136,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1539,1539,True,345.0,0,1,0.0,214.51528959951705,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1598,1598,True,393.0,2,2,17.0,235.90315726367797,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1657,1657,True,333.0,0,0,0.0,202.33516440157572,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1716,1716,True,367.0,0,1,0.0,217.77727870107498,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1775,1775,True,381.0,2,2,21.0,235.68788273834755,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1834,1834,True,323.5,0,1,0.0,207.01338301036097,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1893,1893,True,360.5,0,1,0.0,217.74196784848337,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_1952,1952,True,398.0,1,2,21.0,234.80179896512976,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2011,2011,True,340.5,0,0,0.0,203.23595444866808,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2070,2070,True,357.0,0,1,0.0,222.38130614682782,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2129,2129,True,397.5,1,2,24.0,237.89334442127353,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2188,2188,True,337.0,0,0,0.0,204.84954576381315,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2247,2247,True,358.5,1,2,1.5,222.08005486397525,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2306,2306,True,407.5,2,2,28.5,239.58790568139304,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2365,2365,True,347.0,0,0,0.0,210.38364852878976,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2424,2424,True,386.5,2,2,1.5,227.04568534494786,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2483,2483,True,326.0,0,0,0.0,195.26106772908238,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2542,2542,True,332.0,0,0,0.0,206.63411782395767,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2601,2601,True,367.5,2,2,5.0,227.45521115615617,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2660,2660,True,307.0,0,0,0.0,194.7824182410793,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2719,2719,True,333.0,0,0,0.0,208.4326626526556,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2778,2778,True,370.5,2,2,8.5,229.62012571246143,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2837,2837,True,310.0,0,0,0.0,200.16151978899805,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2896,2896,True,342.0,0,0,0.0,212.08196961246858,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_2955,2955,True,382.5,2,2,11.5,227.37208728118344,0.0,9,3,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_3014,3014,True,327.0,0,0,0.0,205.71517426342763,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_3073,3073,True,357.5,0,1,0.0,214.13427066390074,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_3132,3132,True,380.0,2,2,12.5,229.55850399369643,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_3191,3191,True,322.5,0,0,0.0,201.08808726555563,0.0,9,5,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_3250,3250,True,358.0,0,1,0.0,216.15739054559432,0.0,9,4,0,0.0,advised: exact plan + queue,corridor_fixed
+adv_300,300,True,328.5,0,0,0.0,188.88574187909245,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_359,359,True,373.0,1,2,7.0,215.8449007891623,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_418,418,True,384.0,2,2,32.5,222.34303688075772,0.0,10,6,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_477,477,True,333.5,0,0,0.0,194.01909200315527,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_536,536,True,365.0,2,2,7.0,212.48181865878337,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_595,595,True,399.5,1,2,32.5,226.71066407282458,0.0,11,6,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_654,654,True,340.5,1,1,6.5,203.29820384395313,0.0,10,5,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_713,713,True,367.0,2,2,12.0,218.47981007650776,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_772,772,True,305.5,0,0,0.0,190.81890406338042,0.0,10,6,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_831,831,True,346.5,0,1,0.0,202.35999484107123,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_890,890,True,373.0,2,2,18.0,218.40490266747076,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_949,949,True,310.0,0,1,0.0,190.2541400228733,0.0,11,6,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1008,1008,True,344.0,0,1,0.0,202.69862809890455,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1067,1067,True,368.0,2,2,20.5,214.3990452876623,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1126,1126,True,319.5,0,0,0.0,185.68955842018644,0.0,13,7,4,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1185,1185,True,354.0,1,1,8.0,206.03103911997803,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1244,1244,True,376.0,2,2,17.5,218.27729876937855,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1303,1303,True,325.5,0,0,0.0,189.61493679291624,0.0,15,9,6,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1362,1362,True,347.0,1,1,1.5,199.9537459762578,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1421,1421,True,376.0,2,2,34.0,222.38801925587748,0.0,11,5,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1480,1480,True,321.0,0,0,0.0,191.3566443000255,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1539,1539,True,347.5,1,1,4.5,201.20574852906154,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1598,1598,True,386.5,1,1,15.0,220.0456966059991,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1657,1657,True,320.5,0,0,0.0,193.1140939333078,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1716,1716,True,367.5,1,1,8.5,210.09871512695835,0.0,10,5,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1775,1775,True,394.0,2,2,25.5,226.1738149486796,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1834,1834,True,331.0,1,1,2.5,198.41598140805942,0.0,9,6,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1893,1893,True,348.0,1,2,12.5,213.7459210134968,0.0,11,5,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_1952,1952,True,398.5,2,2,24.5,226.28539166598495,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2011,2011,True,341.0,0,0,0.0,203.5168700033527,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2070,2070,True,353.5,1,2,11.5,207.96493981245442,0.0,10,5,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2129,2129,True,399.5,2,2,43.0,235.72018176111183,0.0,11,6,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2188,2188,True,338.5,0,1,0.0,202.07334200186313,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2247,2247,True,363.0,1,2,3.5,208.51111140157766,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2306,2306,True,407.5,2,2,29.0,232.18885976743442,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2365,2365,True,347.0,0,0,0.0,198.7851446137275,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2424,2424,True,386.5,2,2,4.0,222.09523232465298,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2483,2483,True,326.0,0,0,0.0,191.24899479217513,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2542,2542,True,335.0,0,1,0.0,198.65439094842282,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2601,2601,True,369.5,2,2,12.0,218.06778789359635,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2660,2660,True,316.0,0,0,0.0,185.85380754242755,0.0,15,8,6,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2719,2719,True,336.0,0,0,0.0,194.05215381832616,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2778,2778,True,380.0,2,2,8.5,216.27242733391932,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2837,2837,True,313.5,0,1,0.0,190.73901391331623,0.0,11,6,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2896,2896,True,342.5,1,1,5.0,204.03190244164634,0.0,10,4,1,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_2955,2955,True,381.0,2,2,14.5,218.0423221372059,0.0,9,3,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_3014,3014,True,323.5,0,1,0.0,197.65368585508358,0.0,11,6,2,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_3073,3073,True,354.5,0,0,0.0,203.9196749771403,0.0,9,5,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_3132,3132,True,376.5,2,2,20.5,218.83063145801347,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_3191,3191,True,316.0,1,1,0.5,190.5358958148267,0.0,9,6,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+adv_3250,3250,True,355.0,1,1,4.0,206.95302042280667,0.0,9,4,0,0.0,"advised: exact plan + queue, realistic driver",corridor_fixed
+base_300,300,False,318.0,1,1,16.5,198.81715253663998,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_359,359,False,344.5,3,3,34.5,231.48912015309435,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_418,418,False,317.0,1,1,3.5,199.66755152589056,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_477,477,False,321.0,1,1,20.0,204.12940836306763,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_536,536,False,355.0,2,2,28.5,221.58490915024822,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_595,595,False,307.0,0,1,0.0,190.1119327417716,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_654,654,False,324.5,1,2,21.0,213.6822846330528,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_713,713,False,354.5,2,3,30.0,234.58534199251034,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_772,772,False,310.0,1,1,9.5,201.656626420419,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_831,831,False,352.5,1,1,7.5,207.74453030932708,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_890,890,False,369.0,2,2,29.5,225.08544832419045,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_949,949,False,308.0,1,1,13.5,196.40791842361077,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1008,1008,False,342.0,1,1,17.0,214.63308898764888,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1067,1067,False,359.5,3,4,43.0,241.2926098536214,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1126,1126,False,319.0,1,1,8.0,201.65217536238745,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1185,1185,False,334.5,1,2,19.0,218.7599441013595,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1244,1244,False,363.0,3,4,44.5,239.44655841024263,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1303,1303,False,320.5,1,1,8.5,194.01784163251634,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1362,1362,False,336.5,1,2,20.0,218.70182662984354,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1421,1421,False,375.0,2,3,42.0,238.24966013825627,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1480,1480,False,323.5,1,1,14.5,204.9569322141867,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1539,1539,False,339.0,1,2,19.5,224.41878725080136,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1598,1598,False,385.5,2,3,39.5,236.1489194551707,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1657,1657,False,311.5,1,1,18.0,196.84131803429534,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1716,1716,False,358.5,1,2,11.5,228.1206237905374,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1775,1775,False,402.5,3,4,43.0,248.0910038496111,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1834,1834,False,314.5,1,1,15.0,203.48677012602113,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1893,1893,False,341.5,3,4,31.0,233.67288482798114,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_1952,1952,False,374.0,3,3,60.0,245.2185639699719,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2011,2011,False,327.5,1,1,12.5,205.97610644905947,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2070,2070,False,346.0,2,2,27.0,223.85553650211503,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2129,2129,False,376.5,3,5,58.0,248.42366778377405,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2188,2188,False,320.5,1,1,15.0,200.25416223048276,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2247,2247,False,355.0,2,3,20.0,227.82238658523568,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2306,2306,False,303.5,0,1,0.0,190.453103713897,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2365,2365,False,342.0,1,1,14.5,212.8843968343023,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2424,2424,False,357.0,2,2,30.0,219.72201677164153,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2483,2483,False,327.0,1,1,6.5,197.25514726819551,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2542,2542,False,326.0,1,1,19.5,211.76055398442995,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2601,2601,False,358.5,2,3,33.5,236.71225415545763,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2660,2660,False,311.5,1,1,4.0,190.32702778919045,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2719,2719,False,331.0,1,2,20.0,212.9154630601173,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2778,2778,False,378.5,2,3,36.0,240.93253791986461,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2837,2837,False,325.5,1,1,12.5,199.6148669863522,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2896,2896,False,331.0,2,2,21.5,221.12853272073866,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_2955,2955,False,361.5,3,3,43.0,237.85801134953067,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_3014,3014,False,322.0,1,1,12.0,197.3122635204957,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_3073,3073,False,336.0,1,1,23.5,209.92720391989727,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_3132,3132,False,366.0,2,4,41.5,239.83582192336095,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_3191,3191,False,310.5,1,1,11.5,198.38407122297437,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_3250,3250,False,338.5,1,2,20.0,224.72197211978977,0.0,0,0,0,,"drive at limit, realistic driver",corridor_fixed
+base_300,300,False,292.5,2,2,2.0,203.53003141218574,0.0,0,0,0,,drive at limit,corridor_actuated
+base_359,359,False,321.5,3,3,23.0,227.01361634202723,0.0,0,0,0,,drive at limit,corridor_actuated
+base_418,418,False,277.0,0,0,0.0,185.20615474859676,0.0,0,0,0,,drive at limit,corridor_actuated
+base_477,477,False,300.0,0,1,0.0,197.28119584924622,0.0,0,0,0,,drive at limit,corridor_actuated
+base_536,536,False,330.0,1,3,2.5,204.92067317701205,0.0,0,0,0,,drive at limit,corridor_actuated
+base_595,595,False,278.5,0,0,0.0,183.8842125351171,0.0,0,0,0,,drive at limit,corridor_actuated
+base_654,654,False,304.5,2,2,8.0,205.31532584533366,0.0,0,0,0,,drive at limit,corridor_actuated
+base_713,713,False,327.5,3,3,31.5,224.1594681171296,0.0,0,0,0,,drive at limit,corridor_actuated
+base_772,772,False,286.0,0,0,0.0,185.12123309113184,0.0,0,0,0,,drive at limit,corridor_actuated
+base_831,831,False,307.5,2,2,11.5,205.85752338636289,0.0,0,0,0,,drive at limit,corridor_actuated
+base_890,890,False,330.5,3,3,23.0,230.74539418504878,0.0,0,0,0,,drive at limit,corridor_actuated
+base_949,949,False,278.5,0,0,0.0,185.60354075622908,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1008,1008,False,305.0,2,2,14.5,210.75808419728537,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1067,1067,False,297.0,1,1,2.0,199.53984881125652,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1126,1126,False,289.5,0,0,0.0,193.3016611167632,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1185,1185,False,312.0,1,1,20.0,206.27490625133672,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1244,1244,False,345.5,4,4,42.5,238.59345418934626,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1303,1303,False,295.0,0,1,0.0,194.29046161196598,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1362,1362,False,326.0,2,2,14.5,208.53901123445777,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1421,1421,False,346.5,3,3,35.0,222.9168414572068,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1480,1480,False,297.0,1,1,1.0,194.15657136441118,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1539,1539,False,336.0,2,2,9.5,204.34664492032172,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1598,1598,False,350.5,3,3,46.5,242.77141925924758,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1657,1657,False,297.0,1,1,1.5,194.83468266994979,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1716,1716,False,320.0,2,2,26.5,221.60730678648778,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1775,1775,False,351.5,4,4,53.0,244.87508371944804,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1834,1834,False,297.5,1,2,5.5,202.69502489919248,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1893,1893,False,327.0,2,3,32.0,224.1220030177623,0.0,0,0,0,,drive at limit,corridor_actuated
+base_1952,1952,False,357.0,3,3,54.5,244.8160709954541,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2011,2011,False,299.5,1,1,9.0,200.7683558378026,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2070,2070,False,330.0,2,2,31.5,222.107886033576,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2129,2129,False,279.0,0,0,0.0,183.97617998722595,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2188,2188,False,319.5,1,1,2.0,194.69278760162504,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2247,2247,False,332.5,2,2,19.5,207.9692298654628,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2306,2306,False,279.0,0,0,0.0,184.46630162991067,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2365,2365,False,293.5,1,1,3.5,199.79443400897483,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2424,2424,False,328.0,3,3,19.0,230.4981251965081,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2483,2483,False,279.5,0,0,0.0,184.40347716023032,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2542,2542,False,320.5,1,1,6.0,195.64081061577366,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2601,2601,False,331.0,3,3,24.0,227.89720020638643,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2660,2660,False,288.0,0,0,0.0,185.7796978607996,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2719,2719,False,303.5,2,2,11.5,206.26863492101222,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2778,2778,False,332.5,3,3,32.0,238.16583942360415,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2837,2837,False,281.5,0,0,0.0,183.55144846506994,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2896,2896,False,310.5,2,2,15.0,209.33484252260064,0.0,0,0,0,,drive at limit,corridor_actuated
+base_2955,2955,False,338.5,4,5,33.5,242.63812820732934,0.0,0,0,0,,drive at limit,corridor_actuated
+base_3014,3014,False,289.0,0,0,0.0,188.4462257077802,0.0,0,0,0,,drive at limit,corridor_actuated
+base_3073,3073,False,309.0,2,2,13.0,213.6690056260483,0.0,0,0,0,,drive at limit,corridor_actuated
+base_3132,3132,False,338.5,4,5,36.0,244.78050360485537,0.0,0,0,0,,drive at limit,corridor_actuated
+base_3191,3191,False,287.0,0,0,0.0,185.07533395697024,0.0,0,0,0,,drive at limit,corridor_actuated
+base_3250,3250,False,314.0,2,2,12.0,215.94142497498132,0.0,0,0,0,,drive at limit,corridor_actuated
+adv_300,300,True,318.5,0,0,0.0,201.36484703078625,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_359,359,True,348.5,0,0,0.0,214.80883887564391,0.0,9,7,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_418,418,True,379.5,1,1,2.5,229.34779792438843,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_477,477,True,321.5,0,0,0.0,202.98991034558114,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_536,536,True,351.5,0,0,0.0,216.11869860965461,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_595,595,True,298.0,0,0,0.0,194.33855956249784,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_654,654,True,325.0,0,0,0.0,204.73897449164048,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_713,713,True,354.0,0,0,0.0,216.56302417985688,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_772,772,True,301.0,0,0,0.0,194.72090316739155,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_831,831,True,328.5,0,0,0.0,205.17823061519906,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_890,890,True,357.0,0,0,0.0,218.2978191235122,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_949,949,True,305.5,0,0,0.0,195.1119502075486,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1008,1008,True,330.5,0,0,0.0,207.16120271740996,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1067,1067,True,360.0,0,0,0.0,219.51652099611465,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1126,1126,True,307.0,0,0,0.0,196.22940115538964,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1185,1185,True,334.0,0,0,0.0,207.71859718389666,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1244,1244,True,363.5,0,0,0.0,220.6387659844223,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1303,1303,True,310.0,0,0,0.0,197.85128752274434,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1362,1362,True,336.0,0,0,0.0,209.26755761199118,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1421,1421,True,365.5,0,1,0.0,223.48132110774154,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1480,1480,True,308.5,0,0,0.0,197.84046240095205,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1539,1539,True,339.5,0,0,0.0,210.08269401493763,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1598,1598,True,372.5,1,1,4.5,225.8899907883313,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1657,1657,True,312.0,0,0,0.0,198.84662341985518,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1716,1716,True,346.0,0,0,0.0,210.82747915352965,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1775,1775,True,372.0,1,1,6.5,227.0347483251898,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1834,1834,True,315.0,0,0,0.0,199.33671371493023,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1893,1893,True,345.0,0,0,0.0,213.06040584613075,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_1952,1952,True,375.0,1,1,7.5,228.6275238645643,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2011,2011,True,317.5,0,0,0.0,201.62931529394018,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2070,2070,True,347.5,0,0,0.0,214.44962272391635,0.0,9,7,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2129,2129,True,378.0,1,1,13.5,229.964820305913,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2188,2188,True,320.5,0,0,0.0,202.73516163246603,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2247,2247,True,350.5,0,0,0.0,215.49625429295304,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2306,2306,True,384.0,1,1,16.5,231.9265175712092,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2365,2365,True,323.5,0,0,0.0,203.91503659563077,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2424,2424,True,353.5,0,0,0.0,217.00995628803994,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2483,2483,True,300.0,0,0,0.0,194.6372271874806,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2542,2542,True,326.5,0,0,0.0,205.9922014372172,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2601,2601,True,358.0,0,0,0.0,216.43113654766782,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2660,2660,True,302.5,0,0,0.0,193.65248622241137,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2719,2719,True,329.5,0,0,0.0,206.05544609051069,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2778,2778,True,359.0,0,0,0.0,218.47949692145724,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2837,2837,True,306.0,0,0,0.0,195.33004587380597,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2896,2896,True,332.5,0,0,0.0,207.3011683590831,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_2955,2955,True,362.0,0,0,0.0,220.27437022736666,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_3014,3014,True,308.5,0,0,0.0,196.49619615983923,0.0,9,4,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_3073,3073,True,335.5,0,0,0.0,208.85349041330758,0.0,9,6,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_3132,3132,True,365.0,0,0,0.0,221.07647428357194,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_3191,3191,True,307.5,0,0,0.0,196.93688762048455,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_3250,3250,True,338.5,0,0,0.0,210.0345694035455,0.0,9,5,0,0.0,advised: nominal plan (ignores actuation) + queue,corridor_actuated
+adv_300,300,True,305.0,0,0,0.0,195.0428876121369,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_359,359,True,336.0,0,0,0.0,209.12934263779633,0.0,9,4,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_418,418,True,365.5,1,2,4.0,227.29723888672913,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_477,477,True,310.5,0,0,0.0,196.5768745976258,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_536,536,True,337.0,0,0,0.0,210.63085705758235,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_595,595,True,285.5,0,0,0.0,187.32568619204926,0.0,9,1,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_654,654,True,311.0,0,0,0.0,198.51124515177173,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_713,713,True,341.5,0,0,0.0,211.36253220255355,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_772,772,True,287.0,0,0,0.0,187.74691274403963,0.0,9,1,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_831,831,True,314.0,0,0,0.0,199.75578578761994,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_890,890,True,343.5,0,0,0.0,213.20430507110999,0.0,9,6,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_949,949,True,288.5,0,0,0.0,188.30354276003797,0.0,9,1,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1008,1008,True,317.0,0,0,0.0,200.82796261945833,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1067,1067,True,351.5,0,0,0.0,215.97729902931178,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1126,1126,True,291.0,0,0,0.0,189.18789906219118,0.0,9,3,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1185,1185,True,321.5,0,0,0.0,202.8079153058492,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1244,1244,True,349.0,1,3,1.0,223.89705351295495,0.0,10,7,1,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1303,1303,True,295.5,0,0,0.0,190.0875238054243,0.0,9,3,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1362,1362,True,331.0,0,0,0.0,201.37434867089522,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1421,1421,True,356.0,2,2,7.5,221.62691520834576,0.0,9,7,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1480,1480,True,297.0,0,0,0.0,190.48378937849313,0.0,9,4,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1539,1539,True,340.5,0,0,0.0,203.24325686560564,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1598,1598,True,358.0,2,2,12.5,221.17843546930516,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1657,1657,True,297.5,0,0,0.0,192.2690837224777,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1716,1716,True,335.5,0,0,0.0,207.45030362526347,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1775,1775,True,359.5,1,1,10.5,226.10610440141994,0.0,9,7,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1834,1834,True,302.5,0,0,0.0,190.02930751303958,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1893,1893,True,335.0,0,0,0.0,204.13996869852028,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_1952,1952,True,366.5,2,2,14.0,228.67144663970777,0.0,9,6,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2011,2011,True,303.5,0,0,0.0,196.2578018120302,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2070,2070,True,337.5,0,0,0.0,209.22797339962128,0.0,9,4,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2129,2129,True,367.0,2,2,18.5,227.08883845726254,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2188,2188,True,317.0,0,0,0.0,198.88903730228827,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2247,2247,True,336.5,0,1,0.0,213.57600592990184,0.0,9,4,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2306,2306,True,367.0,1,1,18.0,229.34491677525494,0.0,9,6,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2365,2365,True,310.5,0,0,0.0,198.12031478503937,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2424,2424,True,339.0,0,0,0.0,211.72004022328818,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2483,2483,True,287.0,0,0,0.0,187.9179481624996,0.0,9,1,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2542,2542,True,317.0,0,0,0.0,197.60684604023749,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2601,2601,True,342.5,0,0,0.0,213.0323062982409,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2660,2660,True,294.0,0,0,0.0,187.82020097252254,0.0,9,1,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2719,2719,True,316.0,0,0,0.0,200.60456349691646,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2778,2778,True,345.5,0,0,0.0,214.50186729489283,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2837,2837,True,289.5,0,0,0.0,189.09615308659633,0.0,9,2,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2896,2896,True,319.0,0,0,0.0,200.93154856151355,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_2955,2955,True,348.0,0,0,0.0,215.72485587002083,0.0,9,6,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_3014,3014,True,292.0,0,0,0.0,188.97951872632723,0.0,9,4,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_3073,3073,True,322.5,0,0,0.0,203.13196326374853,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_3132,3132,True,351.5,0,2,0.0,220.33941533936186,0.0,9,5,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_3191,3191,True,294.5,0,0,0.0,191.46588718639117,0.0,9,4,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_3250,3250,True,323.5,0,0,0.0,205.46258067673847,0.0,9,6,0,0.0,"advised: history, unconditioned + queue",corridor_actuated
+adv_300,300,True,297.5,0,0,0.0,190.76089966584473,0.0,9,4,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_359,359,True,329.5,0,0,0.0,206.78070091772253,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_418,418,True,360.5,1,2,1.0,224.31326504546814,0.0,9,7,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_477,477,True,300.0,0,0,0.0,192.46321330585673,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_536,536,True,335.0,1,1,1.5,213.8281647262601,0.0,10,7,1,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_595,595,True,285.5,0,0,0.0,187.38945470692875,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_654,654,True,305.0,0,0,0.0,194.89117056189374,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_713,713,True,343.5,0,1,0.0,213.5722523313238,0.0,9,7,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_772,772,True,289.5,0,0,0.0,188.97724799046037,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_831,831,True,307.5,0,0,0.0,196.13160248803874,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_890,890,True,336.0,0,1,0.0,214.57947481496043,0.0,9,7,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_949,949,True,287.5,0,0,0.0,187.61192623809535,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1008,1008,True,324.0,0,0,0.0,201.34145731106776,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1067,1067,True,349.0,1,1,3.0,222.87066988639606,0.0,10,8,1,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1126,1126,True,292.5,0,0,0.0,190.51144469881277,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1185,1185,True,321.5,1,1,5.0,206.36163282132014,0.0,10,5,1,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1244,1244,True,350.0,0,1,0.0,220.52809261988986,0.0,11,7,2,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1303,1303,True,296.0,0,0,0.0,189.2920739641414,0.0,9,3,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1362,1362,True,333.0,0,0,0.0,201.5391421519961,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1421,1421,True,356.0,1,1,2.0,222.59059518402046,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1480,1480,True,296.5,0,0,0.0,191.9890318553213,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1539,1539,True,339.0,0,0,0.0,206.3778084460594,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1598,1598,True,358.5,2,2,4.0,223.2481312965751,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1657,1657,True,298.5,0,0,0.0,192.45378133635006,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1716,1716,True,348.5,0,0,0.0,208.94188662371792,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1775,1775,True,361.5,1,1,5.0,223.27215822764026,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1834,1834,True,304.0,0,0,0.0,192.9746016337845,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1893,1893,True,335.0,0,0,0.0,205.48871329044903,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_1952,1952,True,366.5,2,2,10.0,227.07851754369918,0.0,9,4,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2011,2011,True,306.0,0,0,0.0,195.010194544253,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2070,2070,True,336.0,1,1,2.0,215.39134493008314,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2129,2129,True,368.0,2,2,15.5,226.7423760979708,0.0,9,7,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2188,2188,True,310.5,0,0,0.0,194.7724416769333,0.0,9,4,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2247,2247,True,336.0,0,1,0.0,213.3461017381392,0.0,9,4,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2306,2306,True,367.0,1,1,15.0,228.75616364376836,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2365,2365,True,311.0,0,0,0.0,198.19644034796102,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2424,2424,True,332.5,0,0,0.0,208.78584465858611,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2483,2483,True,287.0,0,0,0.0,187.77064516493658,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2542,2542,True,318.5,0,0,0.0,198.73422474624198,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2601,2601,True,337.5,0,0,0.0,210.0890583618153,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2660,2660,True,294.5,0,0,0.0,188.28360809222818,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2719,2719,True,309.0,0,0,0.0,196.8314507915299,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2778,2778,True,341.0,0,0,0.0,209.35266151283756,0.0,9,4,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2837,2837,True,287.5,0,0,0.0,188.03564846407727,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2896,2896,True,312.0,0,0,0.0,198.1835096520916,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_2955,2955,True,343.5,0,0,0.0,216.0105088482697,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_3014,3014,True,288.0,0,0,0.0,187.50269385278548,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_3073,3073,True,316.0,0,0,0.0,198.9667899064404,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_3132,3132,True,344.0,0,0,0.0,213.74434027719064,0.0,9,6,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_3191,3191,True,290.5,0,0,0.0,188.59167324900844,0.0,9,1,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_3250,3250,True,319.5,0,0,0.0,200.39324631215035,0.0,9,5,0,0.0,advised: history | cross demand + queue,corridor_actuated
+adv_300,300,True,302.0,0,0,0.0,196.75400278438372,0.0,10,5,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_359,359,True,332.5,0,0,0.0,211.24318125905836,0.0,10,7,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_418,418,True,366.0,1,2,1.0,233.35127615069254,0.0,12,10,3,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_477,477,True,304.5,0,0,0.0,199.12685752968872,0.0,10,6,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_536,536,True,337.0,1,1,1.0,221.77147179473687,0.0,13,11,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_595,595,True,292.5,0,0,0.0,192.3642134264069,0.0,10,2,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_654,654,True,308.5,0,0,0.0,199.58835258002205,0.0,10,7,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_713,713,True,338.5,0,0,0.0,224.24157394230508,0.0,12,10,3,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_772,772,True,296.0,0,0,0.0,194.48261086179488,0.0,10,2,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_831,831,True,310.5,0,0,0.0,201.73188548451128,0.0,10,6,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_890,890,True,339.5,0,1,0.0,221.59891329094864,0.0,11,9,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_949,949,True,298.5,0,0,0.0,196.09979017101188,0.0,10,2,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1008,1008,True,309.0,0,0,0.0,197.18216289335462,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1067,1067,True,348.5,1,1,1.0,224.93329734579294,0.0,13,10,4,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1126,1126,True,293.0,0,0,0.0,192.70090587195457,0.0,10,2,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1185,1185,True,321.5,1,1,5.0,207.4978562622723,0.0,10,4,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1244,1244,True,354.0,0,1,0.0,226.34160728336465,0.0,12,9,3,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1303,1303,True,296.0,0,0,0.0,190.3847863260006,0.0,10,4,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1362,1362,True,332.5,0,0,0.0,200.9106401958838,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1421,1421,True,355.5,1,1,2.5,221.39449356706257,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1480,1480,True,322.0,0,0,0.0,193.88028584278328,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1539,1539,True,342.5,0,0,0.0,202.49261124033154,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1598,1598,True,358.0,2,2,4.5,221.06882600839657,0.0,9,6,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1657,1657,True,299.0,0,0,0.0,192.65025181393875,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1716,1716,True,345.0,0,0,0.0,208.19038561577736,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1775,1775,True,362.0,1,1,5.0,222.20552916736904,0.0,9,6,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1834,1834,True,304.5,0,0,0.0,193.1179320484037,0.0,9,6,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1893,1893,True,335.5,0,0,0.0,206.4557593557346,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_1952,1952,True,365.5,2,2,10.0,227.1701810309326,0.0,9,4,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2011,2011,True,305.0,0,0,0.0,195.03249131976065,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2070,2070,True,335.0,1,1,2.0,213.11594031394495,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2129,2129,True,369.5,2,2,15.0,227.22768931713188,0.0,9,6,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2188,2188,True,311.0,0,0,0.0,196.6047706047414,0.0,9,4,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2247,2247,True,337.0,0,1,0.0,213.5580435366851,0.0,9,4,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2306,2306,True,366.5,1,1,15.0,229.32110224903946,0.0,9,7,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2365,2365,True,310.5,0,0,0.0,197.96012171707565,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2424,2424,True,334.5,0,0,0.0,206.50877472418068,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2483,2483,True,287.0,0,0,0.0,188.07861565164407,0.0,9,1,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2542,2542,True,315.5,0,0,0.0,198.04816156942218,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2601,2601,True,337.5,0,0,0.0,210.28071861169613,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2660,2660,True,293.5,0,0,0.0,187.3656803463287,0.0,9,1,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2719,2719,True,309.0,0,0,0.0,196.82845585930585,0.0,9,5,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2778,2778,True,344.5,0,0,0.0,210.93622024825325,0.0,9,4,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2837,2837,True,287.5,0,0,0.0,187.50518982887147,0.0,9,1,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2896,2896,True,312.5,0,0,0.0,199.63215363563575,0.0,10,6,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_2955,2955,True,349.0,0,0,0.0,219.011344272607,0.0,11,7,2,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_3014,3014,True,293.5,0,0,0.0,194.03175899286717,0.0,10,2,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_3073,3073,True,315.5,0,0,0.0,200.69122461231476,0.0,10,6,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_3132,3132,True,345.0,0,0,0.0,215.32482382901142,0.0,10,7,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_3191,3191,True,291.5,0,0,0.0,188.95528696917563,0.0,9,1,0,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_3250,3250,True,318.5,0,0,0.0,201.67958362320465,0.0,10,6,1,0.0,advised: history | cross demand + live state + queue,corridor_actuated
+adv_300,300,True,297.5,0,0,0.0,190.52610763399957,0.0,9,4,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_359,359,True,329.0,0,0,0.0,209.30914823668112,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_418,418,True,360.0,1,1,1.0,218.371017938539,0.0,9,7,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_477,477,True,299.5,0,0,0.0,193.58915410135486,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_536,536,True,335.5,0,0,0.0,211.00621598716816,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_595,595,True,285.5,0,0,0.0,187.41348342818478,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_654,654,True,306.5,0,0,0.0,196.4378199483779,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_713,713,True,333.0,0,0,0.0,210.60832300740745,0.0,9,7,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_772,772,True,287.0,0,0,0.0,188.0373204483935,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_831,831,True,306.5,0,0,0.0,195.53911450809622,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_890,890,True,337.5,0,0,0.0,213.06280396972204,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_949,949,True,287.5,0,0,0.0,188.15635626636407,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1008,1008,True,325.5,0,0,0.0,199.85167114457164,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1067,1067,True,350.0,0,0,0.0,215.45780382977182,0.0,9,8,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1126,1126,True,295.0,0,0,0.0,188.98677830936987,0.0,9,3,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1185,1185,True,321.5,0,0,0.0,204.185754261032,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1244,1244,True,354.5,0,0,0.0,215.88126382339402,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1303,1303,True,294.0,0,0,0.0,190.22682984286422,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1362,1362,True,333.0,0,0,0.0,202.53701308163673,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1421,1421,True,356.0,0,1,0.0,220.32538377618368,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1480,1480,True,296.5,0,0,0.0,190.92512040445624,0.0,9,3,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1539,1539,True,338.0,0,0,0.0,210.20139350088658,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1598,1598,True,357.0,1,1,3.0,221.77212610533397,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1657,1657,True,296.5,0,0,0.0,191.44960451771135,0.0,9,4,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1716,1716,True,370.0,0,0,0.0,212.1487426391919,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1775,1775,True,357.0,1,1,5.0,223.0329786737391,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1834,1834,True,301.5,0,0,0.0,190.59479756700955,0.0,9,4,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1893,1893,True,332.0,0,0,0.0,207.4881329197597,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_1952,1952,True,363.5,1,2,6.0,226.69936442027534,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2011,2011,True,302.5,0,0,0.0,196.37948218010797,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2070,2070,True,335.0,0,0,0.0,210.24747765989875,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2129,2129,True,370.0,1,1,12.0,227.64212055833724,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2188,2188,True,312.5,0,0,0.0,198.54914526074617,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2247,2247,True,335.5,0,0,0.0,208.9566879545033,0.0,9,4,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2306,2306,True,362.5,1,1,15.0,225.90695813626928,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2365,2365,True,306.0,0,0,0.0,194.01154560537896,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2424,2424,True,336.0,0,0,0.0,206.2137862575615,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2483,2483,True,287.0,0,0,0.0,187.85936575982907,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2542,2542,True,317.0,0,0,0.0,197.77536388759972,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2601,2601,True,339.5,0,0,0.0,208.828334908807,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2660,2660,True,294.5,0,0,0.0,187.75155962954702,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2719,2719,True,308.0,0,0,0.0,196.8799215276926,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2778,2778,True,339.0,0,0,0.0,210.90924418857463,0.0,9,7,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2837,2837,True,287.5,0,0,0.0,187.80038773218905,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2896,2896,True,316.0,0,0,0.0,197.2470028409289,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_2955,2955,True,343.0,0,0,0.0,211.72227188534868,0.0,9,6,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_3014,3014,True,289.0,0,0,0.0,187.47323968505506,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_3073,3073,True,315.0,0,0,0.0,199.06496427388606,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_3132,3132,True,347.5,0,0,0.0,212.46826025212968,0.0,9,7,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_3191,3191,True,289.5,0,0,0.0,188.008351005086,0.0,9,1,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_3250,3250,True,320.5,0,0,0.0,199.84266179070627,0.0,9,5,0,0.0,advised: oracle (recorded truth) + queue,corridor_actuated
+adv_300,300,True,311.0,0,0,0.0,185.32071433154812,0.0,10,4,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_359,359,True,330.0,0,0,0.0,199.56253395722769,0.0,10,6,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_418,418,True,363.5,2,2,6.0,221.37134080815287,0.0,17,11,8,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_477,477,True,313.5,0,0,0.0,191.30645422666296,0.0,10,6,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_536,536,True,336.5,1,1,2.0,207.18667419187926,0.0,15,11,6,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_595,595,True,371.0,1,1,7.5,214.24798835579628,0.0,13,11,4,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_654,654,True,306.5,0,0,0.0,187.92400023527173,0.0,12,7,3,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_713,713,True,342.0,0,0,0.0,206.21923749583405,0.0,12,11,3,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_772,772,True,294.0,0,0,0.0,183.0878739016235,0.0,10,2,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_831,831,True,312.5,0,0,0.0,186.59047601852774,0.0,10,6,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_890,890,True,338.5,1,1,1.5,204.9295010962473,0.0,14,11,5,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_949,949,True,288.5,0,0,0.0,181.35445244173465,0.0,10,2,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1008,1008,True,313.5,0,0,0.0,186.36904575381413,0.0,9,6,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1067,1067,True,347.0,1,1,4.0,214.41898936757843,0.0,16,12,7,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1126,1126,True,306.0,0,0,0.0,184.6141955265758,0.0,9,1,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1185,1185,True,320.5,1,1,6.0,195.7771038104509,0.0,10,4,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1244,1244,True,356.0,0,2,0.0,209.64713444773926,0.0,12,9,3,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1303,1303,True,311.0,0,0,0.0,184.17856059885028,0.0,9,3,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1362,1362,True,333.5,0,0,0.0,194.6550767631543,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1421,1421,True,354.5,3,3,12.5,217.32611043173182,0.0,10,5,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1480,1480,True,304.5,0,0,0.0,183.87813954824554,0.0,9,3,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1539,1539,True,336.5,0,1,0.0,199.48767260168523,0.0,9,7,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1598,1598,True,364.5,1,1,3.5,211.12180861740623,0.0,9,6,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1657,1657,True,300.5,0,0,0.0,183.32592599966603,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1716,1716,True,335.5,1,1,4.5,203.3598470233732,0.0,9,4,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1775,1775,True,362.5,1,2,7.0,209.33730943870256,0.0,11,9,2,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1834,1834,True,305.0,0,0,0.0,184.36082712398897,0.0,9,3,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1893,1893,True,335.5,1,1,9.0,200.50739820321522,0.0,12,9,3,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_1952,1952,True,367.5,2,2,11.0,215.14663251655594,0.0,11,7,2,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2011,2011,True,308.0,0,0,0.0,185.43865364008283,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2070,2070,True,335.0,1,1,5.0,201.06579864360384,0.0,11,8,2,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2129,2129,True,363.5,2,3,19.5,218.7112650484971,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2188,2188,True,310.5,0,0,0.0,189.08961647186473,0.0,9,4,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2247,2247,True,338.5,0,1,0.0,197.48247520911173,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2306,2306,True,371.5,1,1,16.0,213.35483469623796,0.0,10,7,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2365,2365,True,324.0,0,0,0.0,188.05863754709804,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2424,2424,True,338.5,0,0,0.0,194.45401780311806,0.0,9,6,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2483,2483,True,293.0,0,0,0.0,179.30190742034225,0.0,9,1,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2542,2542,True,318.5,0,0,0.0,186.88737815896366,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2601,2601,True,339.5,0,0,0.0,200.31932520429567,0.0,10,7,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2660,2660,True,306.0,0,0,0.0,181.92859218432878,0.0,9,1,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2719,2719,True,314.0,0,0,0.0,184.9306267330289,0.0,10,6,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2778,2778,True,341.0,0,0,0.0,198.54759425034973,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2837,2837,True,289.0,0,0,0.0,182.07523645507007,0.0,9,1,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2896,2896,True,312.0,0,0,0.0,185.73089299258618,0.0,10,6,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_2955,2955,True,348.0,0,1,0.0,203.19321280226515,0.0,10,5,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_3014,3014,True,285.0,0,0,0.0,184.42092297618336,0.0,11,3,2,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_3073,3073,True,324.0,0,0,0.0,188.16949978788261,0.0,9,5,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_3132,3132,True,346.0,0,0,0.0,201.53605307484287,0.0,10,5,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_3191,3191,True,292.0,0,0,0.0,184.04864692476136,0.0,9,3,0,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+adv_3250,3250,True,323.0,0,0,0.0,190.6174749991702,0.0,10,6,1,0.0,"advised: history | cross demand + live state + queue, realistic driver",corridor_actuated
+base_300,300,False,297.5,0,0,0.0,187.0484581489912,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_359,359,False,326.0,2,3,13.5,214.54455640220274,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_418,418,False,283.5,0,0,0.0,177.21248737540856,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_477,477,False,300.0,0,0,0.0,191.3809773303163,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_536,536,False,331.5,1,3,3.5,213.08823944995055,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_595,595,False,296.0,0,0,0.0,180.55647481059313,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_654,654,False,304.5,1,2,3.5,199.69296924688516,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_713,713,False,329.0,3,3,24.5,217.60113448918963,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_772,772,False,283.0,0,0,0.0,175.40663103857153,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_831,831,False,306.5,1,2,5.0,197.04875382973424,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_890,890,False,332.0,2,3,20.0,224.51019975884626,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_949,949,False,282.0,0,0,0.0,178.77924411006666,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1008,1008,False,306.5,1,1,5.5,192.29809815379264,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1067,1067,False,343.5,4,4,24.5,234.72171086454094,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1126,1126,False,296.5,0,0,0.0,183.98348517630484,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1185,1185,False,314.0,1,1,19.0,198.12064175116424,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1244,1244,False,366.0,3,3,31.0,227.5491904601556,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1303,1303,False,299.5,0,0,0.0,178.93586117841704,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1362,1362,False,326.0,1,2,11.5,211.5370734620314,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1421,1421,False,344.5,3,3,40.5,227.8124977678115,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1480,1480,False,299.5,0,0,0.0,185.86059409586673,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1539,1539,False,336.5,2,2,8.5,208.82104140284576,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1598,1598,False,354.0,3,3,30.0,222.66004188364704,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1657,1657,False,299.5,0,1,0.0,194.31681819781934,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1716,1716,False,323.0,2,2,23.5,214.03364859727222,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1775,1775,False,355.5,3,3,41.0,227.3733339189156,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1834,1834,False,297.5,0,1,0.0,192.42400699356733,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1893,1893,False,327.5,2,2,28.0,215.59205166259494,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_1952,1952,False,367.5,3,3,42.5,229.66332734160815,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2011,2011,False,308.0,1,1,7.0,195.81968009741928,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2070,2070,False,333.0,2,2,29.5,216.45329803862114,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2129,2129,False,282.5,0,0,0.0,176.77183643650642,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2188,2188,False,312.5,1,1,2.0,198.18748195863776,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2247,2247,False,333.0,2,2,18.0,213.5674659557806,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2306,2306,False,293.5,0,0,0.0,179.97308175193893,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2365,2365,False,306.5,0,1,0.0,189.1992556113567,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2424,2424,False,330.0,3,3,9.5,213.5853693431802,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2483,2483,False,285.0,0,0,0.0,178.64610449532358,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2542,2542,False,323.5,1,1,4.0,196.12599027176958,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2601,2601,False,333.0,3,3,20.0,219.87201783500717,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2660,2660,False,297.0,0,0,0.0,181.35674314215765,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2719,2719,False,306.5,1,1,6.0,194.18182589494776,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2778,2778,False,334.5,3,3,25.5,222.312765207252,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2837,2837,False,283.0,0,0,0.0,176.5893978416004,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2896,2896,False,310.5,1,2,11.5,202.12882033588508,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_2955,2955,False,340.5,3,4,21.0,229.01628542984048,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_3014,3014,False,287.5,0,0,0.0,181.67172293945882,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_3073,3073,False,313.5,1,1,3.0,193.39575857757575,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_3132,3132,False,340.5,4,4,29.0,231.6568043315619,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_3191,3191,False,291.0,0,0,0.0,181.614761423705,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated
+base_3250,3250,False,315.5,2,2,7.0,205.57654285184913,0.0,0,0,0,,"drive at limit, realistic driver",corridor_actuated

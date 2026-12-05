@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from greenwave.energy import POWERTRAINS  # noqa: E402
+from greenwave.manifest import write_manifest  # noqa: E402
 from greenwave.optimizer.band import BandConfig  # noqa: E402
 from greenwave.optimizer.cost import weights_for  # noqa: E402
 from greenwave.routing import predict_route  # noqa: E402
@@ -200,6 +201,9 @@ def main():
                                                "history_seed": HIST_SEED}, indent=2))
     with open(OUT / "runs.pkl", "wb") as fh:
         pickle.dump(store, fh)
+    write_manifest(OUT, ROOT, __file__, {"history": HIST_SEED, "evaluation": EVAL_SEED},
+                   {"network": "two_route.yaml", "profiles": PROFILES, "modes": MODES,
+                    "departures": sorted(int(d) for d in both.depart.unique())})
 
 
 if __name__ == "__main__":
