@@ -1,0 +1,82 @@
+{
+  "script": "scripts/m7_replay.py",
+  "command": [
+    "m7_replay.py",
+    "--workers",
+    "12"
+  ],
+  "date_utc": "2026-12-06T06:11:07+00:00",
+  "git_commit": "a24cb96c0d1ed28ce96197d0fa29aa662c6fc61a",
+  "git_branch": "feat/m7-ghost-replay",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "bootstrap": 0
+  },
+  "config": {
+    "idm": {
+      "v0_kmh": 55.0,
+      "a": 2.0,
+      "b": 2.0,
+      "T": 0.8,
+      "s0": 2.0
+    },
+    "unknown_as": [
+      "red",
+      "green"
+    ],
+    "forecasters": [
+      "oracle",
+      "plan"
+    ],
+    "split_s": 1019.8,
+    "yellow_s": 3.0,
+    "realism_gate": {
+      "max_travel_mae_pct": 20.0,
+      "max_stop_diff": 0.15,
+      "max_fuel_diff_pct": 10.0
+    },
+    "clearance_s": {
+      "I1": 14.084000000000026,
+      "I2": 10.03799999999999,
+      "I3": 3.1040000000000196,
+      "I4": 4.657999999999925
+    },
+    "plan_cycle_s": 99.7,
+    "plan": {
+      "I1": {
+        "green_start": 70.16,
+        "green_s": 88.08,
+        "end_from": "main"
+      },
+      "I2": {
+        "green_start": 57.9,
+        "green_s": 45.6,
+        "end_from": "cross"
+      },
+      "I3": {
+        "green_start": 45.62,
+        "green_s": 86.88,
+        "end_from": "main"
+      },
+      "I4": {
+        "green_start": 32.2,
+        "green_s": 85.71,
+        "end_from": "main"
+      }
+    },
+    "workers": 12
+  }
+}

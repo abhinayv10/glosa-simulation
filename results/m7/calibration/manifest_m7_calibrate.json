@@ -1,0 +1,63 @@
+{
+  "script": "scripts/m7_calibrate.py",
+  "command": [
+    "m7_calibrate.py",
+    "--workers",
+    "12"
+  ],
+  "date_utc": "2026-12-06T06:09:31+00:00",
+  "git_commit": "a24cb96c0d1ed28ce96197d0fa29aa662c6fc61a",
+  "git_branch": "feat/m7-ghost-replay",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "bootstrap": 0
+  },
+  "config": {
+    "grid": {
+      "v0_kmh": [
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0
+      ],
+      "a": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "b": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "T": [
+        0.8,
+        1.2,
+        1.6
+      ]
+    },
+    "s0_m": 2.0,
+    "unknown_as": [
+      "red",
+      "green"
+    ],
+    "split_s": 1019.8,
+    "recon_min_gap_s": 8.0,
+    "recon_min_green_s": 10.0,
+    "workers": 12
+  }
+}

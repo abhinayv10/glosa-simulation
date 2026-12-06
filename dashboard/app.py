@@ -19,6 +19,7 @@ nav = st.navigation({
         st.Page("views/routes.py", title="Route choice & energy", icon=":material/alt_route:"),
         st.Page("views/probes.py", title="Timing from probes", icon=":material/sensors:"),
         st.Page("views/lankershim.py", title="Lankershim (real data)", icon=":material/location_city:"),
+        st.Page("views/ghost.py", title="Ghost-car replay (real traffic)", icon=":material/directions_car:"),
     ],
 })
 nav.run()

@@ -46,7 +46,9 @@ def load(csv_path: Path, cache: Path | None = None) -> pd.DataFrame:
     """One row per vehicle per 0.1 s frame, with a `trip` key. Vehicle ids restart in the second 15-minute file,
     so a trip is (Vehicle_ID, Total_Frames), split again at any gap over 1 s."""
     if cache is not None and cache.exists():
-        return pd.read_parquet(cache)
+        df = pd.read_parquet(cache)
+        if "length" in df.columns:          # caches written before M7 lack vehicle length: rebuild those
+            return df
     raw = pd.read_csv(csv_path)
     raw = raw.sort_values(["vehicle_id", "total_frames", "global_time"], kind="stable").reset_index(drop=True)
     gap = raw.groupby(["vehicle_id", "total_frames"]).global_time.diff().fillna(0) > 1000
@@ -55,7 +57,7 @@ def load(csv_path: Path, cache: Path | None = None) -> pd.DataFrame:
         "trip": raw.groupby([raw.vehicle_id, raw.total_frames, seg]).ngroup().astype(np.int32),
         "vehicle_id": raw.vehicle_id.astype(np.int32),
         "t": (raw.global_time - raw.global_time.min()) / 1000.0,
-        "y": raw.local_y * FT, "x": raw.local_x * FT,
+        "y": raw.local_y * FT, "x": raw.local_x * FT, "length": (raw.v_length * FT).astype(np.float32),
         "v": raw.v_vel * FT, "a": raw.v_acc * FT,
         "lane": raw.lane_id.astype(np.int16), "int_id": raw.int_id.astype(np.int8),
         "section": raw.section_id.astype(np.int8), "direction": raw.direction.astype(np.int8),
@@ -407,3 +409,139 @@ def lankershim_scenario(inputs: dict) -> dict:
         "demand": {"main_eb": inputs["flow_sb_vph"], "main_wb": inputs["flow_nb_vph"],
                    "cross_each": inputs["cross_each_vph"]},
     }
+
+
+# ------------------------------------------------------------------ M7: signal states reconstructed from the data
+
+RECON_MIN_GAP_S = 8.0     # a gap this long with no through crossing in any lane may be a red
+RECON_MIN_GREEN_S = 10.0  # a main-road green shorter than this is not credible: the reds either side are one red
+
+
+@dataclass(frozen=True)
+class Interval:
+    start: float
+    end: float
+    kind: str              # "red": a car waited at the stop line during it | "unknown": nobody did
+
+
+def waiting(df: pd.DataFrame, y_line: float, k: int, direction: int = SB) -> pd.DataFrame:
+    """Frames of through vehicles standing (below STOP_SPEED) within QUEUE_HEAD_M upstream of a stop line:
+    the evidence that the signal was red then. Columns t, trip; sorted by t."""
+    dist = (df.y - y_line) if direction == SB else (y_line - df.y)
+    m = ((df.direction == direction) & (df.int_id == 0) & (df.section == approach_section(k, direction))
+         & df.lane.between(1, 9) & (df.movement == THROUGH) & dist.between(0, QUEUE_HEAD_M) & (df.v < STOP_SPEED))
+    return df.loc[m, ["t", "trip"]].sort_values("t").reset_index(drop=True)
+
+
+def reconstruct_signal(t_cross: np.ndarray, wait: pd.DataFrame, t_from: float, t_to: float,
+                       min_gap_s: float = RECON_MIN_GAP_S, min_green_s: float = RECON_MIN_GREEN_S) -> list[Interval]:
+    """Red intervals of one signal for one direction from what its vehicles did (no timing data is used).
+
+    Every gap of at least `min_gap_s` between consecutive through crossings (all lanes) is a possible red. It is
+    a red if a vehicle stood at the stop line during it: the red runs from the last crossing before the gap
+    (the earliest it can have started: the true red, after yellow, starts at or after it, so a car arriving a
+    few seconds later may still have had yellow) to the moment the first waiting vehicle starts to move (its
+    last standing frame; the true green starts up to a reaction time earlier). A gap with
+    nobody waiting is "unknown": a red without arrivals, or a green without traffic (e.g. starved by the signal
+    upstream). Reds separated by less than `min_green_s` of green are merged (a car crossing late on yellow)."""
+    tc = np.sort(np.asarray(t_cross, dtype=float))
+    edges = np.concatenate([[t_from], tc[(tc > t_from) & (tc < t_to)], [t_to]])
+    tw, trip = wait.t.to_numpy(), wait.trip.to_numpy()
+    out: list[Interval] = []
+    for a, b in zip(edges[:-1], edges[1:]):
+        if b - a < min_gap_s:
+            continue
+        i0, i1 = np.searchsorted(tw, a, "right"), np.searchsorted(tw, b, "left")
+        if i1 > i0:
+            last = pd.Series(tw[i0:i1]).groupby(trip[i0:i1]).max()      # each waiting car's last standing frame
+            iv = Interval(float(a), float(last.min()), "red")
+        else:
+            iv = Interval(float(a), float(b), "unknown")
+        if out and iv.kind == "red" and out[-1].kind == "red" and iv.start - out[-1].end < min_green_s:
+            out[-1] = Interval(out[-1].start, iv.end, "red")
+        else:
+            out.append(iv)
+    return out
+
+
+def reconstruct_timeline(df: pd.DataFrame, cr: pd.DataFrame, lines: dict[tuple[int, int], float],
+                         direction: int = SB, lanes: set[int] | None = None) -> dict[str, list[Interval]]:
+    """reconstruct_signal for every signal with a known stop line in `direction`. `lanes` restricts the
+    evidence (crossings and waiting cars) to those lanes; used to test the reconstruction on a held-out lane."""
+    t_from, t_to = float(df.t.min()), float(df.t.max())
+    c = cr[(cr.direction == direction) & (cr.movement == THROUGH)]
+    out = {}
+    for (k, d), y_line in sorted(lines.items()):
+        if d != direction:
+            continue
+        ck = c[c.k == k]
+        w = waiting(df, y_line, k, direction)
+        if lanes is not None:
+            ck = ck[ck.lane.isin(lanes)]
+            lane_of = df.loc[df.trip.isin(w.trip.unique()) & (df.int_id == 0)].groupby("trip").lane.last()
+            w = w[w.trip.map(lane_of).isin(lanes)]
+        out[signal_id(k)] = reconstruct_signal(ck.t_cross.to_numpy(), w, t_from, t_to)
+    return out
+
+
+def held_out_lane_check(df: pd.DataFrame, cr: pd.DataFrame, lines: dict[tuple[int, int], float],
+                        direction: int = SB, tolerance_s: float = 3.0) -> pd.DataFrame:
+    """How well the reconstruction predicts a lane it did not see: for each through lane, reconstruct from the
+    other lanes and count that lane's through crossings that fall inside a reconstructed red. Crossings within
+    `tolerance_s` after a red's start are counted separately (the red start is only an upper bound: the last
+    crossing in the other lanes, so a car in this lane may legitimately cross a few seconds later on yellow)."""
+    c = cr[(cr.direction == direction) & (cr.movement == THROUGH)]
+    lanes = sorted(int(x) for x in c.lane.unique() if 1 <= x <= 9 and (c.lane == x).sum() >= 50)
+    rows = []
+    for lane in lanes:
+        tl = reconstruct_timeline(df, cr, lines, direction, lanes=set(lanes) - {lane})
+        for sid, ivs in tl.items():
+            t = c[(c.k == int(sid[1:])) & (c.lane == lane)].t_cross.to_numpy()
+            reds = [iv for iv in ivs if iv.kind == "red"]
+            inside = np.zeros(len(t), bool)
+            late = np.zeros(len(t), bool)
+            for iv in reds:
+                m = (t > iv.start) & (t < iv.end)
+                late |= m & (t <= iv.start + tolerance_s)
+                inside |= m
+            red_time = sum(iv.end - iv.start for iv in reds)
+            rows.append(dict(lane=lane, signal=sid, crossings=int(len(t)), in_red=int(inside.sum()),
+                             in_red_after_tolerance=int((inside & ~late).sum()),
+                             red_share_of_time=round(red_time / float(df.t.max() - df.t.min()), 3)))
+    return pd.DataFrame(rows)
+
+
+def queue_clearance(cr: pd.DataFrame, timeline: dict[str, list[Interval]], t_to: float, direction: int = SB,
+                    quantile: float = 0.8, max_s: float = 60.0) -> dict[str, float]:
+    """The queue model's input (ADR-0010) from data: per signal, how long after a reconstructed red ends the
+    last vehicle that had stopped crosses the line (the queue has cleared), `quantile` over the reds that end
+    before `t_to` (so it can be learned from the development half only)."""
+    c = cr[(cr.direction == direction) & (cr.movement == THROUGH)].sort_values("t_cross")
+    out = {}
+    for sid, ivs in timeline.items():
+        ck = c[c.k == int(sid[1:])]
+        tc, stopped = ck.t_cross.to_numpy(), ck.stopped.to_numpy()
+        vals = []
+        for iv in ivs:
+            if iv.kind != "red" or iv.end >= t_to:
+                continue
+            i = np.searchsorted(tc, iv.end)
+            j = i
+            while j < len(tc) and stopped[j] and tc[j] - iv.end <= max_s:
+                j += 1
+            if j > i:
+                vals.append(tc[j - 1] - iv.end)
+        out[sid] = float(np.quantile(vals, quantile)) if vals else 0.0
+    return out
+
+
+def inferred_plan(df: pd.DataFrame, cr: pd.DataFrame, t_to: float, direction: int = SB, intergreen_s: float = 5.0,
+                  min_cross_samples: int = 50):
+    """The M6 fixed plan (ADR-0019), inferred from evidence before `t_to` only: the advice a system without live
+    timing could give. Returns (cycle_s, {signal_id: InferredPhase})."""
+    from .signals.probe_inferred import estimate_cycle, infer_phases
+    ev = m4_events(df[df.t < t_to], cr[(cr.direction == direction) & (cr.t_cross < t_to)])
+    cycle = round(estimate_cycle(ev), 1)
+    ph = infer_phases(ev, cycle, intergreen_s)
+    main_only = infer_phases({k: [e for e in v if e.movement == "main"] for k, v in ev.items()}, cycle, intergreen_s)
+    return cycle, {k: (p if p.n_cross >= min_cross_samples else main_only[k]) for k, p in ph.items()}

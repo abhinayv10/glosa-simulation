@@ -1,0 +1,23 @@
+{
+  "claims": {
+    "oracle": {
+      "reduces_stops": false,
+      "adds_stops": true,
+      "adds_travel_time": true,
+      "saves_travel_time": false,
+      "saves_fuel": false,
+      "adds_fuel": false
+    },
+    "plan": {
+      "reduces_stops": false,
+      "adds_stops": true,
+      "adds_travel_time": true,
+      "saves_travel_time": false,
+      "saves_fuel": false,
+      "adds_fuel": true
+    }
+  },
+  "realism_gate_passed_on_test": true,
+  "reading": "claims about real traffic",
+  "dropped_runs": 0
+}

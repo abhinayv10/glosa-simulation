@@ -1,9 +1,16 @@
 # GLOSA Simulation: Green-Wave Speed Advisory & Signal-Aware Navigation
 
-*Formerly GreenWave. GLOSA stands for Green Light Optimal Speed Advisory. All results below come from SUMO simulation, not real vehicles.*
+*Formerly GreenWave. GLOSA stands for Green Light Optimal Speed Advisory. M1-M5 results come from SUMO simulation,
+not real vehicles; M6-M7 test the advice against real vehicle trajectories (NGSIM Lankershim Blvd), where it does
+not help.*
 
 Computes robust speed *bands* that let a vehicle cross successive signals on green, compares routes by
 signal-aware cost, and evaluates it all in SUMO, first on synthetic corridors (L2), then on a real one (L3).
+
+![3D trip replay: an advised car at 34 km/h with no stops so far, the car driving at the limit ahead after two stops](docs/images/replay-view.png)
+
+*The dashboard's 3D trip replay (simulated, fixed-time corridor): the advised car (blue) at 34 km/h with no stops
+so far; the car driving at the limit is ahead after two stops. See [the dashboard walkthrough](#the-dashboard-walkthrough).*
 
 ## Setup
 ```powershell
@@ -50,6 +57,8 @@ the ones that produced the saved results.
 .\.venv\Scripts\python.exe scripts\ngsim_download.py    # NGSIM Lankershim trajectories (CC BY-SA 3.0) to data\, ~210 MB
 .\.venv\Scripts\python.exe scripts\ngsim_validate.py    # stage 1: driver and signal assumptions against the data
 .\.venv\Scripts\python.exe scripts\ngsim_corridor.py    # stage 2: SUMO corridor from the data, 20 runs, ~1 min
+.\.venv\Scripts\python.exe scripts\m7_calibrate.py      # M7: reconstruction check + car-following fit, first file only, ~12 min
+.\.venv\Scripts\python.exe scripts\m7_replay.py         # M7: ghost-car replay of every SB trip, ~5 min
 ```
 The data is not in this repository (`data/` is git-ignored): the download script fetches it from the US DOT open
 data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. Only aggregates are committed.
@@ -58,14 +67,103 @@ data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. O
 ```powershell
 .\.venv\Scripts\python.exe scripts\m1_compare.py        # SUMO: 51 advised + 51 unadvised test vehicles
 .\.venv\Scripts\streamlit.exe run dashboard\app.py
+# README screenshots: with a dashboard running on port 8502 (light theme, no toolbar), needs Chrome
+.\.venv\Scripts\streamlit.exe run dashboard\app.py --server.port 8502 --client.toolbarMode viewer --theme.base light
+.\.venv\Scripts\python.exe scripts\dashboard_screenshots.py
 ```
 The dashboard has one page per question: evaluation matrix (M5), trip replay, single trip (M1),
-robustness (M2), route choice & energy (M3), timing from probes (M4), Lankershim real data (M6). It reads `results/`; run the matching
+robustness (M2), route choice & energy (M3), timing from probes (M4), Lankershim real data (M6), ghost-car
+replay in real traffic (M7). It reads `results/`; run the matching
 script first. **Trip replay** animates an advised car and a drive-at-the-limit car along the fixed-time
 corridor, with each light's state and countdown, from the trips recorded by `scripts/m2_robustness.py`
 (only the two test cars: background traffic and queues are not recorded). The default view is 3D (three.js,
 included in the repo so it works offline): a camera that follows either car or shows the whole corridor, and
 a trail behind each car coloured by its speed. A 2D view is one click away.
+
+## The dashboard walkthrough
+
+Screenshots of every page, made by `scripts/dashboard_screenshots.py` from the results committed in `results/`
+(re-run it after the results change). The numbers on the pages are the ones reported under
+[Results so far](#results-so-far).
+
+### Evaluation matrix: does the advice work, and which settings matter?
+
+![Evaluation matrix: four headline tiles for the deployed configuration against driving at the limit](docs/images/matrix-1-deployed-configuration-vs-driving-at-the.png)
+
+The page opens with the deployed configuration against driving at the limit on the same traffic: 0.28 stops per
+trip (-85%), 16.1 s more travel time, 7.5 g less fuel, each with intervals over trips and over seeds. Pick a
+corridor and one dial to sweep.
+
+![Planning horizon sweep: stops, travel time, fuel and broken promises against the number of signals per plan](docs/images/matrix-2-planning-horizon.png)
+
+Each dial is swept one at a time around the deployed setting. Here, how many signals ahead each plan looks: one
+signal is greedy (1.0 stops per trip), and from two up the re-plan planner gives the same 0.28 (ADR-0018).
+
+### Trip replay: what does one advised trip look like?
+
+![Trip replay page with the 3D view, departure slider and a table comparing the two cars](docs/images/replay.png)
+
+Two test cars leave at the same moment: one follows the advice, one drives at the limit. Play, scrub, or switch
+camera; the table below compares the whole trip (here: 0 stops against 4, 29 s slower, 21 g less fuel). A 2D
+view is one click away. Background traffic was not recorded, so it is not drawn.
+
+### Single trip: why did the advice choose this speed?
+
+![Single trip page: time-space diagram with signal phases, the trip's numbers, the explanation and the cost curve](docs/images/trip.png)
+
+The time-space diagram shows every signal's red and green over time and both cars' paths through them. Beside
+it, the advice in words and the cost of every candidate speed, so the choice can be checked by eye. At the bottom,
+how stops per trip are spread over all 51 departures.
+
+### Robustness: does it survive queues, actuated signals and real drivers?
+
+![Robustness page: stops per trip for driving at the limit and four advised conditions](docs/images/robustness.png)
+
+The same departures under each condition: knowing the timing plan alone (1.04 stops) is not enough; adding the
+queue model gets to 0.27; a realistic driver who follows the advice imperfectly gets 0.45, against 1.51 for the
+same driver without advice.
+
+### Route choice & energy: when is the longer, faster road worth it?
+
+![Route choice page: travel time against fuel for each route and driving mode, and route policies by cost](docs/images/routes.png)
+
+Each point is a route and driving mode; points on the dotted line are not beaten on both time and fuel. Below,
+which route policy is cheapest for each profile, including one that predicts both routes from the signal
+forecasts and an oracle that knows the outcome.
+
+### Timing from probes: can signal timing be learned from ordinary cars?
+
+![Timing from probes page: green start and end errors against the share of cars reporting, and stops with inferred timing](docs/images/probes.png)
+
+How far the inferred green start and end are from the true plan as more cars report and more time is observed,
+and the stops per trip when the advice runs on that inferred timing instead of the true plan.
+
+### Lankershim (real data): do the assumptions hold on a real road?
+
+![Lankershim page: measured launch, braking, queue discharge and cruise speeds next to the model values](docs/images/lankershim-1-what-drivers-really-did-next-to-what-the.png)
+
+Real NGSIM trajectories next to what the models assume: launches match (1.94 against 2.0 m/s²), braking is half
+as hard as the planner assumes. Further down, the timing inferred from the data fails a split-half check, and the
+advisory on a SUMO corridor built from the data does not reduce stops.
+
+### Ghost-car replay: what would advice have done in the traffic that really happened?
+
+![Ghost-car page: the unadvised ghost against the real drivers, by half and treatment of unknown gaps](docs/images/ghost-2-2-does-the-unadvised-ghost-drive-like-th.png)
+
+First the check that the model can be trusted: without advice, the ghost car matches the real drivers of the
+test trips (about 11% travel-time error per trip, 0.58-0.59 stops against 0.61). The gate was written before the
+test run.
+
+![Ghost-car page: advised minus unadvised ghost on the test half, with intervals over trips and signal cycles](docs/images/ghost-3-3-advised-minus-unadvised-ghost-test-hal.png)
+
+Then the result: advice adds stops and travel time, even when it knows the reconstructed signal timing exactly.
+The reading at the bottom is generated from the rule written before the run.
+
+![Ghost-car page: one test trip as a distance-time plot, with the real driver, the unadvised ghost, the advised ghost and reconstructed reds](docs/images/ghost-4-4-one-trip-three-ways.png)
+
+One test trip, three ways: the real driver (dotted), the ghost without advice and the ghost with advice, against
+the reconstructed reds at each stop line. This part needs the NGSIM download on your machine (`data/` is not
+in the repository); without it the page says so.
 
 ## Results so far
 All results use 51 test departures, one every 59 s, so each meets the 90 s signal cycle at a different phase
@@ -261,6 +359,28 @@ no signal timing, so nothing uses green onset and inferred timing cannot be scor
   and there are few stops to remove (0.45 per trip). The simulated corridor is also less congested than the
   real one (0.42 stops and 32 s vs 0.74 stops and 49.5 s observed over the same stretch).
 
+**M7 (ghost-car replay in the traffic that really happened, ADR-0021): advice made things worse.** Each real
+southbound Lankershim trip through all four signals is replayed with a simulated car in its place. The ghost
+follows the recorded car ahead (ACC variant of the Intelligent Driver Model), obeys signal states reconstructed
+from the vehicles, and drives with or without advice. Real traffic does not react to it.
+- **Signal states reconstructed from the data** (the download has no timing): a gap in crossings while a car
+  waited at the line is a red. Checked on lanes left out of the reconstruction: under 2% of their crossings fall in
+  a reconstructed red, against 16-46% by chance. Gaps where nobody waited stay "unknown"; every result is run
+  with them as red and as green. An estimate made by code, not recorded timing.
+- **The ghost drives like the real drivers.** Fitted on the first 15 minutes (340 trips), checked on the next 15
+  (322 trips): travel-time error about 11% per trip, 0.58-0.59 stops against 0.61 real, fuel within 1%. This passed a
+  realism gate written before the test run.
+- **Advised minus unadvised ghost, test half** (both 95% intervals, over trips and over signal cycles, exclude
+  zero for every effect in bold, whichever way unknown gaps are treated):
+  - advice from the reconstructed timing (as with live signal data, the best case): **+0.07 to +0.08 stops**
+    per trip (+12-13%), **+4.5 to +5.3 s**, fuel unchanged (interval includes 0);
+  - advice from a plan inferred from the first 15 minutes: **+0.18 to +0.21 stops** (+31-35%), **+12.5 to +12.8 s**,
+    **+3.4 to +3.5 g** (+8%).
+- **Why (development half, explanation only):** most of the extra stops are at I3 and I1, at the stop line, and
+  were planned: the advisory's safety margins (no use of the first 1 s and last 2 s of green, waiting for the
+  usual queue to clear, 14 s at I1) make it give up on greens that a driver at full speed behind the platoon
+  still makes, on blocks only 119-193 m long. The simulated gains of M1-M5 do not transfer to this corridor.
+
 NGSIM data: US DOT Federal Highway Administration, "Next Generation Simulation (NGSIM) Vehicle Trajectories and
 Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
 
@@ -283,9 +403,12 @@ Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
 | `greenwave/viz/` | Plotly charts (time-space, speed-vs-cost, sweeps, Pareto, condition bars, probe accuracy) |
 | `greenwave/viz/replay.py` | Animated trip replay (2D): light states over time, recorded trips resampled for playback |
 | `greenwave/viz/replay3d.py`, `viz/static/` | 3D trip replay: scene data in Python, three.js page (`replay3d.html`, vendored three.js r170, MIT) |
-| `greenwave/ngsim.py` | NGSIM Lankershim: loading, stop lines, queue discharge, launches, braking, M4 events, corridor (ADR-0019) |
+| `greenwave/ngsim.py` | NGSIM Lankershim: loading, stop lines, queue discharge, launches, braking, M4 events, corridor (ADR-0019), signal states reconstructed from vehicles (ADR-0021) |
+| `greenwave/ghost.py` | Ghost-car replay: car following on recorded traffic, calibration, realism gate, claim rule (ADR-0021) |
+| `greenwave/signals/reconstructed.py` | Reconstructed signal states as the ghost's signals and as a forecaster (ADR-0021) |
 | `data/` | Downloaded datasets (git-ignored, never committed) |
 | `dashboard/` | Streamlit app: `app.py` (navigation), `views/` (one page per milestone question) |
+| `docs/images/` | Dashboard screenshots for this README (`scripts/dashboard_screenshots.py`) |
 | `scripts/` | Experiments |
 | `docs/decisions/` | Architecture Decision Records: why every major choice was made |
 | `tests/` | Includes the SUMO-vs-model signal consistency test |
@@ -315,3 +438,9 @@ Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
   - open: the LADOT timing reports (US DOT Research Data Exchange, registration needed) would let the inferred
     timing be scored and the corridor rebuilt on the real per-cycle plan; the planner's braking rate (3.0 vs
     1.5 m/s² observed) is untested as a change
+- [x] **M7** Ghost-car replay on real Lankershim trajectories (ADR-0021)
+  - done: signal states reconstructed from vehicles (checked on held-out lanes); car following fitted on the
+    first 15 minutes and checked on the next 15; advice tested on the test half with a rule written first:
+    it adds stops and travel time, even with exact reconstructed timing (negative result)
+  - open: a less cautious planner (margins, queue wait, car-following-aware arrivals) needs a new rule and unused
+    data; recorded signal states (a dataset with logged phases) would replace the reconstruction
