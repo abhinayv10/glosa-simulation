@@ -28,7 +28,7 @@ with left:
     st.subheader("Travel time vs energy")
     st.plotly_chart(charts.pareto(o, "travel_s", "energy", "Travel time (s)", y_title, mode), width="stretch")
     st.caption("Lower-left is better. Points on the dotted line are not beaten on both time and energy by any "
-               "other option.")
+               "other option. Modes that land on the same spot share one label (exact values in the table view).")
 with right:
     a_lim = o[(o.route == "A") & (o["mode"] == "limit")].iloc[0]
     a_adv = o[(o.route == "A") & (o["mode"] != "limit")].sort_values("energy").iloc[0]
@@ -45,15 +45,17 @@ st.divider()
 st.subheader("Which route policy is cheapest?")
 prof = st.radio("Profile", list(policies.profile.unique()), horizontal=True)
 p = policies[(policies.powertrain == pt) & (policies.profile == prof)].copy()
-p["condition"] = p.policy
-st.plotly_chart(charts.condition_bars(p.sort_values("cost"), "cost",
-                                      "Mean cost (equivalent seconds)", mode, ".1f"), width="stretch")
-st.caption("Cost combines travel time, stops, waiting and energy (priced by the profile). 'Signal-aware' "
+p = p.sort_values("cost")
+st.plotly_chart(charts.lollipop(p.assign(label=p.policy, value=p.cost - p.cost.min()),
+                                "mean cost above the cheapest policy (equivalent seconds)", mode, ".1f"),
+                width="stretch")
+st.caption(f"Cheapest: {p.policy.iloc[0]}, {p.cost.iloc[0]:.1f} equivalent seconds. "
+           "Cost combines travel time, stops, waiting and energy (priced by the profile). 'Signal-aware' "
            "predicts both routes at departure from the signal forecasts; 'calibrated' corrects that prediction "
            "with errors learned on a different seed; the oracle knows the outcome.")
 
 with st.expander("Table view"):
-    st.dataframe(p.drop(columns=["condition"]), width="stretch", hide_index=True)
+    st.dataframe(p, width="stretch", hide_index=True)
     st.dataframe(o, width="stretch", hide_index=True)
     if pareto_share is not None:
         st.caption("Share of departures on which each option is on that departure's Pareto front (%)")

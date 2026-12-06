@@ -1,110 +1,74 @@
-# GLOSA Simulation: Green-Wave Speed Advisory & Signal-Aware Navigation
+# GLOSA Simulation: does speed advice at traffic lights work?
 
-*Formerly GreenWave. GLOSA stands for Green Light Optimal Speed Advisory. M1-M5 results come from SUMO simulation,
-not real vehicles; M6-M7 test the advice against real vehicle trajectories (NGSIM Lankershim Blvd), where it does
-not help.*
+GLOSA (Green Light Optimal Speed Advisory) tells a driver which speed to hold so the next lights are green on
+arrival. This project builds the advice (robust speed *bands*, a planner that re-plans, signal forecasts, a queue
+model, signal-aware route choice), tunes and tests it in SUMO simulation, then tests it on real traffic: 662
+recorded trips on Lankershim Blvd, Los Angeles (NGSIM), with the signal timing the city recorded that morning.
+**In simulation the advice removes most stops. In the real traffic it adds stops.** *(Formerly GreenWave.)*
 
-Computes robust speed *bands* that let a vehicle cross successive signals on green, compares routes by
-signal-aware cost, and evaluates it all in SUMO, first on synthetic corridors (L2), then on a real one (L3).
+![The advice's effect on stops in every setting it was tested: about -85% to -91% in synthetic simulation, about -5% (interval includes zero) on a simulated copy of Lankershim, +12% to +18% in the real Lankershim traffic](docs/images/summary-effects.png)
+
+*Advised minus unadvised stops per trip, as % of the unadvised mean, with best-case advice (exact or live signal
+timing) in every row. Drawn from `results/` by `scripts/readme_figures.py`. The actuated row's trip interval
+reaches -101% because it is the interval of the difference divided by the unadvised mean, not a bound on the
+ratio.*
+
+## Key findings
+
+- **In simulation the advice works.** On synthetic 8-signal corridors (M5, 5 seeds x 51 departures per point),
+  stops fall 85% with fixed-time signals (1.89 to 0.28 per trip) and 91% with actuated ones, at a cost of about
+  16 s travel time (+4.8%, +5.0%) and with 3.4% and 2.0% less fuel. Both 95% intervals (over trips, over seeds)
+  exclude zero.
+- **On a SUMO copy of the real road it does not** (M6): stops -5.2%, with the trip interval running from -14.7%
+  to +3.5%; travel time +7.9% and fuel +2.9%.
+- **In the traffic that really happened it makes things worse** (M7, ghost-car replay, 322 test trips): with the
+  signal timing LADOT recorded, used as if it were live signal data, the advised car makes **+0.118 stops per
+  trip (+18%)**, takes **+8.1 s** and burns **+1.1 g** more than the same car unadvised. With signal timing
+  reconstructed from the vehicles instead, +12.4% to +13.2% stops. Advice from a fixed plan inferred from the data is
+  worse again (+0.158 stops with the recorded timing). The reading rule and a realism gate were written before
+  the test run.
+- **Likely why (an explanation, not a test, ADR-0021):** real traffic comes in dense platoons on short blocks
+  (119-193 m), so the car's arrival is set by the cars ahead; the planner's safety margins make it give up greens
+  a driver behind the platoon still makes; and the signals vary from cycle to cycle.
+- **Real drivers differ from the model in one big way:** they launch as assumed (1.94 against 2.0 m/s²) but brake
+  half as hard (1.52 against 3.0 m/s²).
+- **Every number here is re-runnable.** Each comes from a script in `scripts/` that writes `results/` with a
+  manifest (date, commit, seeds, configuration); decisions were taken on development data and confirmed on
+  held-out seeds or the held-out half (ADR-0017 to ADR-0022).
 
 ![3D trip replay: an advised car at 34 km/h with no stops so far, the car driving at the limit ahead after two stops](docs/images/replay-view.png)
 
 *The dashboard's 3D trip replay (simulated, fixed-time corridor): the advised car (blue) at 34 km/h with no stops
-so far; the car driving at the limit is ahead after two stops. See [the dashboard walkthrough](#the-dashboard-walkthrough).*
-
-## Setup
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q
-```
-SUMO comes from PyPI (`eclipse-sumo`); no system install or `SUMO_HOME` needed. All dependency versions are pinned to
-the ones that produced the saved results.
-
-## Build and run the synthetic corridor
-```powershell
-.\.venv\Scripts\python.exe -m greenwave.sim.corridor scenarios/corridor_fixed.yaml
-# headless
-.\.venv\Lib\site-packages\sumo\bin\sumo.exe -c build\corridor_fixed\corridor.sumocfg
-# with GUI
-.\.venv\Lib\site-packages\sumo\bin\sumo-gui.exe -c build\corridor_fixed\corridor.sumocfg
-```
-
-## Run the M3 experiments
-```powershell
-.\.venv\Scripts\python.exe scripts\m3_energy_calibration.py   # fit + held-out check of the energy models
-.\.venv\Scripts\python.exe scripts\m3_routes.py               # route choice: 2 routes x 4 driving modes x ICE/EV
-```
-
-## Run the M4 experiment
-```powershell
-.\.venv\Scripts\python.exe scripts\m4_probe_inference.py      # timing from probes: accuracy + trips
-```
-
-## Run the M5 evaluation matrix
-```powershell
-.\.venv\Scripts\python.exe scripts\m5_matrix.py --seeds 5 --workers 12   # 235 SUMO runs (220 took ~13 min); resumes if stopped
-.\.venv\Scripts\python.exe scripts\m5_independence.py --seeds 5       # do test cars interfere? 40 more runs, ~3 min
-.\.venv\Scripts\python.exe scripts\m5_heldout.py                      # held-out seeds 1001-1010 (ADR-0017), 70 runs, ~4 min
-.\.venv\Scripts\python.exe scripts\m5_planner.py                      # re-plan vs constant planner on development seeds (reads the matrix)
-.\.venv\Scripts\python.exe scripts\m5_planner_heldout.py              # held-out seeds 2001-2010 (ADR-0018), 60 runs, ~4 min
-.\.venv\Scripts\python.exe scripts\m5_alignment.py                    # alignment check, development seeds (ADR-0020), 60 runs
-.\.venv\Scripts\python.exe scripts\m5_alignment_heldout.py            # held-out seeds 3001-3010 (ADR-0020), 120 runs, ~17 min
-```
-
-## Run the Lankershim experiments (M6)
-```powershell
-.\.venv\Scripts\python.exe scripts\ngsim_download.py    # NGSIM Lankershim trajectories (CC BY-SA 3.0) to data\, ~210 MB
-.\.venv\Scripts\python.exe scripts\ngsim_validate.py    # stage 1: driver and signal assumptions against the data
-.\.venv\Scripts\python.exe scripts\ngsim_corridor.py    # stage 2: SUMO corridor from the data, 20 runs, ~1 min
-.\.venv\Scripts\python.exe scripts\m7_calibrate.py      # M7: reconstruction check + car-following fit, first file only, ~12 min
-.\.venv\Scripts\python.exe scripts\m7_replay.py         # M7: ghost-car replay of every SB trip, ~5 min
-.\.venv\Scripts\python.exe scripts\m7_recorded.py       # M7 part 2: the same with recorded signal timing, ~8 min
-```
-The data is not in this repository (`data/` is git-ignored): the download script fetches it from the US DOT open
-data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. Only aggregates are committed.
-
-`m7_recorded.py` also needs the full NGSIM Lankershim package with the signal timing reports, which the open data
-portal does not serve intact. Download the archived copy by hand (375 MB) and put it, still zipped, at
-`data\ngsim\lankershim\support\Lankershim-Main-Data.zip`:
-`https://web.archive.org/web/20150324165048id_/http://ngsim-community.org/Lankershim-Main-Data.zip`.
-The script checks its SHA-256 (`d615aae8...7240c`, ADR-0022) and stops if it differs.
-
-## Run the M1 experiment and dashboard
-```powershell
-.\.venv\Scripts\python.exe scripts\m1_compare.py        # SUMO: 51 advised + 51 unadvised test vehicles
-.\.venv\Scripts\streamlit.exe run dashboard\app.py
-# README screenshots: with a dashboard running on port 8502 (light theme, no toolbar), needs Chrome
-.\.venv\Scripts\streamlit.exe run dashboard\app.py --server.port 8502 --client.toolbarMode viewer --theme.base light
-.\.venv\Scripts\python.exe scripts\dashboard_screenshots.py
-```
-The dashboard has one page per question: evaluation matrix (M5), trip replay, single trip (M1),
-robustness (M2), route choice & energy (M3), timing from probes (M4), Lankershim real data (M6), ghost-car
-replay in real traffic (M7). It reads `results/`; run the matching
-script first. **Trip replay** animates an advised car and a drive-at-the-limit car along the fixed-time
-corridor, with each light's state and countdown, from the trips recorded by `scripts/m2_robustness.py`
-(only the two test cars: background traffic and queues are not recorded). The default view is 3D (three.js,
-included in the repo so it works offline): a camera that follows either car or shows the whole corridor, and
-a trail behind each car coloured by its speed. A 2D view is one click away.
+so far; the car driving at the limit is ahead after two stops.*
 
 ## The dashboard walkthrough
 
-Screenshots of every page, made by `scripts/dashboard_screenshots.py` from the results committed in `results/`
-(re-run it after the results change). The numbers on the pages are the ones reported under
-[Results so far](#results-so-far).
+`.\.venv\Scripts\streamlit.exe run dashboard\app.py` opens a Streamlit app with one page per question. It reads
+`results/` only (run the matching script first). Screenshots below are made by `scripts/dashboard_screenshots.py`
+from the committed results. Across pages: blue is the advised car, orange the car driving at the limit; a dot
+with a thick bar and a thin line is an effect with its 95% intervals over trips and over seeds or signal cycles;
+every chart has a table view.
+
+### Overview: the whole story on one page
+
+![Overview page: headline tiles and the effect on stops in every setting](docs/images/overview-1-the-advice-s-effect-on-stops-everywhere-.png)
+
+The landing page: three headline tiles (simulation, simulated Lankershim, real Lankershim), the chart at the top
+of this README, the same for travel time and fuel, and links to the detailed pages.
 
 ### Evaluation matrix: does the advice work, and which settings matter?
 
 ![Evaluation matrix: four headline tiles for the deployed configuration against driving at the limit](docs/images/matrix-1-deployed-configuration-vs-driving-at-the.png)
 
-The page opens with the deployed configuration against driving at the limit on the same traffic: 0.28 stops per
-trip (-85%), 16.1 s more travel time, 7.5 g less fuel, each with intervals over trips and over seeds. Pick a
-corridor and one dial to sweep.
+The deployed configuration against driving at the limit on the same traffic: 0.28 stops per trip (-85%), 16.1 s
+more travel time, 7.5 g less fuel, each with intervals over trips and over seeds. Pick a corridor and one dial to
+sweep.
 
-![Planning horizon sweep: stops, travel time, fuel and broken promises against the number of signals per plan](docs/images/matrix-2-planning-horizon.png)
+![Planning horizon sweep: stops, travel time, fuel and time stopped against the number of signals per plan](docs/images/matrix-2-planning-horizon.png)
 
 Each dial is swept one at a time around the deployed setting. Here, how many signals ahead each plan looks: one
-signal is greedy (1.0 stops per trip), and from two up the re-plan planner gives the same 0.28 (ADR-0018).
+signal is greedy (1.0 stops per trip), and from two up the re-plan planner gives the same 0.28 (ADR-0018). When
+a dial never breaks a promise, the page says so and shows time stopped instead of an all-zero chart.
 
 ### Trip replay: what does one advised trip look like?
 
@@ -124,19 +88,20 @@ how stops per trip are spread over all 51 departures.
 
 ### Robustness: does it survive queues, actuated signals and real drivers?
 
-![Robustness page: stops per trip for driving at the limit and four advised conditions](docs/images/robustness.png)
+![Robustness page: each advised condition paired with driving at the limit for the same kind of driver](docs/images/robustness.png)
 
-The same departures under each condition: knowing the timing plan alone (1.04 stops) is not enough; adding the
-queue model gets to 0.27; a realistic driver who follows the advice imperfectly gets 0.45, against 1.51 for the
-same driver without advice.
+Each advised condition next to its own baseline: knowing the timing plan alone (1.04 stops against 1.86) is not
+enough; adding the queue model gets to 0.27; a realistic driver who follows the advice imperfectly gets 0.45,
+against 1.51 for the same driver without advice.
 
 ### Route choice & energy: when is the longer, faster road worth it?
 
-![Route choice page: travel time against fuel for each route and driving mode, and route policies by cost](docs/images/routes.png)
+![Route choice page: travel time against fuel for each route and driving mode, and each route policy's cost above the cheapest](docs/images/routes.png)
 
-Each point is a route and driving mode; points on the dotted line are not beaten on both time and fuel. Below,
-which route policy is cheapest for each profile, including one that predicts both routes from the signal
-forecasts and an oracle that knows the outcome.
+Each point is a route and driving mode; points on the dotted line are not beaten on both time and fuel, and modes
+that land on the same spot share a label. Below, how much each route policy costs above the cheapest for the
+chosen profile, including one that predicts both routes from the signal forecasts and an oracle that knows the
+outcome.
 
 ### Timing from probes: can signal timing be learned from ordinary cars?
 
@@ -147,41 +112,50 @@ and the stops per trip when the advice runs on that inferred timing instead of t
 
 ### Lankershim (real data): do the assumptions hold on a real road?
 
-![Lankershim page: measured launch, braking, queue discharge and cruise speeds next to the model values](docs/images/lankershim-1-what-drivers-really-did-next-to-what-the.png)
+![Lankershim page: measured launch, braking and cruise speed next to the model values](docs/images/lankershim-1-what-drivers-really-did-next-to-what-the.png)
 
 Real NGSIM trajectories next to what the models assume: launches match (1.94 against 2.0 m/s²), braking is half
-as hard as the planner assumes. Further down, the timing inferred from the data fails a split-half check, and the
-advisory on a SUMO corridor built from the data does not reduce stops.
+as hard as the planner assumes. Further down, the timing inferred from the data fails a split-half check (at I3
+more crossings fall in the predicted red than chance would put there), and the advisory on a SUMO corridor built
+from the data does not reduce stops.
 
 ### Ghost-car replay: what would advice have done in the traffic that really happened?
 
-![Ghost-car page: the unadvised ghost against the real drivers, by half and treatment of unknown gaps](docs/images/ghost-2-2-does-the-unadvised-ghost-drive-like-th.png)
+![Ghost-car page: advised minus unadvised ghost on the test half for every source of signal timing](docs/images/ghost-1-1-advised-minus-unadvised-ghost-by-where.png)
 
-First the check that the model can be trusted: without advice, the ghost car matches the real drivers of the
-test trips (about 11% travel-time error per trip, 0.58-0.59 stops against 0.61). The gate was written before the
-test run.
+The result first: advised minus unadvised ghost on the test half, for every source of signal timing the advice
+could use. Every estimate is above zero: advice adds stops, and adds time. The reading under the chart is
+generated from the rule written before the run.
 
-![Ghost-car page: advised minus unadvised ghost on the test half, with intervals over trips and signal cycles](docs/images/ghost-3-3-advised-minus-unadvised-ghost-test-hal.png)
+![Ghost-car page: alignment of the recorded timing against chance, four cycles of recorded and reconstructed reds over vehicle counts, and how much of the recorded red the reconstruction caught](docs/images/ghost-2-2-can-the-signal-timing-be-trusted.png)
 
-Then the result: advice adds stops and travel time, even when it knows the reconstructed signal timing exactly.
-The reading at the bottom is generated from the rule written before the run.
+Why the signal timing can be trusted: on the test half 0.9-4.1% of crossings fall more than 3 s into a recorded
+red (15-49% by chance) and 0-0.7% of queued-car time more than 4 s into a recorded green (44-77% by chance). The
+timeline shows four cycles per signal, recorded against reconstructed reds, over counts of cars crossing and
+standing (aggregates only, from `scripts/m7_timing_window.py`). The earlier reconstruction caught 72-84% of the
+recorded red, called 7-19% unknown and 6-18% green.
 
-![Ghost-car page: the recorded signal timing aligned to the trajectories, the reconstruction checked against it, and advised minus unadvised ghost with recorded timing](docs/images/ghost-4-4-with-the-recorded-signal-timing.png)
+![Ghost-car page: the unadvised ghost against the real drivers, with the realism gate](docs/images/ghost-3-3-does-the-unadvised-ghost-drive-like-th.png)
 
-Then again with the signal timing LADOT recorded that morning. The reports line up with the vehicles on the test
-half (few crossings in a recorded red, almost no cars standing at a recorded green, against chance levels of
-15-77%), the earlier reconstruction turns out to have missed some red time, and the result holds: advice from
-the recorded timing adds stops, travel time and fuel.
+And why the ghost can stand in for a driver: without advice it matches the real drivers of the test trips
+(11.9% travel-time error per trip, 0.649 stops against 0.612, fuel +1.9%) under a gate written before the test run.
 
 Below these, the page plots one test trip three ways (the real driver, the ghost without and with advice). It is
 computed on your machine from the NGSIM download and is left out of these screenshots: the repository publishes
 no per-vehicle data.
 
-## Results so far
+## Results in detail
+
 All results use 51 test departures, one every 59 s, so each meets the 90 s signal cycle at a different phase
 (ADR-0014; an earlier 60 s grid sampled only 3 phases and inflated the effects).
 Each `results/m*/` folder has a `manifest_<script>.json` per script: run date, git commit (and whether the
 working tree had uncommitted changes), command, Python and package versions, seeds and configuration.
+
+M1-M4 built the advice step by step on synthetic corridors; their tables are folded. M5 (the evaluation
+matrix) gives the simulation headline, M6-M7 the real-data tests.
+
+<details>
+<summary>M1: one fixed-time corridor, exact signal knowledge</summary>
 
 **M1 (fixed-time corridor, exact signal knowledge, 500 veh/h background):**
 
@@ -199,6 +173,11 @@ vehicle stopped **behind an undischarged queue** (median 46 m before the stop li
 model. Advice saves stops
 and fuel, not time (FIFO). Without a queue model, the slow approach to a planned stop (ADR-0012) loses queue
 position to traffic arriving meanwhile, which costs time.
+
+</details>
+
+<details>
+<summary>M2: robustness (queues, actuated signals, imperfect signal knowledge, realistic drivers)</summary>
 
 **M2 (robustness; knowledge learned from a different seed than evaluation):**
 run with `.\.venv\Scripts\python.exe scripts\m2_robustness.py`; full tables in `results/m2/`.
@@ -247,6 +226,11 @@ Forecasting the main-green start 60 s ahead (361 windows): nominal plan MAE 22.6
 helps only close to the green: MAE 0.92 → 0.74 s at 5 s ahead, 0.94 → 0.87 s at 10 s, no change from 20 s
 (`results/m2/forecast_quality_by_lead.csv`). In trips it costs slightly: see the M5 note below and ADR-0009.
 
+</details>
+
+<details>
+<summary>M3: route choice and energy</summary>
+
 **M3 (route choice and energy; ADR-0013):** route A is the fixed-time arterial (3.8 km, 50 km/h, 8 signals),
 route B a bypass (6.1 km, 70 km/h, 2 signals). Every option (route × {limit, eco, balanced, fastest} × fuel
 car / EV) is driven for every departure; run with `scripts\m3_routes.py`, full tables in `results/m3/`.
@@ -290,6 +274,11 @@ oracle's advantage over the best fixed route for *fastest*, 67% for *EV balanced
 always wins (eco → A), there is little to gain, and per-trip prediction noise costs 0.1–0.2% (fuel balanced,
 EV eco). The gain is mostly time, not energy.
 
+</details>
+
+<details>
+<summary>M4: signal timing from probe trajectories</summary>
+
 **M4 (signal timing from probe trajectories only; ADR-0015):** a share of ordinary cars (main road and cross
 streets) report position and speed once per second. Stop-line crossings and queue releases are "green now"
 samples. Folding them over candidate cycle lengths recovers the cycle, then each signal's green. Run with
@@ -311,6 +300,8 @@ samples. Folding them over candidate cycle lengths recovers the cycle, then each
   cycle's start is harder. 25% probes match the logs (0.12 stops, +2.2 s); 10% come close (0.16 stops,
   +11.9 s); 5% still removes most stops (0.22 vs 1.59 at the limit), but trips are 29.6 s slower than at the
   limit.
+
+</details>
 
 **M5 (evaluation matrix, ADR-0016):** one dial at a time around the deployed configuration (re-plan planner,
 horizon 4, p = 0.85, next-signal alignment check), 5 seeds × 51 departures per point, each advised trip paired
@@ -407,6 +398,92 @@ NGSIM data: US DOT Federal Highway Administration, "Next Generation Simulation (
 Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0. Signal timing reports: NGSIM Lankershim package
 (FHWA and the NGSIM program; NGSIM data licence, Creative Commons Attribution 2.0), archived copy, ADR-0022.
 
+
+## Setup and running
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+SUMO comes from PyPI (`eclipse-sumo`); no system install or `SUMO_HOME` needed. All dependency versions are pinned to
+the ones that produced the saved results.
+
+<details>
+<summary>Every experiment, in milestone order</summary>
+
+#### Build and run the synthetic corridor
+```powershell
+.\.venv\Scripts\python.exe -m greenwave.sim.corridor scenarios/corridor_fixed.yaml
+# headless
+.\.venv\Lib\site-packages\sumo\bin\sumo.exe -c build\corridor_fixed\corridor.sumocfg
+# with GUI
+.\.venv\Lib\site-packages\sumo\bin\sumo-gui.exe -c build\corridor_fixed\corridor.sumocfg
+```
+
+#### Run the M3 experiments
+```powershell
+.\.venv\Scripts\python.exe scripts\m3_energy_calibration.py   # fit + held-out check of the energy models
+.\.venv\Scripts\python.exe scripts\m3_routes.py               # route choice: 2 routes x 4 driving modes x ICE/EV
+```
+
+#### Run the M4 experiment
+```powershell
+.\.venv\Scripts\python.exe scripts\m4_probe_inference.py      # timing from probes: accuracy + trips
+```
+
+#### Run the M5 evaluation matrix
+```powershell
+.\.venv\Scripts\python.exe scripts\m5_matrix.py --seeds 5 --workers 12   # 235 SUMO runs (220 took ~13 min); resumes if stopped
+.\.venv\Scripts\python.exe scripts\m5_independence.py --seeds 5       # do test cars interfere? 40 more runs, ~3 min
+.\.venv\Scripts\python.exe scripts\m5_heldout.py                      # held-out seeds 1001-1010 (ADR-0017), 70 runs, ~4 min
+.\.venv\Scripts\python.exe scripts\m5_planner.py                      # re-plan vs constant planner on development seeds (reads the matrix)
+.\.venv\Scripts\python.exe scripts\m5_planner_heldout.py              # held-out seeds 2001-2010 (ADR-0018), 60 runs, ~4 min
+.\.venv\Scripts\python.exe scripts\m5_alignment.py                    # alignment check, development seeds (ADR-0020), 60 runs
+.\.venv\Scripts\python.exe scripts\m5_alignment_heldout.py            # held-out seeds 3001-3010 (ADR-0020), 120 runs, ~17 min
+```
+
+#### Run the Lankershim experiments (M6)
+```powershell
+.\.venv\Scripts\python.exe scripts\ngsim_download.py    # NGSIM Lankershim trajectories (CC BY-SA 3.0) to data\, ~210 MB
+.\.venv\Scripts\python.exe scripts\ngsim_validate.py    # stage 1: driver and signal assumptions against the data
+.\.venv\Scripts\python.exe scripts\ngsim_corridor.py    # stage 2: SUMO corridor from the data, 20 runs, ~1 min
+.\.venv\Scripts\python.exe scripts\m7_calibrate.py      # M7: reconstruction check + car-following fit, first file only, ~12 min
+.\.venv\Scripts\python.exe scripts\m7_replay.py         # M7: ghost-car replay of every SB trip, ~5 min
+.\.venv\Scripts\python.exe scripts\m7_recorded.py       # M7 part 2: the same with recorded signal timing, ~8 min
+```
+The data is not in this repository (`data/` is git-ignored): the download script fetches it from the US DOT open
+data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. Only aggregates are committed.
+
+`m7_recorded.py` also needs the full NGSIM Lankershim package with the signal timing reports, which the open data
+portal does not serve intact. Download the archived copy by hand (375 MB) and put it, still zipped, at
+`data\ngsim\lankershim\support\Lankershim-Main-Data.zip`:
+`https://web.archive.org/web/20150324165048id_/http://ngsim-community.org/Lankershim-Main-Data.zip`.
+The script checks its SHA-256 (`d615aae8...7240c`, ADR-0022) and stops if it differs.
+
+
+#### Run the M1 experiment and the dashboard
+```powershell
+.\.venv\Scripts\python.exe scripts\m1_compare.py        # SUMO: 51 advised + 51 unadvised test vehicles
+.\.venv\Scripts\streamlit.exe run dashboard\app.py
+```
+
+</details>
+
+#### README figures and screenshots
+```powershell
+.\.venv\Scripts\python.exe scripts\m7_timing_window.py   # aggregate signal-timing window for the ghost page
+.\.venv\Scripts\python.exe scripts\readme_figures.py     # the summary figure at the top, from results/ (kaleido)
+# screenshots: with a dashboard running on port 8502 (light theme, no toolbar), needs Chrome
+.\.venv\Scripts\streamlit.exe run dashboard\app.py --server.port 8502 --client.toolbarMode viewer --theme.base light
+.\.venv\Scripts\python.exe scripts\dashboard_screenshots.py
+```
+**Trip replay** animates an advised car and a drive-at-the-limit car along the fixed-time corridor, with each
+light's state and countdown, from the trips recorded by `scripts/m2_robustness.py` (only the two test cars:
+background traffic and queues are not recorded). The default view is 3D (three.js, included in the repo so it
+works offline): a camera that follows either car or shows the whole corridor, and a trail behind each car
+coloured by its speed.
+
 ## Layout
 | Path | Role |
 |---|---|
@@ -423,7 +500,8 @@ Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0. Signal timing rep
 | `greenwave/routing.py` | Signal-aware route cost: the advisory controller rolled out in the planner model |
 | `greenwave/advisory.py` | Turns plans into advice, decides when to re-plan |
 | `greenwave/evaluation.py` | M5 evaluation matrix: cells, worker runner, paired effects with bootstrap CIs |
-| `greenwave/viz/` | Plotly charts (time-space, speed-vs-cost, sweeps, Pareto, condition bars, probe accuracy) |
+| `greenwave/viz/` | Plotly charts and the one theme they share: time-space, speed-vs-cost, sweeps, Pareto, effect (forest) charts, dumbbells, lollipops, measured-vs-model, signal timeline |
+| `greenwave/summary.py` | The headline tables (effect in every setting) read from `results/`, for the Overview page and the README figure |
 | `greenwave/viz/replay.py` | Animated trip replay (2D): light states over time, recorded trips resampled for playback |
 | `greenwave/viz/replay3d.py`, `viz/static/` | 3D trip replay: scene data in Python, three.js page (`replay3d.html`, vendored three.js r170, MIT) |
 | `greenwave/ngsim.py` | NGSIM Lankershim: loading, stop lines, queue discharge, launches, braking, M4 events, corridor (ADR-0019), signal states reconstructed from vehicles (ADR-0021) |
@@ -433,7 +511,7 @@ Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0. Signal timing rep
 | `data/` | Downloaded datasets (git-ignored, never committed) |
 | `dashboard/` | Streamlit app: `app.py` (navigation), `views/` (one page per milestone question) |
 | `docs/images/` | Dashboard screenshots for this README (`scripts/dashboard_screenshots.py`) |
-| `scripts/` | Experiments |
+| `scripts/` | Experiments; `readme_figures.py` (README figure), `dashboard_screenshots.py`, `m7_timing_window.py` (aggregate timing window for the ghost page) |
 | `docs/decisions/` | Architecture Decision Records: why every major choice was made |
 | `tests/` | Includes the SUMO-vs-model signal consistency test |
 

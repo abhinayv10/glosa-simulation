@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "images"
 WIDTH = 1440
 PAGES = {                     # url path -> image name prefix
-    "": "matrix", "replay": "replay", "trip": "trip", "robustness": "robustness", "routes": "routes",
+    "": "overview", "matrix": "matrix", "replay": "replay", "trip": "trip", "robustness": "robustness", "routes": "routes",
     "probes": "probes", "lankershim": "lankershim", "ghost": "ghost",
 }
 SETTLE_S = {"replay": 8.0, "ghost": 25.0}   # pages that load data or draw WebGL need longer
@@ -36,6 +36,7 @@ PREPARE_JS = {"replay": """(() => {
   s.value = +s.min + %(frac)s * (+s.max - +s.min); s.oninput(); return JSON.stringify(true);
 })()"""}
 REPLAY_FRACTION = 0.38
+MIN_PAGE_PX = 300      # a full-page image shorter than this is a blank capture
 # Sections that draw a real vehicle's trajectory (NGSIM): not saved, and the full page is cut above them, so no
 # per-vehicle data ends up in the published images (ADR-0019, ADR-0021).
 LOCAL_ONLY = {"ghost": ("one trip, three ways",)}
@@ -50,7 +51,7 @@ READY_JS = """(() => {
   if (!main) return JSON.stringify({ready: false});
   const busy = document.querySelector('[data-testid="stSkeleton"], [data-testid="stSpinner"], .stSpinner');
   const running = document.querySelector('[data-testid="stStatusWidget"]');
-  return JSON.stringify({ready: !busy && !(running && running.innerText.includes('Running')),
+  return JSON.stringify({ready: !busy && !(running && /Running|Stop/.test(running.innerText)),
                          height: Math.ceil(main.scrollHeight)});
 })()"""
 
@@ -170,11 +171,11 @@ async def capture(url: str, only: set[str] | None) -> list[Path]:
                 if any(k in s["text"].lower() for k in LOCAL_ONLY.get(name, ())):
                     continue
                 top = max(s["top"] - 16, 0)
-                bottom = secs[i + 1]["top"] - 16 if i + 1 < len(secs) else img.height
-                if bottom - top < 120:
+                bottom = min(secs[i + 1]["top"] - 16 if i + 1 < len(secs) else img.height, img.height)
+                if bottom - top < 120:          # too short, or below a local-only cut
                     continue
                 p = OUT / f"{name}-{i + 1}-{_slug(s['text'])}.png"
-                img.crop((left, top, right, min(bottom, img.height))).save(p, optimize=True)
+                img.crop((left, top, right, bottom)).save(p, optimize=True)
                 written.append(p)
             await browser.close_tab(tab)
     return written
@@ -185,7 +186,15 @@ def main() -> None:
     ap.add_argument("--url", default="http://localhost:8502")
     ap.add_argument("--only", default="")
     args = ap.parse_args()
-    for p in asyncio.run(capture(args.url.rstrip("/"), set(filter(None, args.only.split(","))) or None)):
+    only = set(filter(None, args.only.split(","))) or None
+    written = asyncio.run(capture(args.url.rstrip("/"), only))
+    # a page captured before a freshly started server has finished its first run comes out (nearly) blank:
+    # capture those pages once more
+    blank = {p.stem for p in written if p.stem in PAGES.values() and Image.open(p).height < MIN_PAGE_PX}
+    if blank:
+        print(f"blank on the first try, capturing again: {sorted(blank)}")
+        written = [p for p in written if p.stem.split("-")[0] not in blank] + asyncio.run(capture(args.url.rstrip("/"), blank))
+    for p in written:
         print(p.relative_to(ROOT))
 
 
