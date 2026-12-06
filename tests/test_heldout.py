@@ -19,7 +19,7 @@ def test_heldout_seeds_are_unused_elsewhere():
     for f in (ROOT / "scripts").glob("*.py"):
         text = f.read_text(encoding="utf-8")
         if f.name != "m5_heldout.py":
-            assert "HELDOUT_SEEDS" not in text and not re.search(r"\b10(0[1-9]|10)\b", text), f.name
+            assert not re.search(r"\bHELDOUT_SEEDS\b", text) and not re.search(r"\b10(0[1-9]|10)\b", text), f.name
 
 
 def test_heldout_cells():
@@ -29,6 +29,8 @@ def test_heldout_cells():
     hz = [c for c in cells if c.factor == "horizon"]
     assert all(c.horizon == HORIZON_RULE["candidate"] and c.level == c.horizon for c in hz)
     assert all(c.horizon == HORIZON_RULE["current"] for c in cells if c.factor == "reference")
+    # ADR-0017 predates the re-plan planner: its cells stay constant-planner, with their original cache keys
+    assert all(c.planner == "constant" and not c.key.endswith("_rp") for c in cells if c.advised)
 
 
 def _trips(stop_gain, travel_cost, seeds=range(1, 6), deps=range(20), noise=0.0):

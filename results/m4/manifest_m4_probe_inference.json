@@ -3,9 +3,9 @@
   "command": [
     "m4_probe_inference.py"
   ],
-  "date_utc": "2026-12-05T11:58:56+00:00",
-  "git_commit": "f2de09e481a0dafc561a8e4342269c75eb472aa8",
-  "git_branch": "fix/f1-housekeeping",
+  "date_utc": "2026-12-05T18:55:38+00:00",
+  "git_commit": "80c8e29b90537e0519b6e8f2e5bb0e9168b3eec2",
+  "git_branch": "fix/f8-replan-planner",
   "git_uncommitted_changes": true,
   "python": "3.13.9",
   "platform": "Windows-11-10.0.26300-SP0",

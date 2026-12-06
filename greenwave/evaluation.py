@@ -2,9 +2,10 @@
 
 One-factor-at-a-time sweeps around the deployed configuration, repeated over several evaluation seeds:
 
-- reference: horizon 4, p 0.85, perfect compliance, nominal demand; signal knowledge = timing plan (fixed) or
+- reference: re-plan-aware planner (ADR-0018), horizon 4, p 0.85, perfect compliance, nominal demand; signal knowledge = timing plan (fixed) or
   controller logs | cross demand (actuated); queue model on. The M2 "advised ... + queue" conditions.
 - horizon: signals considered per plan (ADR-0005 left it to M5).
+- constant: the constant-speed planner used before ADR-0018, at each horizon; level = horizon.
 - p_required: how sure the planner must be that an uncertain green has started (ADR-0009). Actuated only:
   fixed-time windows are exact, so p changes nothing there.
 - compliance: how far drivers slow towards the advice (ADR-0011), 0 = ignore it.
@@ -33,8 +34,27 @@ HELDOUT_SEEDS = tuple(range(1001, 1011))     # used once, for pre-registered dec
 # of the current horizon's value at the upper end of both intervals, and broken promises rise by at most that.
 HORIZON_RULE = dict(candidate=3, current=4, max_travel_increase_pct=1.0, max_fuel_increase_pct=1.0,
                     max_broken_promise_increase=0.01)
+# ADR-0018 (review fix F8), written before the planner held-out runs: a second, fresh set of held-out seeds
+# (1001-1010 were spent by ADR-0017). Adopt the re-plan planner at `candidate` horizon over the constant planner
+# at `current` horizon (the one ADR-0017 adopted) only if, on BOTH corridors, stops are not higher (upper end of
+# both 95% intervals at most max_stop_increase), travel time and fuel rise by less than the given % of the
+# current configuration's value at the upper end of both intervals, and broken promises rise by at most
+# max_broken_promise_increase; AND on AT LEAST ONE corridor stops fall with both intervals below zero.
+PLANNER_HELDOUT_SEEDS = tuple(range(2001, 2011))
+PLANNER_RULE = dict(candidate=("replan", 4), current=("horizon", 3), max_stop_increase=0.02,
+                    max_travel_increase_pct=1.0, max_fuel_increase_pct=1.0, max_broken_promise_increase=0.01)
+# ADR-0020, written before the alignment held-out runs: a third fresh seed set (1001-1010 and 2001-2010 are
+# spent). Adopt the next-signal-only lost-alignment check (re-plan planner) over the whole-horizon check only if,
+# on BOTH corridors and for BOTH the perfect and the realistic driver: stops are not higher (upper end of both
+# 95% intervals at most max_stop_increase), travel time and fuel rise by less than the given % of the current
+# check's value at the upper end of both intervals, broken promises rise by at most max_broken_promise_increase;
+# AND for the realistic driver on both corridors advice changes per trip fall with both intervals below zero.
+ALIGN_HELDOUT_SEEDS = tuple(range(3001, 3011))
+ALIGN_RULE = dict(candidate="next", current="horizon", max_stop_increase=0.02, max_travel_increase_pct=1.0,
+                  max_fuel_increase_pct=1.0, max_broken_promise_increase=0.01)
 SCENARIOS = ("fixed", "actuated")
-REFERENCE = dict(horizon=4, p_required=0.85, compliance=1.0, driver="perfect", demand=1.0, live_state=False)
+REFERENCE = dict(planner="replan", horizon=4, p_required=0.85, compliance=1.0, driver="perfect", demand=1.0,
+                 live_state=False)
 SWEEPS: dict[str, list] = {
     "horizon": [1, 2, 3, 6, 8],
     "p_required": [0.5, 0.7, 0.95, 0.99],
@@ -42,6 +62,7 @@ SWEEPS: dict[str, list] = {
     "driver": ["realistic"],
     "demand": [0.6, 0.8, 1.2, 1.4],
     "live_state": [True],
+    "constant": [1, 2, 3, 4, 6, 8],   # level = horizon, with the pre-ADR-0018 constant-speed planner
 }
 ONLY = {"p_required": ("actuated",), "live_state": ("actuated",)}
 METRICS = ("stops", "near_stops", "wait", "travel_time", "fuel_g", "broken_promises")
@@ -63,11 +84,21 @@ class Cell:
     demand: float = 1.0
     live_state: bool = False   # actuated forecaster also sees the current signal state (SPaT-like), ADR-0009
     subset: str = "all"        # "all" 51 departures | "even" / "odd": every other one (F4 independence check)
+    planner: str = "replan"    # "replan" (default, ADR-0018) | "constant": one speed through the horizon
+    alignment: str = "next"    # re-plan planner's lost-alignment check: "next" (default, ADR-0020) | "horizon"
 
     @property
     def key(self) -> str:
         k = f"{self.scenario}_{self.factor}_{self.level}_d{self.demand}_s{self.seed}"
-        return k if self.subset == "all" else f"{k}_{self.subset}"
+        k = k if self.subset == "all" else f"{k}_{self.subset}"
+        # Cells cached before ADR-0018 used the constant planner and have no planner in their key. Advised cells
+        # with the re-plan planner get "_rp", so a cached constant-planner run is never reused for them (the F8
+        # "replan" factor named the planner in the factor itself and keeps its key).
+        if self.advised and self.planner == "replan" and self.factor != "replan":
+            k += "_rp"
+        if self.advised and self.planner == "replan" and self.alignment == "next":
+            k += "_an"          # next-signal alignment check (ADR-0020): never reuse a "horizon" run
+        return k
 
     def departures(self) -> list[int]:
         from .sim.ego import departure_times
@@ -88,7 +119,8 @@ def matrix(seeds: list[int]) -> list[Cell]:
                 if name not in ONLY.get(factor, SCENARIOS):
                     continue
                 for lv in levels:
-                    cells.append(Cell(name, factor, lv, seed, **{factor: lv}))
+                    kw = dict(horizon=lv, planner="constant") if factor == "constant" else {factor: lv}
+                    cells.append(Cell(name, factor, lv, seed, **kw))
     return cells
 
 
@@ -120,9 +152,10 @@ def _load(root: Path, scenario: str):
     return load_scenario(root / "scenarios" / f"corridor_{scenario}.yaml")
 
 
-def run_cell(cell: Cell, root: Path) -> list[dict]:
-    """Run one cell (in a worker process: imports SUMO here). Returns one row per arrived test vehicle."""
-    from .analysis import broken_promises, min_gaps
+def run_cell(cell: Cell, root: Path, stretch: tuple[float, float] | None = None) -> list[dict]:
+    """Run one cell (in a worker process: imports SUMO here). Returns one row per arrived test vehicle.
+    `stretch` (x_from, x_to): also travel time and stops over that part of the corridor (ADR-0019)."""
+    from .analysis import broken_promises, min_gaps, stop_events, stretch_metrics
     from .optimizer.band import BandConfig
     from .signals.actuated import ActuatedForecaster
     from .signals.fixed_time import FixedTimeForecaster
@@ -137,7 +170,8 @@ def run_cell(cell: Cell, root: Path) -> list[dict]:
     hist = SignalHistory.load(out / f"history_{HIST_SEED}.json")
     fc = (ActuatedForecaster(sc, hist, use_live_state=cell.live_state) if cell.scenario == "actuated"
           else FixedTimeForecaster.from_scenario(sc))
-    band = BandConfig.for_limit(sc.speed_limit_ms, horizon=cell.horizon, p_required=cell.p_required)
+    band = BandConfig.for_limit(sc.speed_limit_ms, horizon=cell.horizon, p_required=cell.p_required,
+                                planner=cell.planner, alignment=cell.alignment)
     driver = REALISTIC if cell.driver == "realistic" else DriverModel(compliance=cell.compliance)
     prefix = "adv" if cell.advised else "base"
     egos = [EgoSpec(f"{prefix}_{d}", d, cell.advised) for d in cell.departures()]
@@ -151,6 +185,11 @@ def run_cell(cell: Cell, root: Path) -> list[dict]:
             m = lg.metrics()
             m["min_gap_prev_m"] = gaps[lg.id]
             m["broken_promises"] = broken_promises(lg, sl) if cell.advised else 0
+            # where each stop was (F8); "-" = no stop, so a stop-free trip is not read back as missing
+            m["stop_signals"] = ";".join(e["signal"] for e in stop_events(lg, sl)) or "-"
+            if stretch is not None:
+                st = stretch_metrics(lg.t, lg.x, lg.v, *stretch) or {}
+                m["stretch_travel_time"], m["stretch_stops"] = st.get("travel_time"), st.get("stops")
             m.update({k: v for k, v in asdict(cell).items() if k != "advised"}, level=str(cell.level))
             rows.append(m)
     return rows
@@ -269,16 +308,47 @@ def independence(full: pd.DataFrame, split: pd.DataFrame, metrics=("stops", "tra
     return pd.DataFrame(rows)
 
 
+def compare(trips: pd.DataFrame, a: tuple[str, str], b: tuple[str, str],
+            metrics=("stops", "travel_time", "fuel_g", "broken_promises")) -> pd.DataFrame:
+    """Configuration a minus configuration b, each given as (factor, level), paired by scenario, demand, seed and
+    departure; trip bootstrap and seed t-interval per scenario and metric."""
+    keys = ["scenario", "demand", "seed", "depart"]
+    pick = lambda f, lv: trips[(trips.factor == f) & (trips.level.astype(str) == str(lv))]   # noqa: E731
+    j = pick(*a)[keys + list(metrics)].merge(pick(*b)[keys + list(metrics)], on=keys, suffixes=("", "_b"))
+    rows = []
+    for sc, g in j.groupby("scenario", sort=False):
+        for m in metrics:
+            d = (g[m] - g[f"{m}_b"]).to_numpy(float)
+            lo, hi = bootstrap_ci(d)
+            slo, shi = seed_ci(d, g.seed.to_numpy())
+            rows.append(dict(scenario=sc, a=f"{a[0]}={a[1]}", b=f"{b[0]}={b[1]}", metric=m, n=len(g),
+                             mean_a=g[m].mean(), mean_b=g[f"{m}_b"].mean(), delta=d.mean(), delta_lo=lo,
+                             delta_hi=hi, seeds=g.seed.nunique(), delta_seed_lo=slo, delta_seed_hi=shi))
+    return pd.DataFrame(rows)
+
+
+def stops_by_signal(trips: pd.DataFrame) -> pd.DataFrame:
+    """Stops per trip at each signal, per scenario and configuration. Only trips from cells that record
+    `stop_signals` ("-" = no stop); older cached cells have it missing and are left out."""
+    t = trips[trips.stop_signals.notna()] if "stop_signals" in trips else trips.iloc[:0]
+    rows = []
+    for (sc, f, lv), g in t.groupby(["scenario", "factor", "level"], sort=False):
+        counts = pd.Series([sid for x in g.stop_signals for sid in str(x).split(";") if sid != "-"]).value_counts()
+        for sid, c in counts.items():
+            rows.append(dict(scenario=sc, factor=f, level=lv, signal=sid, trips=len(g), stops_per_trip=c / len(g)))
+    return pd.DataFrame(rows)
+
+
 def heldout_cells(seeds=HELDOUT_SEEDS) -> list[Cell]:
     """ADR-0017: the drive-at-limit baseline, the reference (current horizon) and the candidate horizon, per
     corridor and held-out seed."""
     h = HORIZON_RULE["candidate"]
     cells = [c for name in SCENARIOS for seed in seeds for c in (
         Cell(name, "baseline", REFERENCE["demand"], seed, advised=False),
-        Cell(name, "reference", "-", seed),
-        Cell(name, "horizon", h, seed, horizon=h))]
+        Cell(name, "reference", "-", seed, planner="constant"),        # ADR-0017 predates the re-plan planner
+        Cell(name, "horizon", h, seed, horizon=h, planner="constant"))]
     # p = 0.5 vs 0.85, actuated only: reported, never decides (ADR-0017)
-    return cells + [Cell("actuated", "p_required", 0.5, seed, p_required=0.5) for seed in seeds]
+    return cells + [Cell("actuated", "p_required", 0.5, seed, p_required=0.5, planner="constant") for seed in seeds]
 
 
 def horizon_decision(trips: pd.DataFrame, rule: dict = HORIZON_RULE) -> dict:
@@ -303,4 +373,90 @@ def horizon_decision(trips: pd.DataFrame, rule: dict = HORIZON_RULE) -> dict:
                                 "current_travel_time": float(ref.loc[sc, "travel_time"]),
                                 "current_fuel_g": float(ref.loc[sc, "fuel_g"])}
     out["adopt_candidate"] = bool(out["corridors"]) and all(c["passed"] for c in out["corridors"].values())
+    return out
+
+
+def planner_heldout_cells(seeds=PLANNER_HELDOUT_SEEDS, rule: dict = PLANNER_RULE) -> list[Cell]:
+    """ADR-0018: drive-at-limit baseline, the current configuration (constant planner, horizon 3) and the
+    candidate (re-plan planner, horizon 4), per corridor and held-out seed."""
+    (_, hc), (_, hn) = rule["current"], rule["candidate"]
+    return [c for name in SCENARIOS for seed in seeds for c in (
+        Cell(name, "baseline", REFERENCE["demand"], seed, advised=False),
+        Cell(name, "horizon", hc, seed, horizon=hc, planner="constant"),
+        Cell(name, "replan", hn, seed, horizon=hn, planner="replan", alignment="horizon"))]
+
+
+def planner_decision(trips: pd.DataFrame, rule: dict = PLANNER_RULE) -> dict:
+    """Apply the pre-registered ADR-0018 rule to held-out trips."""
+    cand, cur = rule["candidate"], rule["current"]
+    vs = compare(trips, (cand[0], str(cand[1])), (cur[0], str(cur[1])))
+    out = {"rule": {k: list(v) if isinstance(v, tuple) else v for k, v in rule.items()}, "corridors": {}}
+    for sc, g in vs.groupby("scenario", sort=False):
+        r = g.set_index("metric")
+        upper = lambda m: float(max(r.loc[m, "delta_hi"], r.loc[m, "delta_seed_hi"]))   # noqa: E731
+        checks = {
+            "stops_not_higher": bool(upper("stops") <= rule["max_stop_increase"]),
+            "travel_time_ok": bool(upper("travel_time")
+                                   < rule["max_travel_increase_pct"] / 100 * r.loc["travel_time", "mean_b"]),
+            "fuel_ok": bool(upper("fuel_g") < rule["max_fuel_increase_pct"] / 100 * r.loc["fuel_g", "mean_b"]),
+            "broken_promises_ok": bool(r.loc["broken_promises", "delta"] <= rule["max_broken_promise_increase"]),
+        }
+        fewer = bool(r.loc["stops", "delta_hi"] < 0 and r.loc["stops", "delta_seed_hi"] < 0)
+        out["corridors"][sc] = {"checks": checks, "passed": all(checks.values()), "fewer_stops": fewer,
+                                "effects": r[["n", "mean_a", "mean_b", "delta", "delta_lo", "delta_hi",
+                                              "delta_seed_lo", "delta_seed_hi"]].round(4).to_dict(orient="index")}
+    cs = out["corridors"].values()
+    out["fewer_stops_somewhere"] = any(c["fewer_stops"] for c in cs)
+    out["adopt_candidate"] = bool(len(out["corridors"]) == len(SCENARIOS) and all(c["passed"] for c in cs)
+                                  and out["fewer_stops_somewhere"])
+    return out
+
+
+ALIGN_METRICS = ("stops", "travel_time", "fuel_g", "broken_promises", "advice_changes", "replans")
+# (driver, candidate cell (factor, level), current cell (factor, level))
+ALIGN_PAIRS = (("perfect", ("alignment", "next"), ("reference", "-")),
+               ("realistic", ("alignment", "next_realistic"), ("driver", "realistic")))
+
+
+def alignment_cells(seeds) -> list[Cell]:
+    """ADR-0020: per corridor and seed, drive at the limit (perfect and realistic driver), the current check
+    (whole horizon) and the candidate (next signal only), each with both drivers. The current-check cells are
+    the M5 reference and realistic-driver cells, pinned to alignment="horizon"."""
+    return [c for name in SCENARIOS for seed in seeds for c in (
+        Cell(name, "baseline", REFERENCE["demand"], seed, advised=False),
+        Cell(name, "baseline", "realistic", seed, advised=False, driver="realistic"),
+        Cell(name, "reference", "-", seed, alignment="horizon"),
+        Cell(name, "driver", "realistic", seed, driver="realistic", alignment="horizon"),
+        Cell(name, "alignment", "next", seed, alignment="next"),
+        Cell(name, "alignment", "next_realistic", seed, driver="realistic", alignment="next"))]
+
+
+def alignment_compare(trips: pd.DataFrame) -> pd.DataFrame:
+    return pd.concat([compare(trips, cand, cur, ALIGN_METRICS).assign(driver=drv) for drv, cand, cur in ALIGN_PAIRS],
+                     ignore_index=True)
+
+
+def alignment_decision(trips: pd.DataFrame, rule: dict = ALIGN_RULE) -> dict:
+    """Apply the pre-registered ADR-0020 rule."""
+    vs = alignment_compare(trips)
+    out = {"rule": dict(rule), "checks": {}}
+    ok = True
+    for (sc, drv), g in vs.groupby(["scenario", "driver"], sort=False):
+        r = g.set_index("metric")
+        upper = lambda m: float(max(r.loc[m, "delta_hi"], r.loc[m, "delta_seed_hi"]))   # noqa: E731
+        checks = {
+            "stops_not_higher": bool(upper("stops") <= rule["max_stop_increase"]),
+            "travel_time_ok": bool(upper("travel_time")
+                                   < rule["max_travel_increase_pct"] / 100 * r.loc["travel_time", "mean_b"]),
+            "fuel_ok": bool(upper("fuel_g") < rule["max_fuel_increase_pct"] / 100 * r.loc["fuel_g", "mean_b"]),
+            "broken_promises_ok": bool(r.loc["broken_promises", "delta"] <= rule["max_broken_promise_increase"]),
+        }
+        if drv == "realistic":
+            checks["fewer_advice_changes"] = bool(r.loc["advice_changes", "delta_hi"] < 0
+                                                  and r.loc["advice_changes", "delta_seed_hi"] < 0)
+        ok = ok and all(checks.values())
+        out["checks"][f"{sc}/{drv}"] = {"checks": checks, "passed": all(checks.values()),
+                                       "effects": r[["n", "mean_a", "mean_b", "delta", "delta_lo", "delta_hi",
+                                                     "delta_seed_lo", "delta_seed_hi"]].round(4).to_dict(orient="index")}
+    out["adopt_candidate"] = bool(ok and len(out["checks"]) == 2 * len(SCENARIOS))
     return out

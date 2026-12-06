@@ -1,0 +1,138 @@
+{
+  "rule": {
+    "candidate": [
+      "replan",
+      4
+    ],
+    "current": [
+      "horizon",
+      3
+    ],
+    "max_stop_increase": 0.02,
+    "max_travel_increase_pct": 1.0,
+    "max_fuel_increase_pct": 1.0,
+    "max_broken_promise_increase": 0.01
+  },
+  "corridors": {
+    "fixed": {
+      "checks": {
+        "stops_not_higher": true,
+        "travel_time_ok": true,
+        "fuel_ok": true,
+        "broken_promises_ok": true
+      },
+      "passed": true,
+      "fewer_stops": false,
+      "effects": {
+        "stops": {
+          "n": 510,
+          "mean_a": 0.2804,
+          "mean_b": 0.2765,
+          "delta": 0.0039,
+          "delta_lo": 0.0,
+          "delta_hi": 0.0098,
+          "delta_seed_lo": -0.0049,
+          "delta_seed_hi": 0.0128
+        },
+        "travel_time": {
+          "n": 510,
+          "mean_a": 351.4431,
+          "mean_b": 349.1725,
+          "delta": 2.2706,
+          "delta_lo": 1.645,
+          "delta_hi": 2.9785,
+          "delta_seed_lo": 1.4917,
+          "delta_seed_hi": 3.0495
+        },
+        "fuel_g": {
+          "n": 510,
+          "mean_a": 214.1832,
+          "mean_b": 215.507,
+          "delta": -1.3238,
+          "delta_lo": -1.5735,
+          "delta_hi": -1.05,
+          "delta_seed_lo": -1.6714,
+          "delta_seed_hi": -0.9762
+        },
+        "broken_promises": {
+          "n": 510,
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "delta": 0.0,
+          "delta_lo": 0.0,
+          "delta_hi": 0.0,
+          "delta_seed_lo": 0.0,
+          "delta_seed_hi": 0.0
+        }
+      }
+    },
+    "actuated": {
+      "checks": {
+        "stops_not_higher": true,
+        "travel_time_ok": true,
+        "fuel_ok": true,
+        "broken_promises_ok": true
+      },
+      "passed": true,
+      "fewer_stops": true,
+      "effects": {
+        "stops": {
+          "n": 510,
+          "mean_a": 0.1294,
+          "mean_b": 0.1824,
+          "delta": -0.0529,
+          "delta_lo": -0.0784,
+          "delta_hi": -0.0314,
+          "delta_seed_lo": -0.0705,
+          "delta_seed_hi": -0.0354
+        },
+        "travel_time": {
+          "n": 510,
+          "mean_a": 324.4147,
+          "mean_b": 324.1108,
+          "delta": 0.3039,
+          "delta_lo": 0.0235,
+          "delta_hi": 0.5882,
+          "delta_seed_lo": -0.0296,
+          "delta_seed_hi": 0.6374
+        },
+        "fuel_g": {
+          "n": 510,
+          "mean_a": 203.774,
+          "mean_b": 203.6152,
+          "delta": 0.1588,
+          "delta_lo": -0.0391,
+          "delta_hi": 0.339,
+          "delta_seed_lo": 0.0383,
+          "delta_seed_hi": 0.2793
+        },
+        "broken_promises": {
+          "n": 510,
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "delta": 0.0,
+          "delta_lo": 0.0,
+          "delta_hi": 0.0,
+          "delta_seed_lo": 0.0,
+          "delta_seed_hi": 0.0
+        }
+      }
+    }
+  },
+  "fewer_stops_somewhere": true,
+  "adopt_candidate": true,
+  "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010
+  ],
+  "trips": 3060,
+  "cells": 60
+}

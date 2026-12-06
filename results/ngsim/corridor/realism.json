@@ -1,0 +1,44 @@
+{
+  "observed_sb": {
+    "n": 662,
+    "travel_time_median_s": 49.5,
+    "travel_time_p25_p75_s": [
+      34.9,
+      73.7
+    ],
+    "stops_mean": 0.736,
+    "zero_stop_share": 0.381
+  },
+  "simulated_drive_at_limit_perfect": {
+    "n": 255,
+    "travel_time_median_s": 32.0,
+    "travel_time_p25_p75_s": [
+      29.5,
+      52.1
+    ],
+    "stops_mean": 0.416,
+    "stops_mean_ci95": [
+      0.357,
+      0.478
+    ],
+    "zero_stop_share": 0.584
+  },
+  "simulated_drive_at_limit_realistic": {
+    "n": 255,
+    "travel_time_median_s": 32.9,
+    "travel_time_p25_p75_s": [
+      30.7,
+      52.2
+    ],
+    "stops_mean": 0.412,
+    "stops_mean_ci95": [
+      0.349,
+      0.475
+    ],
+    "zero_stop_share": 0.588
+  },
+  "stretch_m": [
+    322.4,
+    778.1
+  ]
+}

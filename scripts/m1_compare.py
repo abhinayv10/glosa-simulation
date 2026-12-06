@@ -18,6 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from greenwave.analysis import stop_events  # noqa: E402
 from greenwave.manifest import write_manifest  # noqa: E402
 from greenwave.scenario import load_scenario  # noqa: E402
 from greenwave.signals.fixed_time import FixedTimeForecaster  # noqa: E402
@@ -59,6 +60,20 @@ def main(scenario_path: Path) -> None:
     adv = df[df.advised]
     print(f"\nadvised: replans/trip {adv.replans.mean():.1f}, advice changes/trip {adv.advice_changes.mean():.1f}")
     (res_dir / "summary.json").write_text(summary.round(3).to_json(indent=2))
+
+    # Where the advised car's remaining stops happen: planned (no legal speed avoids them) or planned green
+    sl = corridor.eastbound_stop_lines(sc, out / "corridor.net.xml")
+    ev = pd.DataFrame([e for log in runs[True].values() if log.arrived for e in stop_events(log, sl)])
+    breakdown = {"stops": int(len(ev))}
+    if len(ev):
+        g = ev[ev.planned_green.fillna(False).astype(bool)]
+        breakdown.update(planned=int(len(ev) - len(g)), planned_green=int(len(g)),
+                         planned_green_by_signal=g.signal.value_counts().to_dict(),
+                         planned_green_median_dist_to_stop_line_m=round(float(g.dist_to_stop_line.median()), 1)
+                         if len(g) else None,
+                         by_signal=ev.signal.value_counts().to_dict())
+    (res_dir / "stop_breakdown.json").write_text(json.dumps(breakdown, indent=2))
+    print("advised stops:", breakdown)
     write_manifest(res_dir, ROOT, __file__, {"evaluation": 1},
                    {"scenario": Path(scenario_path).name, "departures": departs, "forecaster": "fixed-time plan",
                     "profile": "balanced", "queue_model": False})

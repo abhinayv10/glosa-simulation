@@ -1,0 +1,5 @@
+signal,green_start_phase_s,green_end_phase_s,main_green_s,green_end_from,n_main_samples,n_cross_samples
+I1,32.86,20.87,88.15,main,999,0
+I2,53.64,1.4,47.9,cross,2417,197
+I3,43.28,75.72,32.44,cross,2015,23
+I4,32.88,99.8,66.92,cross,2004,25

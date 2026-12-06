@@ -1,0 +1,26 @@
+{
+  "I1": {
+    "reds": 18,
+    "unknown": 23,
+    "red_share": 0.227,
+    "unknown_share": 0.305
+  },
+  "I2": {
+    "reds": 19,
+    "unknown": 5,
+    "red_share": 0.444,
+    "unknown_share": 0.082
+  },
+  "I3": {
+    "reds": 13,
+    "unknown": 22,
+    "red_share": 0.157,
+    "unknown_share": 0.275
+  },
+  "I4": {
+    "reds": 19,
+    "unknown": 10,
+    "red_share": 0.32,
+    "unknown_share": 0.132
+  }
+}

@@ -5,7 +5,7 @@ import numpy as np
 
 from .signals.actuated import cross_flow
 from .signals.fixed_time import MAIN_THROUGH
-from .sim.ego import RESUME_SPEED, STOP_SPEED, TripLog
+from .sim.ego import RESUME_SPEED, STOP_SPEED, TripLog, count_events
 
 
 def stop_events(log: TripLog, stop_lines: list[tuple[str, float]]) -> list[dict]:
@@ -72,3 +72,19 @@ def forecast_quality(sc, fc_factory, truth, lead_s=60.0, p=0.85):
     errs = np.abs(np.array(errs))
     return {"windows": len(errs), "start_MAE_s": float(errs.mean()), "start_p90_err_s": float(np.quantile(errs, .9)),
             "reliable_start_not_early_%": 100 * float(np.mean(covered))}
+
+
+def stretch_metrics(t, x, v, x_from: float, x_to: float, before_m: float = 10.0) -> dict | None:
+    """Travel time between crossing x_from and x_to, and stops from `before_m` ahead of x_from to x_to (the
+    simulation's rule), for a simulated trip in corridor coordinates; mirrors ngsim.corridor_trips() on the
+    NGSIM data, where about 10 m of the SB approach to the first signal is in view (ADR-0019)."""
+    t, x, v = map(np.asarray, (t, x, v))
+    _first = lambda m: int(np.argmax(m)) if m.any() else None  # noqa: E731
+    i0, i1 = _first(x >= x_from), _first(x >= x_to)
+    if i0 is None or i1 is None or i0 == 0:
+        return None
+    t0 = np.interp(x_from, x[i0 - 1: i0 + 1], t[i0 - 1: i0 + 1])
+    t1 = np.interp(x_to, x[i1 - 1: i1 + 1], t[i1 - 1: i1 + 1])
+    w = (x >= x_from - before_m) & (x <= x_to)
+    return dict(travel_time=float(t1 - t0),
+                stops=count_events([RESUME_SPEED + 1] + list(v[w]), STOP_SPEED, RESUME_SPEED))

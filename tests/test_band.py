@@ -47,11 +47,12 @@ def test_sweep_matches_analytic_pace_intervals():
 
 
 def test_plan_prefers_progression_over_speeding():
-    """Signals timed for 40 km/h: driving at 50 hits red; the plan must recommend a band containing 40."""
+    """Signals timed for 40 km/h: driving at 50 hits red; the plan must recommend a band containing 40.
+    Constant-speed planner: its all-green target is the fastest speed keeping the tolerance inside the band."""
     v_prog = 40 * KMH
     xs = [400, 750, 1300, 1650]
     fc, sigs = _corridor([x / v_prog for x in xs], [50, 45, 50, 40], xs)
-    cfg = BandConfig.for_limit(50 * KMH)
+    cfg = BandConfig.for_limit(50 * KMH, planner="constant")
     plan = compute_plan(0.0, v_prog, sigs, fc, cfg, VEH, W)
     assert all(plan.best.pattern)
     # target = fastest speed leaving +/- tolerance inside the band

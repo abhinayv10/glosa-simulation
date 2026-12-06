@@ -48,8 +48,14 @@ def test_split_cells_partition_the_departures():
     full = Cell("fixed", "reference", "-", 1).departures()
     even, odd = (Cell("fixed", "reference", "-", 1, subset=s).departures() for s in ("even", "odd"))
     assert sorted(even + odd) == full == departure_times() and not set(even) & set(odd)
-    assert Cell("fixed", "reference", "-", 1).key == "fixed_reference_-_d1.0_s1"    # cache keys unchanged
-    assert Cell("fixed", "reference", "-", 1, subset="odd").key.endswith("_s1_odd")
+    # constant-planner cells keep their pre-ADR-0018 keys; re-plan cells are marked "_rp", and "_an" with the
+    # next-signal alignment check (the default since ADR-0020)
+    assert Cell("fixed", "reference", "-", 1, planner="constant").key == "fixed_reference_-_d1.0_s1"
+    assert Cell("fixed", "reference", "-", 1, alignment="horizon").key == "fixed_reference_-_d1.0_s1_rp"
+    assert Cell("fixed", "reference", "-", 1).key == "fixed_reference_-_d1.0_s1_rp_an"
+    assert Cell("fixed", "reference", "-", 1, subset="odd", planner="constant").key.endswith("_s1_odd")
+    assert Cell("fixed", "reference", "-", 1, subset="odd").key.endswith("_s1_odd_rp_an")
+    assert Cell("fixed", "baseline", 1.0, 1, advised=False).key == "fixed_baseline_1.0_d1.0_s1"   # planner-free
     assert all(c.subset == "all" for c in matrix([1]))
 
 

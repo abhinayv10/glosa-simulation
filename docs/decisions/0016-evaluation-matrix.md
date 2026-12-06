@@ -151,3 +151,10 @@ reduction (fixed −0.27, both intervals −0.33 to −0.21 at widest; actuated 
 stop reduction (−0.07, −0.11 to −0.03) pass both. Five effects vs the limit pass only the seed interval
 (e.g. actuated demand ×1.4 fuel −1.4 g: trips −3.1 to +0.2, seeds −2.8 to −0.1); they stay "not shown".
 
+
+## Addendum 2026-12-06: reference configuration changed (ADR-0018, ADR-0020)
+The reference configuration is now the re-plan planner at horizon 4 with the next-signal alignment check,
+adopted on held-out seeds 2001-2010 and 3001-3010. The results above were for the constant-speed planner;
+`scripts/m5_matrix.py` has been re-run, and the current numbers are in `results/m5/` and the README (fixed-time
+stops 1.89 -> 0.28, actuated 1.50 -> 0.13). The old planner stays in the matrix as the `constant` dial
+(horizons 1-8), so the earlier horizon results can still be reproduced.

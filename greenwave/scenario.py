@@ -80,8 +80,10 @@ def scenario_from_dict(raw: dict) -> Scenario:
     v_prog = timing.progression_speed_kmh * KMH
     intersections = []
     for item in sorted(raw["intersections"], key=lambda i: i["x"]):
-        # Ideal progression: green starts when a vehicle leaving x=0 at t=0 at v_prog arrives.
-        offset = (item["x"] / v_prog + item.get("offset_shift_s", 0.0)) % timing.cycle_s
+        if "offset_s" in item:      # an observed or inferred plan gives the green start directly (ADR-0019)
+            offset = float(item["offset_s"]) % timing.cycle_s
+        else:                       # ideal progression: green starts when a car leaving x=0 at t=0 at v_prog arrives
+            offset = (item["x"] / v_prog + item.get("offset_shift_s", 0.0)) % timing.cycle_s
         intersections.append(
             Intersection(id=item["id"], x=float(item["x"]),
                          main_green_s=float(item["main_green_s"]), offset_s=round(offset, 1),

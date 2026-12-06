@@ -1,8 +1,9 @@
 """M5 experiment: evaluation matrix (ADR-0016).
 
-One-factor-at-a-time sweeps (horizon, p, compliance, driver, demand) around the deployed configuration, on both
-corridors, over several evaluation seeds. Each cell is one SUMO run of 51 test vehicles; cells run in parallel
-worker processes and are cached in build/m5/cells/, so an interrupted run resumes where it stopped.
+One-factor-at-a-time sweeps (horizon, p, compliance, driver, demand, live state, re-plan planner) around the
+deployed configuration, on both corridors, over several evaluation seeds. Each cell is one SUMO run of 51 test
+vehicles; cells run in parallel worker processes and are cached in build/m5/cells/, so an interrupted run resumes
+where it stopped.
 
 Usage: python scripts/m5_matrix.py [--seeds 5] [--workers 12]
 """
@@ -62,9 +63,10 @@ def main():
 
     # live_state comes from the cell's configuration (cells cached before the dial existed lack the column);
     # lost_alignment exists only for cells simulated after it was added and is left empty for older ones.
-    # min_gap_prev_m (F4) likewise exists only for cells simulated after it was added.
+    # min_gap_prev_m (F4) and stop_signals (F8) likewise exist only for cells simulated after they were added.
     trips = pd.concat([pd.read_csv(CELLS / f"{c.key}.csv", dtype={"level": str})
-                       .assign(live_state=c.live_state, subset=c.subset) for c in cells], ignore_index=True)
+                       .assign(live_state=c.live_state, subset=c.subset, planner=c.planner) for c in cells],
+                      ignore_index=True)
     trips.to_csv(OUT / "trips.csv", index=False)
     eff = paired_effects(trips)
     eff.round(4).to_csv(OUT / "effects.csv", index=False)

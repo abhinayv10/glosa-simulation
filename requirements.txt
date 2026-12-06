@@ -19,3 +19,5 @@ pyarrow==23.0.1   # must match the libarrow libsumo is compiled against (ADR-000
 # Dev
 pytest==9.2.0
 kaleido==1.5.0    # static chart export (PNG) for reports
+choreographer==1.4.0   # drives Chrome for scripts/dashboard_screenshots.py (installed with kaleido)
+pillow==13.0.0    # crops the screenshots (installed with streamlit)

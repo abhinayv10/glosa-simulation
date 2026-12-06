@@ -1,0 +1,13 @@
+{
+  "stops": 53,
+  "planned": 13,
+  "planned_green": 40,
+  "planned_green_by_signal": {
+    "J5": 40
+  },
+  "planned_green_median_dist_to_stop_line_m": 46.1,
+  "by_signal": {
+    "J5": 40,
+    "J1": 13
+  }
+}
