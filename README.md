@@ -59,9 +59,16 @@ the ones that produced the saved results.
 .\.venv\Scripts\python.exe scripts\ngsim_corridor.py    # stage 2: SUMO corridor from the data, 20 runs, ~1 min
 .\.venv\Scripts\python.exe scripts\m7_calibrate.py      # M7: reconstruction check + car-following fit, first file only, ~12 min
 .\.venv\Scripts\python.exe scripts\m7_replay.py         # M7: ghost-car replay of every SB trip, ~5 min
+.\.venv\Scripts\python.exe scripts\m7_recorded.py       # M7 part 2: the same with recorded signal timing, ~8 min
 ```
 The data is not in this repository (`data/` is git-ignored): the download script fetches it from the US DOT open
 data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. Only aggregates are committed.
+
+`m7_recorded.py` also needs the full NGSIM Lankershim package with the signal timing reports, which the open data
+portal does not serve intact. Download the archived copy by hand (375 MB) and put it, still zipped, at
+`data\ngsim\lankershim\support\Lankershim-Main-Data.zip`:
+`https://web.archive.org/web/20150324165048id_/http://ngsim-community.org/Lankershim-Main-Data.zip`.
+The script checks its SHA-256 (`d615aae8...7240c`, ADR-0022) and stops if it differs.
 
 ## Run the M1 experiment and dashboard
 ```powershell
@@ -159,11 +166,16 @@ test run.
 Then the result: advice adds stops and travel time, even when it knows the reconstructed signal timing exactly.
 The reading at the bottom is generated from the rule written before the run.
 
-![Ghost-car page: one test trip as a distance-time plot, with the real driver, the unadvised ghost, the advised ghost and reconstructed reds](docs/images/ghost-4-4-one-trip-three-ways.png)
+![Ghost-car page: the recorded signal timing aligned to the trajectories, the reconstruction checked against it, and advised minus unadvised ghost with recorded timing](docs/images/ghost-4-4-with-the-recorded-signal-timing.png)
 
-One test trip, three ways: the real driver (dotted), the ghost without advice and the ghost with advice, against
-the reconstructed reds at each stop line. This part needs the NGSIM download on your machine (`data/` is not
-in the repository); without it the page says so.
+Then again with the signal timing LADOT recorded that morning. The reports line up with the vehicles on the test
+half (few crossings in a recorded red, almost no cars standing at a recorded green, against chance levels of
+15-77%), the earlier reconstruction turns out to have missed some red time, and the result holds: advice from
+the recorded timing adds stops, travel time and fuel.
+
+Below these, the page plots one test trip three ways (the real driver, the ghost without and with advice). It is
+computed on your machine from the NGSIM download and is left out of these screenshots: the repository publishes
+no per-vehicle data.
 
 ## Results so far
 All results use 51 test departures, one every 59 s, so each meets the 90 s signal cycle at a different phase
@@ -359,11 +371,12 @@ no signal timing, so nothing uses green onset and inferred timing cannot be scor
   and there are few stops to remove (0.45 per trip). The simulated corridor is also less congested than the
   real one (0.42 stops and 32 s vs 0.74 stops and 49.5 s observed over the same stretch).
 
-**M7 (ghost-car replay in the traffic that really happened, ADR-0021): advice made things worse.** Each real
-southbound Lankershim trip through all four signals is replayed with a simulated car in its place. The ghost
-follows the recorded car ahead (ACC variant of the Intelligent Driver Model), obeys signal states reconstructed
-from the vehicles, and drives with or without advice. Real traffic does not react to it.
-- **Signal states reconstructed from the data** (the download has no timing): a gap in crossings while a car
+**M7 (ghost-car replay in the traffic that really happened, ADR-0021, ADR-0022): advice made things worse.** Each
+real southbound Lankershim trip through all four signals is replayed with a simulated car in its place. The
+ghost follows the recorded car ahead (ACC variant of the Intelligent Driver Model), obeys the signals, and drives
+with or without advice. Real traffic does not react to it. It was run twice: first with signal states
+reconstructed from the vehicles, then with the signal timing LADOT actually recorded that morning.
+- **Signal states reconstructed from the data** (the trajectory download has no timing): a gap in crossings while a car
   waited at the line is a red. Checked on lanes left out of the reconstruction: under 2% of their crossings fall in
   a reconstructed red, against 16-46% by chance. Gaps where nobody waited stay "unknown"; every result is run
   with them as red and as green. An estimate made by code, not recorded timing.
@@ -380,9 +393,19 @@ from the vehicles, and drives with or without advice. Real traffic does not reac
   were planned: the advisory's safety margins (no use of the first 1 s and last 2 s of green, waiting for the
   usual queue to clear, 14 s at I1) make it give up on greens that a driver at full speed behind the platoon
   still makes, on blocks only 119-193 m long. The simulated gains of M1-M5 do not transfer to this corridor.
+- **With the recorded signal timing (ADR-0022).** The full NGSIM package holds LADOT's split-monitor reports: the
+  green each signal served in every cycle. Each report was aligned to the trajectories on the first 15 minutes
+  (one clock shift per signal) and checked on the next 15: 0.9-4.1% of crossings fall more than 3 s into a
+  recorded red (15-49% by chance) and 0-0.7% of queued-car time falls more than 4 s into a recorded green
+  (44-77% by chance). The reconstruction's reds were real (90-98% of them recorded red) but it missed 16-28% of
+  the red time. Re-running everything with recorded timing (same car-following fit, gate passed: travel-time error
+  11.9%, 0.649 stops against 0.612 real, fuel +1.9%), advice from the recorded timing gives **+0.118 stops** per
+  trip (+18%), **+8.1 s** and **+1.1 g**; from the inferred plan **+0.158 stops**, **+12.5 s**, **+3.59 g** (both
+  intervals exclude zero for all six). The negative result holds, and is a little larger, with the real timing.
 
 NGSIM data: US DOT Federal Highway Administration, "Next Generation Simulation (NGSIM) Vehicle Trajectories and
-Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
+Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0. Signal timing reports: NGSIM Lankershim package
+(FHWA and the NGSIM program; NGSIM data licence, Creative Commons Attribution 2.0), archived copy, ADR-0022.
 
 ## Layout
 | Path | Role |
@@ -406,6 +429,7 @@ Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
 | `greenwave/ngsim.py` | NGSIM Lankershim: loading, stop lines, queue discharge, launches, braking, M4 events, corridor (ADR-0019), signal states reconstructed from vehicles (ADR-0021) |
 | `greenwave/ghost.py` | Ghost-car replay: car following on recorded traffic, calibration, realism gate, claim rule (ADR-0021) |
 | `greenwave/signals/reconstructed.py` | Reconstructed signal states as the ghost's signals and as a forecaster (ADR-0021) |
+| `greenwave/signals/recorded.py` | LADOT split-monitor reports: parsing, alignment to the trajectories, red intervals (ADR-0022) |
 | `data/` | Downloaded datasets (git-ignored, never committed) |
 | `dashboard/` | Streamlit app: `app.py` (navigation), `views/` (one page per milestone question) |
 | `docs/images/` | Dashboard screenshots for this README (`scripts/dashboard_screenshots.py`) |
@@ -435,12 +459,14 @@ Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
 - [x] **M6** L3: NGSIM Lankershim Blvd (ADR-0004, ADR-0019)
   - done: driver assumptions checked against real trajectories; M4 timing inference tried on real data (fails a
     split-half check); advisory run on a SUMO corridor built from the data (negative result)
-  - open: the LADOT timing reports (US DOT Research Data Exchange, registration needed) would let the inferred
-    timing be scored and the corridor rebuilt on the real per-cycle plan; the planner's braking rate (3.0 vs
-    1.5 m/s² observed) is untested as a change
-- [x] **M7** Ghost-car replay on real Lankershim trajectories (ADR-0021)
+  - open: the LADOT timing reports are now in use (M7, ADR-0022) but the M6 corridor has not been rebuilt on
+    them, nor the inferred timing scored against them; the planner's braking rate (3.0 vs 1.5 m/s² observed) is
+    untested as a change
+- [x] **M7** Ghost-car replay on real Lankershim trajectories (ADR-0021, ADR-0022)
   - done: signal states reconstructed from vehicles (checked on held-out lanes); car following fitted on the
     first 15 minutes and checked on the next 15; advice tested on the test half with a rule written first:
     it adds stops and travel time, even with exact reconstructed timing (negative result)
+  - done: re-run with the recorded LADOT signal timing (aligned on the first 15 minutes, checked on the next 15):
+    advice adds stops, travel time and fuel (negative result confirmed)
   - open: a less cautious planner (margins, queue wait, car-following-aware arrivals) needs a new rule and unused
-    data; recorded signal states (a dataset with logged phases) would replace the reconstruction
+    data

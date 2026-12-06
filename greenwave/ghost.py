@@ -234,25 +234,50 @@ def cluster_ci(d: np.ndarray, clusters: np.ndarray, reps: int = 2000, seed: int 
     return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
 
 
-def claims(effects: pd.DataFrame) -> dict:
+def claims(effects: pd.DataFrame, treatments: int = len(UNKNOWN_AS)) -> dict:
     """The pre-registered reading of the test half (ADR-0021). For each forecaster: advice "reduces stops" only
     if advised minus unadvised stops has both intervals (trip bootstrap, cycle bootstrap) entirely below 0
     under both treatments of unknown gaps; "adds travel time" / "saves fuel" read the same way. Anything else
     is reported as "no clear effect". `effects` has columns forecaster, unknown_as, metric, delta_lo, delta_hi,
-    delta_cyc_lo, delta_cyc_hi."""
+    delta_cyc_lo, delta_cyc_hi. `treatments`: how many signal treatments each claim must hold under (1 for
+    recorded timing, ADR-0022)."""
     out = {}
     for fc, g in effects.groupby("forecaster"):
         def all_below(metric):
             r = g[g.metric == metric]
-            return bool(len(r) == len(UNKNOWN_AS) and (r.delta_hi < 0).all() and (r.delta_cyc_hi < 0).all())
+            return bool(len(r) == treatments and (r.delta_hi < 0).all() and (r.delta_cyc_hi < 0).all())
 
         def all_above(metric):
             r = g[g.metric == metric]
-            return bool(len(r) == len(UNKNOWN_AS) and (r.delta_lo > 0).all() and (r.delta_cyc_lo > 0).all())
+            return bool(len(r) == treatments and (r.delta_lo > 0).all() and (r.delta_cyc_lo > 0).all())
         out[fc] = dict(reduces_stops=all_below("stops"), adds_stops=all_above("stops"),
                        adds_travel_time=all_above("travel_time"), saves_travel_time=all_below("travel_time"),
                        saves_fuel=all_below("fuel_g"), adds_fuel=all_above("fuel_g"))
     return out
+
+
+EFFECT_METRICS = ("stops", "travel_time", "fuel_g", "red_passes", "red_passes_after_yellow", "plans")
+
+
+def effects(trips: pd.DataFrame, metrics: tuple[str, ...] = EFFECT_METRICS) -> pd.DataFrame:
+    """Advised minus unadvised ghost on the same trip, per half, signal treatment and advice source: mean, and
+    95% intervals by trip bootstrap and by signal-cycle bootstrap. `trips` has one row per ghost run with
+    columns half, unknown_as, trip, advice, cycle and the metrics."""
+    from .evaluation import bootstrap_ci
+    keys = ["half", "unknown_as", "trip"]
+    base = trips[trips.advice == "none"].set_index(keys)
+    rows = []
+    for (half, ua, adv), g in trips[trips.advice.isin(FORECASTERS)].groupby(["half", "unknown_as", "advice"]):
+        j = g.set_index(keys).join(base[list(metrics) + ["cycle"]].add_suffix("_base"), how="inner")
+        for m in metrics:
+            d = (j[m] - j[f"{m}_base"]).to_numpy(float)
+            lo, hi = bootstrap_ci(d)
+            clo, chi = cluster_ci(d, j["cycle_base"].to_numpy())
+            b = j[f"{m}_base"].mean()
+            rows.append(dict(half=half, unknown_as=ua, forecaster=adv, metric=m, n=len(j), cycles=j.cycle_base.nunique(),
+                             base=b, mean=j[m].mean(), delta=d.mean(), delta_lo=lo, delta_hi=hi, delta_cyc_lo=clo,
+                             delta_cyc_hi=chi, delta_pct=100 * d.mean() / b if b else np.nan))
+    return pd.DataFrame(rows)
 
 
 # ------------------------------------------------------------------ one place that sets up a Lankershim replay
@@ -306,6 +331,16 @@ def build_replay(df: pd.DataFrame) -> Replay:
     return Replay(Traffic(df, N.SB), frames, stop_lines, float(df[df.direction.isin(N.MAIN_DIRS)].y.max()), timeline,
                   pd.DataFrame(trips).set_index("trip"), pd.DataFrame(real).set_index("trip"),
                   N.queue_clearance(cr, timeline, SPLIT_S), cycle, plan)
+
+
+def public_runs(runs: pd.DataFrame) -> pd.DataFrame:
+    """Ghost runs as published: the NGSIM trip id becomes a run number (1, 2, ... in order of entry) and the entry
+    time is dropped, so no row points back to one NGSIM vehicle. Half and signal cycle stay: the analysis pairs
+    runs by trip and clusters them by cycle, and both still work on the run number."""
+    order = runs.drop_duplicates("trip").sort_values(["t_enter", "trip"]).trip
+    number = pd.Series(range(1, len(order) + 1), index=order.to_numpy())
+    out = runs.assign(trip=runs.trip.map(number)).drop(columns="t_enter")
+    return out.sort_values(["trip", "unknown_as", "advice"], kind="stable").reset_index(drop=True)
 
 
 def run_trip(rp: Replay, trip: int, idm: IDM, unknown_as: str, advice: str | None) -> dict | None:

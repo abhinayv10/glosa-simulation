@@ -5,7 +5,8 @@ realism gate in ADR-0021 were written before this script was first run; they rea
 Input: data/ngsim/lankershim/ and results/m7/calibration/chosen.json.
 Output: results/m7/replay/
   trips.csv          one row per ghost run: trip x half x treatment of unknown gaps x advice source ("none",
-                     "oracle", "plan"). What each real driver did is not written per trip (only aggregates, in
+                     "oracle", "plan"). Trips are numbered 1, 2, ... in order of entry, without the NGSIM id or
+                     entry time, and what each real driver did is not written per trip (only aggregates, in
                      realism.json): the repository publishes no per-vehicle data from NGSIM (ADR-0019)
   realism.json       unadvised ghost against the real drivers, per half and treatment, with the gate
   effects.csv        advised minus unadvised ghost: mean, trip-bootstrap and cycle-bootstrap 95% intervals
@@ -30,15 +31,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from greenwave import ngsim as N  # noqa: E402
-from greenwave.evaluation import bootstrap_ci  # noqa: E402
 from greenwave.ghost import (FORECASTERS, IDM, REALISM_GATE, UNKNOWN_AS, YELLOW_S, build_replay, claims,  # noqa: E402
-                             cluster_ci, realism, run_trip)
+                             effects, public_runs, realism, run_trip)
 from greenwave.manifest import write_manifest  # noqa: E402
 
 DATA = ROOT / "data" / "ngsim" / "lankershim"
 CAL = ROOT / "results" / "m7" / "calibration" / "chosen.json"
 OUT = ROOT / "results" / "m7" / "replay"
-METRICS = ("stops", "travel_time", "fuel_g", "red_passes", "red_passes_after_yellow", "plans")
 _RP = None
 _IDM = None
 
@@ -59,23 +58,6 @@ def _work(task):
     return [r for t in trips if (r := run_trip(_RP, int(t), _IDM, ua, advice))]
 
 
-def effects(trips: pd.DataFrame) -> pd.DataFrame:
-    keys = ["half", "unknown_as", "trip"]
-    base = trips[trips.advice == "none"].set_index(keys)
-    rows = []
-    for (half, ua, adv), g in trips[trips.advice.isin(FORECASTERS)].groupby(["half", "unknown_as", "advice"]):
-        j = g.set_index(keys).join(base[list(METRICS) + ["cycle"]].add_suffix("_base"), how="inner")
-        for m in METRICS:
-            d = (j[m] - j[f"{m}_base"]).to_numpy(float)
-            lo, hi = bootstrap_ci(d)
-            clo, chi = cluster_ci(d, j["cycle_base"].to_numpy())
-            b = j[f"{m}_base"].mean()
-            rows.append(dict(half=half, unknown_as=ua, forecaster=adv, metric=m, n=len(j), cycles=j.cycle_base.nunique(),
-                             base=b, mean=j[m].mean(), delta=d.mean(), delta_lo=lo, delta_hi=hi, delta_cyc_lo=clo,
-                             delta_cyc_hi=chi, delta_pct=100 * d.mean() / b if b else np.nan))
-    return pd.DataFrame(rows)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=12)
@@ -93,7 +75,7 @@ def main() -> None:
             if i % 20 == 0:
                 print(f"  {i}/{len(tasks)}", flush=True)
     ghost = pd.DataFrame(rows).join(rp.trips, on="trip")
-    ghost.to_csv(OUT / "trips.csv", index=False)
+    public_runs(ghost).to_csv(OUT / "trips.csv", index=False)
 
     real_ix = rp.real
     rea = {}
