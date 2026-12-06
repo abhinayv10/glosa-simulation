@@ -73,7 +73,57 @@ for fc, c in cl["claims"].items():
     verdict.append(f"**{label}**: {', '.join(said) if said else 'no clear effect'}")
 st.markdown("Pre-registered reading: " + "; ".join(verdict) + f". {cl['reading'].capitalize()}.")
 
-st.subheader("4. One trip, three ways")
+st.subheader("4. With the recorded signal timing")
+RECD = RESULTS / "m7" / "recorded"
+if not (RECD / "claims.json").exists():
+    st.info("Not run yet: scripts\\m7_recorded.py (needs the NGSIM Lankershim package, see ADR-0022).")
+else:
+    al = pd.read_csv(RECD / "alignment.csv", dtype={"controller": str})
+    si = pd.read_csv(RECD / "stand_in_check.csv")
+    rr = json.loads((RECD / "realism.json").read_text())
+    rc = json.loads((RECD / "claims.json").read_text())
+    re_ = pd.read_csv(RECD / "effects.csv")
+    st.write("LADOT's split-monitor reports for 16 June 2005 give the green each signal served in every cycle. "
+             "Each report is aligned to the trajectories on the development half (one clock shift per signal), "
+             "then checked on the test half:")
+    a = al.assign(**{"crossings in red, test (%)": 100 * al.test_late, "by chance (%)": 100 * al.test_late_chance,
+                     "standing in green, test (%)": 100 * al.test_standing_in_green,
+                     "by chance (%), standing": 100 * al.test_standing_chance})
+    st.dataframe(a[["signal", "controller", "phase", "shift_s", "crossings in red, test (%)", "by chance (%)",
+                    "standing in green, test (%)", "by chance (%), standing"]].round(1).rename(columns={"shift_s": "shift (s)"}),
+                 width="stretch", hide_index=True)
+    st.caption("Crossings later than 3 s into a recorded red, and cars standing at the line more than 4 s into a "
+               "recorded green; chance = the same with the report slid to every other shift.")
+    s = si.assign(**{c: 100 * si[c] for c in si.columns if c != "signal"})
+    st.dataframe(s.round(1).rename(columns={
+        "recorded_red_share": "recorded red (%)", "reconstructed_red_share": "reconstructed red (%)",
+        "unknown_share": "unknown (%)", "reconstructed_red_that_is_recorded_red": "of which recorded red (%)",
+        "recorded_red_called_red": "recorded red called red (%)",
+        "recorded_red_called_unknown": "… unknown (%)", "recorded_red_called_green": "… green (%)"}),
+        width="stretch", hide_index=True)
+    st.caption("How good the M7 stand-in was: the reconstruction against the recorded reds, whole half hour.")
+    t = rr["test"]
+    st.write(f"Unadvised ghost against the real drivers (test half): travel-time error "
+             f"{t['travel_time_mae_pct']:.1f}% of the real median, stops {t['stops_ghost']:.3f} against "
+             f"{t['stops_real']:.3f}, fuel {t['fuel_diff_pct']:+.1f}%. Gate: "
+             f"{'passed' if rr['test_passes'] else 'failed'}.")
+    e = re_[(re_.half == "test") & re_.metric.isin(["stops", "travel_time", "fuel_g", "red_passes_after_yellow"])].copy()
+    e["advice from"] = e.forecaster.map({"oracle": "recorded timing (as live SPaT)", "plan": "inferred fixed plan"})
+    e["metric"] = e.metric.map({"stops": "stops per trip", "travel_time": "travel time (s)", "fuel_g": "fuel (g)",
+                                "red_passes_after_yellow": "red passes after 3 s"})
+    e["interval (trips | cycles)"] = e.apply(lambda r: f"{r.delta_lo:+.2f} to {r.delta_hi:+.2f} | "
+                                                       f"{r.delta_cyc_lo:+.2f} to {r.delta_cyc_hi:+.2f}", axis=1)
+    st.dataframe(e[["advice from", "metric", "base", "mean", "delta", "interval (trips | cycles)", "delta_pct"]]
+                 .round(3).rename(columns={"base": "unadvised", "mean": "advised", "delta": "change",
+                                           "delta_pct": "change (%)"}), width="stretch", hide_index=True)
+    verdict = []
+    for fc, c in rc["claims"].items():
+        said = [k.replace("_", " ") for k, v in c.items() if v]
+        label = {"oracle": "with recorded timing", "plan": "with the inferred plan"}[fc]
+        verdict.append(f"**{label}**: {', '.join(said) if said else 'no clear effect'}")
+    st.markdown("Pre-registered reading (ADR-0022): " + "; ".join(verdict) + f". {rc['reading'].capitalize()}.")
+
+st.subheader("5. One trip, three ways")
 DATA = RESULTS.parent / "data" / "ngsim" / "lankershim"
 if not (DATA / "cache" / "frames.parquet").exists() and not (DATA / "raw" / "trajectories.csv").exists():
     st.info("Needs the NGSIM download on this machine (scripts/ngsim_download.py); per-vehicle data is not in the "
@@ -101,7 +151,8 @@ from greenwave.vehicle import VehicleParams  # noqa: E402
 rp = _replay()
 test_trips = list(rp.trips.index[rp.trips.half == "test"])
 c1, c2 = st.columns(2)
-trip = c1.selectbox("Test trip", test_trips, format_func=lambda t: f"trip {t}, enters at {rp.trips.t_enter[t]:.0f} s")
+number = {t: i for i, t in enumerate(rp.trips.sort_values("t_enter").index, 1)}     # as in the published runs
+trip = c1.selectbox("Test trip", test_trips, format_func=lambda t: f"trip {number[t]}")
 ua = c2.radio("Unknown gaps as", ["red", "green"], horizontal=True)
 idm = IDM(v0=p["v0_kmh"] / 3.6, a=p["a"], b=p["b"], T=p["T"], s0=p["s0"])
 sig = ReconstructedTimeline(rp.timeline, ua)
@@ -126,4 +177,5 @@ fig.update_layout(xaxis_title="time (s)", yaxis_title="distance along the trip (
 st.plotly_chart(fig, width="stretch")
 st.caption("Red bars: reconstructed reds at each stop line. Both ghosts follow the cars that were really ahead of "
            "this driver; the real driver's own line is shown for comparison. Pick any test trip; the first is shown "
-           "by default, not one chosen to make a point.")
+           "by default, not one chosen to make a point. Computed on your machine from your download: per-vehicle "
+           "data is not published with this repository.")

@@ -36,6 +36,9 @@ PREPARE_JS = {"replay": """(() => {
   s.value = +s.min + %(frac)s * (+s.max - +s.min); s.oninput(); return JSON.stringify(true);
 })()"""}
 REPLAY_FRACTION = 0.38
+# Sections that draw a real vehicle's trajectory (NGSIM): not saved, and the full page is cut above them, so no
+# per-vehicle data ends up in the published images (ADR-0019, ADR-0021).
+LOCAL_ONLY = {"ghost": ("one trip, three ways",)}
 
 CHARTS_JS = """(() => {
   const c = [...document.querySelectorAll('[data-testid="stPlotlyChart"]')];
@@ -149,7 +152,9 @@ async def capture(url: str, only: set[str] | None) -> list[Path]:
             await asyncio.sleep(2.0)
             height = (await _eval(tab, READY_JS))["height"] + 80
             img = await _shot(tab, height)
-            img = _trim_bottom(img)
+            secs_all = [s for s in await _eval(tab, SECTIONS_JS) if s["tag"] in ("H2", "H3")]
+            cut = [s["top"] for s in secs_all if any(k in s["text"].lower() for k in LOCAL_ONLY.get(name, ()))]
+            img = img.crop((0, 0, img.width, max(min(cut) - 12, 1))) if cut else _trim_bottom(img)
             full = OUT / f"{name}.png"
             img.save(full, optimize=True)
             written.append(full)
@@ -160,8 +165,10 @@ async def capture(url: str, only: set[str] | None) -> list[Path]:
                     written.append(p)
             box = await _eval(tab, BLOCK_JS)
             left, right = max(box["left"] - 24, 0), min(box["right"] + 24, img.width)
-            secs = [s for s in await _eval(tab, SECTIONS_JS) if s["tag"] in ("H2", "H3")]
+            secs = secs_all
             for i, s in enumerate(secs):
+                if any(k in s["text"].lower() for k in LOCAL_ONLY.get(name, ())):
+                    continue
                 top = max(s["top"] - 16, 0)
                 bottom = secs[i + 1]["top"] - 16 if i + 1 < len(secs) else img.height
                 if bottom - top < 120:

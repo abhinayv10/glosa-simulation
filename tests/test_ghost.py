@@ -214,3 +214,15 @@ def test_realism_gate_and_calibration_score():
 def test_calibration_uses_development_trips_only():
     text = (ROOT / "scripts" / "m7_calibrate.py").read_text(encoding="utf-8")
     assert 'half == "dev"' in text and '"test"' not in text
+
+
+def test_public_runs_renumbers_trips_in_entry_order_and_drops_entry_time():
+    from greenwave.ghost import public_runs
+    runs = pd.DataFrame({"trip": [907, 907, 15, 15, 400], "unknown_as": ["red", "green", "red", "green", "red"],
+                         "advice": "none", "stops": [1, 2, 0, 0, 3], "t_enter": [50.0, 50.0, 80.0, 80.0, 10.0],
+                         "half": "dev", "cycle": [0, 0, 0, 0, 0]})
+    out = public_runs(runs)
+    assert "t_enter" not in out and set(out.trip) == {1, 2, 3}
+    assert out[out.trip == 1].stops.tolist() == [3]                   # 400 entered first
+    assert sorted(out[out.trip == 2].stops) == [1, 2]                 # then 907, both of its runs kept together
+    assert sorted(out[out.trip == 3].stops) == [0, 0]

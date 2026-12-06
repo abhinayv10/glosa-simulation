@@ -1,0 +1,124 @@
+{
+  "script": "scripts/m7_recorded.py",
+  "command": [
+    "m7_recorded.py",
+    "--workers",
+    "12"
+  ],
+  "date_utc": "2026-12-06T07:59:06+00:00",
+  "git_commit": "19855ccf57aee525a95507affe1299e24ba3deb3",
+  "git_branch": "fix/m7-anon-trip-ids",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "bootstrap": 0
+  },
+  "config": {
+    "zip_sha256": "d615aae87efe0b845e46254da34ebe07bfa1f4ebc93206730230a7a6fca7240c",
+    "t0_local_s": 30480.2,
+    "controllers": {
+      "I1": [
+        "087",
+        2
+      ],
+      "I2": [
+        "088",
+        6
+      ],
+      "I3": [
+        "089",
+        2
+      ],
+      "I4": [
+        "090",
+        2
+      ]
+    },
+    "fits": {
+      "I1": {
+        "shift_s": 3.0,
+        "anchor": "end"
+      },
+      "I2": {
+        "shift_s": -29.0,
+        "anchor": "end"
+      },
+      "I3": {
+        "shift_s": -17.5,
+        "anchor": "end"
+      },
+      "I4": {
+        "shift_s": -30.0,
+        "anchor": "end"
+      }
+    },
+    "shift_grid": [
+      -150.0,
+      150.0,
+      0.5
+    ],
+    "late_tol_s": 3.0,
+    "startup_s": 4.0,
+    "calibration_grid": {
+      "v0_kmh": [
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0
+      ],
+      "a": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "b": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "T": [
+        0.8,
+        1.2,
+        1.6
+      ]
+    },
+    "idm": {
+      "v0_kmh": 55.0,
+      "a": 2.0,
+      "b": 2.0,
+      "T": 0.8,
+      "s0": 2.0
+    },
+    "split_s": 1019.8,
+    "yellow_s": 3.0,
+    "realism_gate": {
+      "max_travel_mae_pct": 20.0,
+      "max_stop_diff": 0.15,
+      "max_fuel_diff_pct": 10.0
+    },
+    "forecasters": [
+      "oracle",
+      "plan"
+    ],
+    "clearance_s": {
+      "I1": 14.344000000000722,
+      "I2": 10.378000000000725,
+      "I3": 3.454000000000747,
+      "I4": 6.556000000000745
+    },
+    "workers": 12
+  }
+}

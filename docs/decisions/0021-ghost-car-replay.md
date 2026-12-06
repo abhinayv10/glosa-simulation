@@ -141,4 +141,9 @@ not a proven one.
 - Published results keep the repository's rule from ADR-0019: no per-vehicle data from NGSIM. `trips.csv` holds
   the ghost runs only; what the real drivers did is published as aggregates (`realism.json`). The real-driver
   rows were removed from the first run's file after the run (the ghost rows are unchanged), and the script no
-  longer writes them.
+  longer writes them. Later the NGSIM trip ids were replaced by run numbers (1, 2, ... in order of entry) and
+  the entry time was dropped (`public_runs`); the ghost values are unchanged and the effects recomputed from the
+  renumbered file match `effects.csv` in means and signal-cycle intervals; the trip-bootstrap intervals move by
+  resampling noise only (at most 0.13 s on travel time, because the rows are in a different order) and every
+  claim is the same. `effects.csv` is kept as the run wrote it. Earlier versions of the file remain in the Git
+  history.
