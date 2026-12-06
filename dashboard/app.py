@@ -9,10 +9,11 @@ import streamlit as st
 
 import common  # noqa: F401  (puts the project root on sys.path for the pages)
 
-st.set_page_config(page_title="Green-Wave Advisory", layout="wide")
+st.set_page_config(page_title="GLOSA Simulation", layout="wide")
 nav = st.navigation({
     "Results": [
-        st.Page("views/matrix.py", title="Evaluation matrix", icon=":material/grid_view:", default=True),
+        st.Page("views/overview.py", title="Overview", icon=":material/home:", default=True),
+        st.Page("views/matrix.py", title="Evaluation matrix", icon=":material/grid_view:"),
         st.Page("views/replay.py", title="Trip replay", icon=":material/play_circle:"),
         st.Page("views/trip.py", title="Single trip", icon=":material/timeline:"),
         st.Page("views/robustness.py", title="Robustness", icon=":material/shield:"),

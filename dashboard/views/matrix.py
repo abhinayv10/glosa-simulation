@@ -60,12 +60,18 @@ st.divider()
 name, x_title = FACTORS[factor]
 st.subheader(name)
 cat = factor in ("driver", "live_state")
+bp_sweep = sweep(eff, scen, factor, "broken_promises")
+any_bp = bool((bp_sweep["mean"].fillna(0) != 0).any() or (bp_sweep.base.fillna(0) != 0).any())
+shown = ["stops", "travel_time", "fuel_g", "broken_promises" if any_bp else "wait"]
 grid = st.columns(2)
-for i, m in enumerate(["stops", "travel_time", "fuel_g", "broken_promises"]):
+for i, m in enumerate(shown):
     sw = sweep(eff, scen, factor, m)
-    with grid[i % 2]:
+    with grid[i % 2]:          # one legend, on the first chart: the marks mean the same in all four
         st.plotly_chart(charts.sweep_chart(sw, METRICS[m][0], mode, x_title, categorical=cat,
-                                             from_zero=m in ("stops", "broken_promises")), width="stretch")
+                                             from_zero=m in ("stops", "broken_promises", "wait"),
+                                             show_legend=i == 0), width="stretch")
+if not any_bp:
+    st.caption("Broken promises: 0 per trip at every level of this dial, so time stopped is shown instead.")
 NOTES = {
     "horizon": "How many signals ahead each plan looks. One signal is greedy; more signals avoid trading a green "
                "now for a stop later, but rely on longer forecasts.",
@@ -95,6 +101,9 @@ piv = show[show.metric.isin(["stops", "wait", "travel_time", "fuel_g"])].pivot_t
     index="configuration", columns="metric", values="delta_pct", sort=False)
 piv = piv.rename(columns={m: f"{METRICS[m][0]} Δ%" for m in piv.columns})
 bp = show[show.metric == "broken_promises"].set_index("configuration")["mean"].rename("Broken promises per trip")
-st.dataframe(piv.join(bp).round(3), width="stretch")
+st.dataframe(piv.join(bp), width="stretch",
+             column_config={c: st.column_config.NumberColumn(format="%+.1f%%") for c in piv.columns} |
+             {"Broken promises per trip": st.column_config.NumberColumn(format="%.3f")})
+st.caption("Δ%: advised minus driving at the limit, % of the drive-at-limit mean. Intervals in the table view.")
 with st.expander("Table view: every configuration and metric with intervals"):
     st.dataframe(show.drop(columns=["configuration"]).round(3), width="stretch", hide_index=True)

@@ -1,0 +1,53 @@
+{
+  "script": "scripts/m7_timing_window.py",
+  "command": [
+    "m7_timing_window.py"
+  ],
+  "date_utc": "2026-12-06T13:46:22+00:00",
+  "git_commit": "5432f77fd4873862e9952c964cd10d64b7cb5ccb",
+  "git_branch": "feat/viz-overhaul",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "bootstrap": 0
+  },
+  "config": {
+    "window_s": [
+      1100.0,
+      1500.0
+    ],
+    "cross_bin_s": 2.0,
+    "stand_bin_s": 1.0,
+    "shifts": {
+      "I1": {
+        "shift": 3.0,
+        "anchor": "end"
+      },
+      "I2": {
+        "shift": -29.0,
+        "anchor": "end"
+      },
+      "I3": {
+        "shift": -17.5,
+        "anchor": "end"
+      },
+      "I4": {
+        "shift": -30.0,
+        "anchor": "end"
+      }
+    },
+    "source": "results/m7/recorded/alignment.csv"
+  }
+}

@@ -19,6 +19,22 @@ METRICS = {"Stops per trip": ("stops", ".2f"), "Broken promises per trip": ("bro
            "Trips with no stop (%)": ("zero_stop_pct", ".0f"), "Time stopped (s)": ("wait_s", ".1f"),
            "Travel time (s)": ("travel_s", ".1f"), "Fuel (g)": ("fuel_g", ".1f")}
 
+
+def robustness_pairs(d: pd.DataFrame, m: str) -> pd.DataFrame | None:
+    """Each advised condition paired with the drive-at-limit row for the same kind of driver; None if the
+    baselines have no value for this metric (broken promises)."""
+    base = {"perfect": d[d.condition == "drive at limit"], "realistic": d[d.condition == "drive at limit, realistic driver"]}
+    if base["perfect"].empty or base["perfect"][m].isna().all():
+        return None
+    rows = []
+    for _, r in d[d.condition.str.startswith("advised: ")].iterrows():
+        kind = "realistic" if r.condition.endswith("realistic driver") else "perfect"
+        if base[kind].empty or pd.isna(r[m]):
+            continue
+        rows.append(dict(label=r.condition.removeprefix("advised: "), a=float(base[kind][m].iloc[0]), b=float(r[m])))
+    return pd.DataFrame(rows) if rows else None
+
+
 st.title("Robustness")
 st.caption("Does the advice survive queues, actuated signals, imperfect signal knowledge and real drivers? "
            "51 departures on evaluation seed 1; the system learned from a different seed (101). "
@@ -30,8 +46,17 @@ scen = c1.radio("Corridor", ["corridor_fixed", "corridor_actuated"], horizontal=
 label = c2.radio("Metric", list(METRICS), horizontal=True)
 m, fmt = METRICS[label]
 d = summary[summary.scenario == scen]
-st.plotly_chart(charts.condition_bars(d, m, label, mode, fmt), width="stretch")
-st.caption("Orange: driving at the limit. Blue: advised. Lower is better except for trips with no stop.")
+pairs = robustness_pairs(d, m)
+if pairs is not None:
+    st.plotly_chart(charts.dumbbell(pairs, label, mode, fmt=fmt, names=("Drive at limit, same driver", "Advised"),
+                                    from_zero=m in ("stops", "zero_stop_pct", "wait_s", "broken_promises")),
+                    width="stretch")
+    st.caption("Each advised condition next to its own baseline: driving at the limit with the same kind of driver "
+               "(a realistic advised driver is compared with a realistic driver at the limit). Lower is better "
+               "except for trips with no stop.")
+else:
+    st.plotly_chart(charts.condition_bars(d, m, label, mode, fmt), width="stretch")
+    st.caption("Driving at the limit has no plan, so no promises to break: only advised conditions are shown.")
 
 if scen.endswith("actuated"):
     st.subheader("How well each forecaster predicts green starts, 60 s ahead")
