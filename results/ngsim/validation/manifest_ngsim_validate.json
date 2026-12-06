@@ -1,0 +1,39 @@
+{
+  "script": "scripts/ngsim_validate.py",
+  "command": [
+    "ngsim_validate.py"
+  ],
+  "date_utc": "2026-12-05T18:05:12+00:00",
+  "git_commit": "80c8e29b90537e0519b6e8f2e5bb0e9168b3eec2",
+  "git_branch": "fix/f8-replan-planner",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "bootstrap": 0
+  },
+  "config": {
+    "input_sha256": "4bca0c5ba6cdc357f9c571da768a4a39dd1374dfa21f875a97dab8d49eb5bc51",
+    "stop_speed": 0.3,
+    "halt_speed": 0.5,
+    "queue_head_m": 10.0,
+    "launch_to": 8.0,
+    "v_start": 1.0,
+    "free_headway_s": 4.0,
+    "cruise_acc": 0.3,
+    "smooth_frames": 11,
+    "intergreen_s": 5.0,
+    "t_split_s": 1019.8
+  }
+}

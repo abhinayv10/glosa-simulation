@@ -1,0 +1,53 @@
+{
+  "script": "scripts/m5_planner.py",
+  "command": [
+    "m5_planner.py"
+  ],
+  "date_utc": "2026-12-05T19:06:20+00:00",
+  "git_commit": "80c8e29b90537e0519b6e8f2e5bb0e9168b3eec2",
+  "git_branch": "fix/f8-replan-planner",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "history": 101,
+    "evaluation": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "config": {
+    "source": "results/m5/trips.csv",
+    "horizons": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "reference": {
+      "planner": "replan",
+      "horizon": 4,
+      "p_required": 0.85,
+      "compliance": 1.0,
+      "driver": "perfect",
+      "demand": 1.0,
+      "live_state": false
+    }
+  }
+}

@@ -5,26 +5,26 @@
   },
   "stops_mean":{
     "drive at limit":1.863,
-    "advised":1.235
+    "advised":1.039
   },
   "near_stops_mean":{
     "drive at limit":2.235,
-    "advised":1.392
+    "advised":1.333
   },
   "zero_stop_trips_%":{
     "drive at limit":0.0,
-    "advised":11.765
+    "advised":17.647
   },
   "wait_s_mean":{
     "drive at limit":25.382,
-    "advised":8.265
+    "advised":4.971
   },
   "travel_time_s_mean":{
     "drive at limit":334.637,
-    "advised":348.971
+    "advised":348.118
   },
   "fuel_g_mean":{
     "drive at limit":220.776,
-    "advised":216.287
+    "advised":216.028
   }
 }

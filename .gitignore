@@ -44,3 +44,6 @@ emission*.xml
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Downloaded datasets (NGSIM etc.): never committed; see README for where to get them
+data/

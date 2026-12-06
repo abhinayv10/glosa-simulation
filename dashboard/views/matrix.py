@@ -18,6 +18,7 @@ mode = theme_mode()
 
 FACTORS = {
     "horizon": ("Planning horizon", "Signals considered per plan"),
+    "constant": ("Old constant-speed planner", "Signals considered per plan (one speed through all of them)"),
     "p_required": ("Reliability threshold p", "Required probability that an uncertain green has started"),
     "compliance": ("Driver compliance", "Share of the advised slow-down drivers apply (0 = ignore advice)"),
     "driver": ("Driver realism", ""),
@@ -51,7 +52,7 @@ for col, m in zip(cols, ["stops", "wait", "travel_time", "fuel_g"]):
     col.caption(f"Change {r.delta:+{fmt}} (95% CI over trips {r.delta_lo:+{fmt}} to {r.delta_hi:+{fmt}}; "
                 f"over seeds {r.delta_seed_lo:+{fmt}} to {r.delta_seed_hi:+{fmt}})")
 ref_desc = ("timing plan" if scen == "fixed" else "controller logs | cross demand") + \
-    ", queue model, horizon 4, p 0.85, perfect compliance, nominal demand"
+    ", queue model, re-plan planner (horizon 4, next-signal alignment check), p 0.85, perfect compliance, "     "nominal demand"
 st.caption(f"Deployed configuration: {ref_desc}. Broken promises: {ref.loc['broken_promises', 'mean']:.3f} per trip.")
 
 # ---- the sweep

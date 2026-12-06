@@ -42,6 +42,18 @@ class BandConfig:
     margin_end_s: float = 2.0         # don't target the last seconds before yellow (dilemma zone)
     driver_tolerance: float = 2.0 * KMH  # +/- speed variation a driver realistically holds
     p_required: float = 0.85          # rely on an uncertain green start only once P(started) >= this
+    planner: str = "replan"           # "replan": a speed per segment, re-planned after each signal (default
+                                      # since ADR-0018, optimizer/replan.py) | "constant": one speed through
+                                      # the horizon (M1-M5 before ADR-0018)
+    alignment: str = "next"           # re-plan planner only: which planned outcomes the lost-alignment check
+                                      # tests from the car's actual state. "next": the next signal only
+                                      # (default since ADR-0020) | "horizon": every signal in the plan (ADR-0018)
+
+    def __post_init__(self):
+        if self.planner not in ("constant", "replan"):
+            raise ValueError(f"unknown planner {self.planner!r}")
+        if self.alignment not in ("horizon", "next"):
+            raise ValueError(f"unknown alignment check {self.alignment!r}")
 
     @property
     def min_band_width(self) -> float:
@@ -72,6 +84,7 @@ class SpeedEvaluation:
     wait: float
     cost: float
     energy: float = 0.0   # over the same span as travel_time
+    speeds: tuple[float, ...] = ()   # cruise speed per segment (re-plan planner); () = `speed` throughout
 
     @property
     def pattern(self) -> tuple[bool, ...]:
@@ -155,9 +168,25 @@ def evaluate_speed(v: float, t0: float, v0: float, signals: tuple[SignalAhead, .
                    queue: QueueModel | None = None, pt: Powertrain | None = None) -> SpeedEvaluation:
     """Simulate cruising at v through `signals` (stops included). With a powertrain `pt`, also integrate
     energy over the same trajectory (ADR-0013); without one, energy is 0 and the M1-M2 behaviour is unchanged."""
+    outcomes, tt, stops, wait, energy = _rollout([v] * len(signals), t0, v0, signals, fc, cfg, veh, queue, pt)
+    return SpeedEvaluation(v, outcomes, tt, stops, wait, weights.cost(tt, stops, wait, energy), energy)
+
+
+def evaluate_profile(speeds, t0: float, v0: float, signals: tuple[SignalAhead, ...], fc: SignalForecaster,
+                     cfg: BandConfig, veh: VehicleParams, weights: CostWeights,
+                     queue: QueueModel | None = None, pt: Powertrain | None = None) -> SpeedEvaluation:
+    """Like evaluate_speed, but with its own cruise speed per segment: speeds[i] on the way to signals[i]."""
+    speeds = tuple(float(x) for x in speeds)
+    assert len(speeds) == len(signals) > 0
+    outcomes, tt, stops, wait, energy = _rollout(speeds, t0, v0, signals, fc, cfg, veh, queue, pt)
+    return SpeedEvaluation(speeds[0], outcomes, tt, stops, wait, weights.cost(tt, stops, wait, energy), energy,
+                           speeds)
+
+
+def _rollout(speeds, t0, v0, signals, fc, cfg, veh, queue, pt):
     t, pos, speed = t0, 0.0, v0
     outcomes, stops, wait, energy = [], 0, 0.0, 0.0
-    for sig in signals:
+    for v, sig in zip(speeds, signals):
         seg = sig.distance - pos
         t_arr = t + arrival_time(seg, speed, v, veh)
         v_arr = speed_at(seg, speed, v, veh)
@@ -178,8 +207,7 @@ def evaluate_speed(v: float, t0: float, v0: float, signals: tuple[SignalAhead, .
             stops, wait, speed, t = stops + 1, wait + w, 0.0, t_dep
         energy += e
         pos = sig.distance
-    tt = t - t0
-    return SpeedEvaluation(v, tuple(outcomes), tt, stops, wait, weights.cost(tt, stops, wait, energy), energy)
+    return tuple(outcomes), t - t0, stops, wait, energy
 
 
 def _speed_grid(cfg: BandConfig) -> list[float]:
@@ -217,8 +245,22 @@ def _target(run: list[SpeedEvaluation], cfg: BandConfig,
         return mid, mid
     fastest = inside[-1]
     if all(fastest.pattern):
+        if cfg.planner == "replan" and len(fastest.speeds) > 1:
+            return _smoothest(inside, weights)
         return fastest, fastest
     return min(inside, key=lambda e: (round(_approach_cost(e, weights), 6), -e.speed)), fastest
+
+
+def _smoothest(inside: list[SpeedEvaluation], weights: CostWeights) -> tuple[SpeedEvaluation, SpeedEvaluation]:
+    """All-green band, re-plan planner (ADR-0018). "Faster = less time" no longer holds: a faster first segment
+    often only means arriving early and slowing for the next one, and each such swing costs fuel the
+    energy-blind cost does not see. Among speeds whose cost is within the DP's time resolution of the cheapest
+    (closer than the planner can tell apart), advise the one closest to its own planned next-segment speed;
+    ties go to the faster. The band is scored at its cheapest speed."""
+    from .replan import TIME_STEP_S
+    cheapest = min(inside, key=lambda e: (e.cost, -e.speed))
+    near = [e for e in inside if e.cost <= cheapest.cost + weights.w_time * TIME_STEP_S]
+    return min(near, key=lambda e: (round(abs(e.speeds[1] - e.speed), 6), -e.speed)), cheapest
 
 
 def compute_plan(t0: float, v0: float, signals: list[SignalAhead], fc: SignalForecaster, cfg: BandConfig,
@@ -227,7 +269,11 @@ def compute_plan(t0: float, v0: float, signals: list[SignalAhead], fc: SignalFor
     sigs = tuple(signals[: cfg.horizon])
     if not sigs:
         return Plan(t0, v0, sigs, [], [], None, "No signals ahead: drive at the speed limit.")
-    evals = [evaluate_speed(v, t0, v0, sigs, fc, cfg, veh, weights, queue, pt) for v in _speed_grid(cfg)]
+    if cfg.planner == "replan":
+        from .replan import replan_evaluations
+        evals = replan_evaluations(t0, v0, sigs, fc, cfg, veh, weights, queue, pt)
+    else:
+        evals = [evaluate_speed(v, t0, v0, sigs, fc, cfg, veh, weights, queue, pt) for v in _speed_grid(cfg)]
 
     bands: list[SpeedBand] = []
     run = [evals[0]]

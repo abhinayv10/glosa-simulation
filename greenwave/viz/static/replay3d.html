@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GLOSA Simulation: 3D trip replay</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Source Sans Pro", "Segoe UI", system-ui, sans-serif; }
+  #app { position: relative; width: 100%; height: 100%; }
+  canvas { display: block; }
+  .panel { position: absolute; border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35;
+           backdrop-filter: blur(4px); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  #hud { top: 10px; left: 10px; min-width: 250px; }
+  #hud .clock { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  #hud .row { display: grid; grid-template-columns: 12px 1fr; column-gap: 6px; margin-top: 4px; }
+  #hud .chip { width: 10px; height: 10px; border-radius: 2px; margin-top: 4px; }
+  #hud .name { font-weight: 600; }
+  #hud .sub { opacity: .8; }
+  #cams { top: 10px; right: 10px; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; max-width: 60%; }
+  #bar { left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  #bar input[type=range] { flex: 1; }
+  button { font: inherit; font-size: 12px; border-radius: 6px; padding: 3px 9px; cursor: pointer; border: 1px solid; }
+  button.on { font-weight: 700; }
+  .lbl { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none;
+         font-size: 12px; padding: 1px 6px; border-radius: 4px; }
+  .sig { font-weight: 700; color: #fff; }
+  #help { position: absolute; bottom: 52px; right: 12px; font-size: 11px; opacity: .75; pointer-events: none; }
+  #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px;
+         text-align: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud" class="panel"></div>
+  <div id="cams" class="panel"></div>
+  <div id="bar" class="panel">
+    <button id="play">▶ Play</button>
+    <span id="speeds"></span>
+    <input id="scrub" type="range">
+    <span id="tlabel" style="min-width:70px;text-align:right"></span>
+  </div>
+  <div id="help">drag: rotate · right-drag: pan · wheel: zoom · space: play/pause · 1–4: camera</div>
+  <div id="labels"></div>
+  <div id="err">3D view needs WebGL, which this browser has turned off. Use the 2D view instead.</div>
+</div>
+<script type="application/json" id="scene-data">__SCENE_DATA__</script>
+<script type="importmap">
+{"imports": {"three": "__THREE_URL__", "three/addons/controls/OrbitControls.js": "__ORBIT_URL__"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const D = JSON.parse(document.getElementById('scene-data').textContent);
+const T = D.theme, R = D.road, dark = T.mode === 'dark';
+const app = document.getElementById('app');
+const KMH = 3.6;
+
+// ------------------------------------------------------------------ helpers
+const lowerBound = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] <= v) lo = m + 1; else hi = m; } return lo - 1; };
+const laneZ = i => R.lane_w * (i + 0.5);              // eastbound lanes: travelling +x, their right is +z
+const halfRoad = R.lanes * R.lane_w, halfCross = R.cross_lanes * R.lane_w;
+const nearJunction = (x, pad = 0) => D.junctions.some(j => Math.abs(x - j.x) < halfCross + pad);
+function speedColour(v) {                              // stopped red -> limit green (status colours)
+  const f = Math.max(0, Math.min(1, v * KMH / R.limit_kmh));
+  const a = new THREE.Color(T.red), b = new THREE.Color(T.yellow), c = new THREE.Color(T.green);
+  return f < 0.5 ? a.lerp(b, f * 2) : b.lerp(c, (f - 0.5) * 2);
+}
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+// ------------------------------------------------------------------ renderer, scene, camera
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+catch (e) { document.getElementById('err').style.display = 'flex'; throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const sky = new THREE.Color(dark ? '#121417' : '#dfe8ef');
+scene.background = sky;
+scene.fog = new THREE.Fog(sky, 250, 1100);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 9000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 6;
+controls.maxDistance = 4000;
+
+scene.add(new THREE.HemisphereLight(dark ? '#9fb4c8' : '#ffffff', dark ? '#202020' : '#8c8a7e', dark ? 0.9 : 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', dark ? 1.0 : 2.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 300 });
+scene.add(sun, sun.target);
+
+// ------------------------------------------------------------------ static scenery
+const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 });
+const asphalt = mat(dark ? '#34363a' : '#54565a'), paint = new THREE.MeshBasicMaterial({ color: dark ? '#cfd2d6' : '#f2f2ee' });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(R.length + 3000, 2600), mat(dark ? '#1c211c' : '#c9d3b8'));
+ground.rotation.x = -Math.PI / 2; ground.position.set(R.length / 2, -0.02, 0); ground.receiveShadow = true;
+scene.add(ground);
+
+function flat(w, d, m, x, z, y = 0) {                   // a thin horizontal slab: w along x, d along z
+  const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), m);
+  s.position.set(x, y, z); s.receiveShadow = true; scene.add(s); return s;
+}
+flat(R.length + 120, 2 * halfRoad, asphalt, R.length / 2, 0);
+for (const j of D.junctions) flat(2 * halfCross, 2 * R.cross_arm, asphalt, j.x, 0, 0.005);
+
+// centre line (double), lane dividers (dashed), stop bars, crossings
+const yellowPaint = new THREE.MeshBasicMaterial({ color: '#d9a400' });
+for (const dz of [-0.15, 0.15]) {
+  let x0 = -60;
+  for (const j of [...D.junctions, { x: R.length + 60 + halfCross }]) {
+    const x1 = j.x - halfCross - 2;
+    if (x1 > x0) flat(x1 - x0, 0.12, yellowPaint, (x0 + x1) / 2, dz, 0.03);
+    x0 = j.x + halfCross + 2;
+  }
+}
+{
+  const dash = new THREE.BoxGeometry(3, 0.04, 0.12), xs = [];
+  for (let k = 1; k < R.lanes; k++) for (const side of [1, -1])
+    for (let x = -50; x < R.length + 50; x += 12) if (!nearJunction(x, 4)) xs.push([x, side * k * R.lane_w]);
+  const inst = new THREE.InstancedMesh(dash, paint, xs.length), m4 = new THREE.Matrix4();
+  xs.forEach(([x, z], i) => inst.setMatrixAt(i, m4.makeTranslation(x, 0.03, z)));
+  scene.add(inst);
+}
+for (const j of D.junctions) {
+  flat(0.5, halfRoad, paint, j.stop, halfRoad / 2, 0.03);                         // eastbound stop bar
+  const cw = Math.max(1, j.x - halfCross - j.stop - 1);                          // crossing between stop bar and cross street
+  for (let z = 0.4; z < halfRoad; z += 1.0) flat(cw, 0.5, paint, j.stop + 0.5 + cw / 2, z + 0.25, 0.03);
+}
+
+// roadside blocks and trees for scale and depth (deterministic)
+{
+  const r = rng(7), boxes = [], trees = [];
+  for (let x = -200; x < R.length + 200; x += 26 + r() * 30) for (const side of [1, -1]) {
+    if (nearJunction(x, 25)) continue;
+    if (r() < 0.62) boxes.push([x, side * (halfRoad + 22 + r() * 30), 14 + r() * 18, 6 + r() * 26, 12 + r() * 16]);
+    else trees.push([x, side * (halfRoad + 6 + r() * 4)]);
+  }
+  const shades = dark ? ['#2b2e33', '#33363b', '#3a3d42'] : ['#d6d2c8', '#c7c3b8', '#e0ddd5'];
+  const bm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 1 }), boxes.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+  boxes.forEach(([x, z, w, h, d], i) => {
+    bm.setMatrixAt(i, m4.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(w, h, d)));
+    bm.setColorAt(i, c.set(shades[i % 3]));
+  });
+  bm.castShadow = bm.receiveShadow = true; scene.add(bm);
+  const crown = new THREE.InstancedMesh(new THREE.ConeGeometry(2.2, 6, 7), mat(dark ? '#24402b' : '#5d8a4e'), trees.length);
+  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.3, 2, 6), mat('#6b4f3a'), trees.length);
+  trees.forEach(([x, z], i) => { crown.setMatrixAt(i, m4.makeTranslation(x, 5, z)); trunk.setMatrixAt(i, m4.makeTranslation(x, 1, z)); });
+  crown.castShadow = true; scene.add(crown, trunk);
+}
+
+// overview: road and cross streets drawn wider the further away the camera is, so they stay visible
+const farRoad = new THREE.Group(), farMat = new THREE.MeshBasicMaterial({ color: dark ? '#55585e' : '#6a6c70' });
+{ const r = new THREE.Mesh(new THREE.BoxGeometry(R.length + 120, 0.04, 1), farMat); r.position.set(R.length / 2, 0.15, 0); farRoad.add(r); }
+for (const j of D.junctions) {
+  const c = new THREE.Mesh(new THREE.BoxGeometry(1, 0.04, 2 * R.cross_arm), farMat); c.position.set(j.x, 0.14, 0); farRoad.add(c);
+}
+scene.add(farRoad);
+
+// ------------------------------------------------------------------ signals: pole, mast arm, head facing the approach
+const lampOff = { red: '#3a1414', yellow: '#3a3010', green: '#0f2a12' };
+const signals = D.junctions.map(j => {
+  const g = new THREE.Group(), dk = mat('#2a2c30');
+  const poleZ = halfRoad + 1.4, headZ = R.lane_w * 0.9;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 6.4, 10), dk);
+  pole.position.set(0, 3.2, poleZ);
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, poleZ - headZ + 0.6, 8), dk);
+  arm.rotation.x = Math.PI / 2; arm.position.set(0, 6.1, (poleZ + headZ) / 2);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.3, 0.5), dk);
+  head.position.set(0, 5.3, headZ);
+  g.add(pole, arm, head);
+  const lamps = {};
+  [['red', 0.4], ['yellow', 0], ['green', -0.4]].forEach(([s, dy]) => {
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshBasicMaterial({ color: lampOff[s] }));
+    l.position.set(-0.27, 5.3 + dy, headZ); g.add(l); lamps[s] = l;
+  });
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  g.position.x = j.stop + 1.5;
+  scene.add(g);
+  const label = document.createElement('div'); label.className = 'lbl sig';
+  document.getElementById('labels').appendChild(label);
+  return { j, lamps, label, state: null, anchor: new THREE.Vector3(j.stop + 1.5, 7.6, headZ) };
+});
+function signalAt(j, t) {
+  const tl = j.timeline, i = Math.max(0, lowerBound(tl.map(s => s[0]), t));
+  const [a, b, s] = tl[Math.min(i, tl.length - 1)];
+  return { state: s, remaining: Math.max(0, b - t) };
+}
+
+// ------------------------------------------------------------------ cars, trails, labels
+function carMesh(colour) {
+  // SUMO reports the front bumper position: the model sits behind its group origin
+  const g = new THREE.Group(), car = new THREE.Group(), body = mat(colour), glass = mat(dark ? '#0d0f12' : '#1d2a35');
+  car.position.x = -2.2; g.add(car);
+  body.roughness = 0.45; body.metalness = 0.2;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.75, 1.8), body); b.position.y = 0.62;
+  const c = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.62, 1.62), glass); c.position.set(-0.25, 1.3, 0);
+  car.add(b, c);
+  for (const [x, z] of [[1.4, 0.82], [1.4, -0.82], [-1.4, 0.82], [-1.4, -0.82]]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.26, 14), mat('#151515'));
+    w.rotation.x = Math.PI / 2; w.position.set(x, 0.34, z); car.add(w);
+  }
+  const pin = new THREE.Group();                        // tall marker, shown when the camera is far away
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 30, 8), new THREE.MeshBasicMaterial({ color: colour }));
+  stick.position.y = 16; const top = new THREE.Mesh(new THREE.SphereGeometry(4, 16, 12), new THREE.MeshBasicMaterial({ color: colour }));
+  top.position.y = 33; pin.add(stick, top); g.add(pin);
+  g.traverse(o => { if (o.isMesh && o.parent !== pin) o.castShadow = true; });
+  return { g, pin };
+}
+const cars = D.cars.map(c => {
+  const { g, pin } = carMesh(c.colour);
+  g.position.z = laneZ(c.lane); scene.add(g);
+  // speed-coloured ribbon of the path driven so far
+  const n = c.t.length, pos = new Float32Array(n * 2 * 3), col = new Float32Array(n * 2 * 3), idx = [];
+  for (let i = 0; i < n; i++) {
+    const z = laneZ(c.lane), k = speedColour(c.v[i]);
+    pos.set([c.x[i], 0.06, z - 0.35, c.x[i], 0.06, z + 0.35], i * 6);
+    col.set([k.r, k.g, k.b, k.r, k.g, k.b], i * 6);
+    if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.setIndex(idx); geo.setDrawRange(0, 0);
+  const trail = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  scene.add(trail);
+  const label = document.createElement('div'); label.className = 'lbl';
+  label.style.background = c.colour; label.style.color = '#fff';
+  document.getElementById('labels').appendChild(label);
+  return { c, g, pin, trail, label };
+});
+function carAt(c, t) {
+  if (t < c.t[0]) return { state: 'waiting to depart', x: c.x[0], v: 0, i: -1, stops: 0, wait: 0 };
+  const last = c.t.length - 1;
+  if (t >= c.t[last]) return { state: 'arrived', x: c.x[last], v: c.v[last], i: last, stops: c.stops[last], wait: c.wait[last] };
+  const i = lowerBound(c.t, t), f = (t - c.t[i]) / (c.t[i + 1] - c.t[i]);
+  const v = c.v[i] + f * (c.v[i + 1] - c.v[i]);
+  return { state: v < 0.3 ? 'stopped' : 'driving', x: c.x[i] + f * (c.x[i + 1] - c.x[i]), v, i, stops: c.stops[i], wait: c.wait[i] };
+}
+
+// ------------------------------------------------------------------ UI
+const panelCss = `background:${T.surface}e6;color:${T.text};`;
+for (const id of ['hud', 'cams', 'bar']) document.getElementById(id).style.cssText += panelCss;
+document.getElementById('help').style.color = T.text2;
+document.getElementById('err').style.cssText += `background:${T.surface};color:${T.text};`;
+const btnCss = b => { b.style.background = T.surface; b.style.color = T.text; b.style.borderColor = T.axis; };
+
+let t = Math.max(D.t0, Math.min(...D.cars.map(c => c.t[0])) - 2), playing = false, speed = 5, camMode = 'follow0';
+const scrub = document.getElementById('scrub');
+Object.assign(scrub, { min: D.t0, max: D.t1, step: 0.5, value: t });
+let dragging = false;
+scrub.oninput = () => { t = +scrub.value; };
+scrub.onpointerdown = () => { dragging = true; };
+window.addEventListener('pointerup', () => { dragging = false; });
+const playBtn = document.getElementById('play'); btnCss(playBtn);
+const setPlaying = p => { playing = p; playBtn.textContent = p ? '❚❚ Pause' : '▶ Play'; };
+playBtn.onclick = () => { if (t >= D.t1) t = D.t0; setPlaying(!playing); };
+const speedBox = document.getElementById('speeds');
+const speedBtns = [1, 5, 10, 20].map(s => {
+  const b = document.createElement('button'); b.textContent = s + '×'; btnCss(b);
+  b.onclick = () => { speed = s; speedBtns.forEach(x => x.classList.toggle('on', x === b)); };
+  speedBox.appendChild(b); speedBox.append(' '); if (s === speed) b.classList.add('on'); return b;
+});
+const camDefs = [...D.cars.map((c, i) => ['follow' + i, 'Follow ' + c.name]), ['overview', 'Overview'], ['free', 'Free camera']];
+const camBox = document.getElementById('cams');
+const camBtns = camDefs.map(([k, label]) => {
+  const b = document.createElement('button'); b.textContent = label; btnCss(b);
+  b.onclick = () => setCam(k); camBox.appendChild(b); return [k, b];
+});
+
+const followOffset = new THREE.Vector3(-26, 11, 17);
+function setCam(k) {
+  camMode = k; camBtns.forEach(([kk, b]) => b.classList.toggle('on', kk === k));
+  if (k.startsWith('follow')) {
+    const car = cars[+k.slice(6)], p = car.g.position;
+    controls.target.set(p.x + 8, 1, p.z); camera.position.copy(controls.target).add(followOffset);
+    scene.fog.near = 250; scene.fog.far = 1100;
+  } else if (k === 'overview') {
+    controls.target.set(R.length / 2, 0, 0);
+    camera.position.set(R.length / 2, R.length * 0.36, R.length * 0.5);      // whole corridor across the view
+    scene.fog.near = 1e5; scene.fog.far = 2e5;
+  } else { scene.fog.near = 600; scene.fog.far = 3500; }
+}
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); playBtn.onclick(); }
+  const n = +e.key; if (n >= 1 && n <= camDefs.length) setCam(camDefs[n - 1][0]);
+});
+
+function resize() {
+  const w = app.clientWidth, h = app.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(app); resize();
+
+// ------------------------------------------------------------------ per-frame update
+const v3 = new THREE.Vector3();
+let panels = [];                                        // labels are hidden where a panel covers them
+function place(el, world, show = true) {
+  v3.copy(world).project(camera);
+  const x = (v3.x + 1) / 2 * app.clientWidth, y = (1 - v3.y) / 2 * app.clientHeight;
+  const vis = show && v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1
+    && !panels.some(r => x > r.left - 40 && x < r.right + 40 && y > r.top && y < r.bottom + 24);
+  el.style.display = vis ? 'block' : 'none';
+  if (vis) { el.style.left = x + 'px'; el.style.top = y + 'px'; }
+}
+const fmtState = s => ({ green: 'G', yellow: 'Y', red: 'R' })[s];
+
+function update() {
+  const camDist = camera.position.distanceTo(controls.target);
+  farRoad.visible = camDist > 700;
+  if (farRoad.visible) { const w = camDist / 180; farRoad.children[0].scale.z = w; farRoad.children.slice(1).forEach(c => { c.scale.x = w * 0.6; }); }
+  const box = app.getBoundingClientRect();
+  panels = ['hud', 'cams', 'bar'].map(id => {
+    const r = document.getElementById(id).getBoundingClientRect();
+    return { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
+  });
+  if (!dragging) scrub.value = t;
+  let hud = `<div class="clock">t = ${t.toFixed(0)} s</div>`;
+  for (const car of cars) {
+    const s = carAt(car.c, t);
+    car.g.position.x = s.x; car.g.visible = s.state === 'driving' || s.state === 'stopped';
+    car.pin.visible = camDist > 180; car.pin.scale.setScalar(Math.max(1, camDist / 250));
+    car.trail.geometry.setDrawRange(0, Math.max(0, s.i) * 6);
+    car.label.textContent = `${car.c.name} · ${(s.v * KMH).toFixed(0)} km/h`;
+    place(car.label, v3.set(s.x, camDist > 180 ? 40 * Math.max(1, camDist / 250) : 3.2, car.g.position.z).clone(), car.g.visible);
+    hud += `<div class="row"><div class="chip" style="background:${car.c.colour}"></div><div>
+      <span class="name">${car.c.name[0].toUpperCase() + car.c.name.slice(1)}</span> · ${(s.v * KMH).toFixed(0)} km/h · ${s.state}<br>
+      <span class="sub">${s.stops} stop${s.stops === 1 ? '' : 's'} · ${s.wait.toFixed(0)} s stopped · ${(s.x / 1000).toFixed(2)} km</span></div></div>`;
+  }
+  document.getElementById('hud').innerHTML = hud;
+  for (const sg of signals) {
+    const s = signalAt(sg.j, t);
+    if (s.state !== sg.state) {
+      for (const k in sg.lamps) sg.lamps[k].material.color.set(k === s.state ? T[k] : lampOff[k]);
+      sg.label.style.background = T[s.state]; sg.label.style.color = s.state === 'yellow' ? '#111' : '#fff';
+      sg.state = s.state;
+    }
+    sg.label.textContent = `${sg.j.id} ${fmtState(s.state)} ${Math.ceil(s.remaining - 1e-9)}`;
+    place(sg.label, sg.anchor, camDist < 900 && Math.abs(sg.anchor.x - controls.target.x) < 700);
+  }
+  document.getElementById('tlabel').textContent = `${t.toFixed(0)} / ${D.t1.toFixed(0)} s`;
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { t = Math.min(D.t1, t + dt * speed); if (t >= D.t1) setPlaying(false); }
+  if (camMode.startsWith('follow')) {
+    const p = cars[+camMode.slice(6)].g.position;
+    const want = v3.set(p.x + 8, 1, p.z), delta = want.clone().sub(controls.target);
+    controls.target.add(delta); camera.position.add(delta);
+  }
+  sun.position.set(controls.target.x - 40, 90, controls.target.z + 60);
+  sun.target.position.copy(controls.target);
+  controls.update();
+  update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+update(); setCam('follow0');
+// compile every shader before the first frame, so no object pops in while its shader is still compiling
+await renderer.compileAsync(scene, camera);
+last = performance.now(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

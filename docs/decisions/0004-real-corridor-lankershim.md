@@ -1,6 +1,6 @@
 # ADR-0004: Real corridor for L3: NGSIM Lankershim Boulevard (Los Angeles)
 
-- **Status:** accepted (provisional until the data is downloaded and inspected)
+- **Status:** accepted; refined by ADR-0019 (the public download has trajectories but not the signal timing)
 - **Date:** 2026-11-09
 - **Milestone:** M6 (data also used to validate probe inference in M4)
 

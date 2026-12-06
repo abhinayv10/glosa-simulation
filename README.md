@@ -39,7 +39,20 @@ the ones that produced the saved results.
 .\.venv\Scripts\python.exe scripts\m5_matrix.py --seeds 5 --workers 12   # 235 SUMO runs (220 took ~13 min); resumes if stopped
 .\.venv\Scripts\python.exe scripts\m5_independence.py --seeds 5       # do test cars interfere? 40 more runs, ~3 min
 .\.venv\Scripts\python.exe scripts\m5_heldout.py                      # held-out seeds 1001-1010 (ADR-0017), 70 runs, ~4 min
+.\.venv\Scripts\python.exe scripts\m5_planner.py                      # re-plan vs constant planner on development seeds (reads the matrix)
+.\.venv\Scripts\python.exe scripts\m5_planner_heldout.py              # held-out seeds 2001-2010 (ADR-0018), 60 runs, ~4 min
+.\.venv\Scripts\python.exe scripts\m5_alignment.py                    # alignment check, development seeds (ADR-0020), 60 runs
+.\.venv\Scripts\python.exe scripts\m5_alignment_heldout.py            # held-out seeds 3001-3010 (ADR-0020), 120 runs, ~17 min
 ```
+
+## Run the Lankershim experiments (M6)
+```powershell
+.\.venv\Scripts\python.exe scripts\ngsim_download.py    # NGSIM Lankershim trajectories (CC BY-SA 3.0) to data\, ~210 MB
+.\.venv\Scripts\python.exe scripts\ngsim_validate.py    # stage 1: driver and signal assumptions against the data
+.\.venv\Scripts\python.exe scripts\ngsim_corridor.py    # stage 2: SUMO corridor from the data, 20 runs, ~1 min
+```
+The data is not in this repository (`data/` is git-ignored): the download script fetches it from the US DOT open
+data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. Only aggregates are committed.
 
 ## Run the M1 experiment and dashboard
 ```powershell
@@ -47,10 +60,12 @@ the ones that produced the saved results.
 .\.venv\Scripts\streamlit.exe run dashboard\app.py
 ```
 The dashboard has one page per question: evaluation matrix (M5), trip replay, single trip (M1),
-robustness (M2), route choice & energy (M3), timing from probes (M4). It reads `results/`; run the matching
+robustness (M2), route choice & energy (M3), timing from probes (M4), Lankershim real data (M6). It reads `results/`; run the matching
 script first. **Trip replay** animates an advised car and a drive-at-the-limit car along the fixed-time
 corridor, with each light's state and countdown, from the trips recorded by `scripts/m2_robustness.py`
-(only the two test cars: background traffic and queues are not recorded).
+(only the two test cars: background traffic and queues are not recorded). The default view is 3D (three.js,
+included in the repo so it works offline): a camera that follows either car or shows the whole corridor, and
+a trail behind each car coloured by its speed. A 2D view is one click away.
 
 ## Results so far
 All results use 51 test departures, one every 59 s, so each meets the 90 s signal cycle at a different phase
@@ -62,15 +77,16 @@ working tree had uncommitted changes), command, Python and package versions, see
 
 | | Drive at limit | Advised | Δ |
 |---|---|---|---|
-| Stops / trip | 1.86 | 1.24 | −33% |
-| Near-stops / trip (< 10 km/h) | 2.24 | 1.39 | −38% |
-| Time stopped (s) | 25.4 | 8.3 | −67% |
-| Travel time (s) | 334.6 | 349.0 | +4.3% |
-| Fuel (g, SUMO HBEFA) | 220.8 | 216.3 | −2.0% |
+| Stops / trip | 1.86 | 1.04 | −44% |
+| Near-stops / trip (< 10 km/h) | 2.24 | 1.33 | −40% |
+| Time stopped (s) | 25.4 | 5.0 | −80% |
+| Travel time (s) | 334.6 | 348.1 | +4.0% |
+| Fuel (g, SUMO HBEFA) | 220.8 | 216.0 | −2.2% |
 
-Where the remaining advised stops happen: 49 of 63 were *planned* (no legal speed avoids them: bad departure
-phase at J1, deliberately mistimed J5). 14 were planned green at J5 but the vehicle stopped **behind an
-undischarged queue** (median 46 m before the stop line), which motivates M2's queue model. Advice saves stops
+Where the remaining advised stops happen (`results/m1/stop_breakdown.json`): 13 of 53 were *planned* (no legal
+speed avoids them: bad departure phase at J1). 40 were planned green at the deliberately mistimed J5 but the
+vehicle stopped **behind an undischarged queue** (median 46 m before the stop line), which motivates M2's queue
+model. Advice saves stops
 and fuel, not time (FIFO). Without a queue model, the slow approach to a planned stop (ADR-0012) loses queue
 position to traffic arriving meanwhile, which costs time.
 
@@ -82,9 +98,9 @@ Fixed-time corridor:
 | Condition | Stops | Near-stops | Zero-stop trips | Broken promises* | Wait (s) | Travel (s) | Fuel (g) |
 |---|---|---|---|---|---|---|---|
 | Drive at limit | 1.86 | 2.24 | 0% | n/a | 25.4 | 334.6 | 220.8 |
-| Advised, exact plan (M1) | 1.24 | 1.39 | 12% | 0.27 | 8.3 | 349.0 | 216.3 |
-| + queue model | **0.57** | **0.90** | **65%** | **0.00** | 4.3 | 350.9 | 215.4 |
-| + queue, realistic driver | 0.92 | 1.16 | 39% | 0.00 | 8.8 | 353.2 | 206.8 |
+| Advised, exact plan (M1) | 1.04 | 1.33 | 18% | 0.78 | 5.0 | 348.1 | 216.0 |
+| + queue model | **0.27** | **0.31** | **73%** | **0.00** | 3.3 | 352.0 | 213.8 |
+| + queue, realistic driver | 0.45 | 0.71 | 61% | 0.00 | 5.6 | 354.1 | 204.6 |
 | Drive at limit, realistic driver | 1.51 | 1.96 | 4% | n/a | 22.6 | 339.9 | 216.9 |
 
 Actuated corridor:
@@ -92,23 +108,26 @@ Actuated corridor:
 | Condition | Stops | Near-stops | Zero-stop trips | Wait (s) | Travel (s) | Fuel (g) |
 |---|---|---|---|---|---|---|
 | Drive at limit | 1.59 | 1.75 | 27% | 14.3 | 311.1 | 208.5 |
-| Advised, nominal plan (ignores actuation) | 0.12 | 0.14 | 88% | 1.0 | 337.0 | 209.7 |
-| Advised, history (unconditioned) | 0.24 | 0.35 | 84% | 1.7 | 324.5 | 204.6 |
-| Advised, history conditioned on cross demand | 0.27 | 0.37 | 78% | 1.3 | 322.8 | 204.0 |
-| + live signal state | 0.27 | 0.35 | 78% | 1.2 | 324.3 | 205.9 |
-| Advised, oracle (recorded truth) | 0.12 | 0.16 | 88% | 0.8 | 322.7 | 203.1 |
-| Demand-conditioned + live, realistic driver | 0.39 | 0.53 | 71% | 2.2 | 327.1 | 195.8 |
+| Advised, nominal plan (ignores actuation) | 0.12 | 0.12 | 88% | 0.8 | 342.9 | 212.3 |
+| Advised, history (unconditioned) | 0.14 | 0.14 | 86% | 1.2 | 325.8 | 204.6 |
+| Advised, history conditioned on cross demand | 0.12 | 0.14 | 88% | 0.9 | 323.7 | 203.6 |
+| + live signal state | 0.12 | 0.16 | 88% | 0.9 | 325.9 | 205.8 |
+| Advised, oracle (recorded truth) | 0.12 | 0.12 | 88% | 0.8 | 322.7 | 203.1 |
+| Demand-conditioned + live, realistic driver | 0.20 | 0.29 | 82% | 1.5 | 330.1 | 195.0 |
 | Drive at limit, realistic driver | 1.29 | 1.53 | 37% | 11.2 | 315.5 | 201.6 |
 
 On the actuated corridor, every advised condition avoids most stops; what better signal knowledge buys is
-**time**: the nominal plan is 14 s slower than history-based forecasts because it waits for green starts that
-actuation brings forward.
+**time**: the nominal plan is 19 s slower than history-based forecasts because it waits for green starts that
+actuation brings forward. With the re-plan planner (ADR-0018) the demand-conditioned history now matches the
+oracle on stops (0.12) at +0.9 s.
 
 Near-stops count every drop below 10 km/h (stops included), so a crawl behind a queue counts too (ADR-0012).
 
 Compare a realistic-driver row with the realistic driver at the limit, not with the perfect one: the realistic
 driver's personal bias (capped at the limit) and imperfect speed keeping make it slower and more frugal on its
 own (fixed: 216.9 vs 220.8 g, 1.51 vs 1.86 stops). Both arms have the same drivers (ADR-0011 addendum).
+The advised speed changes 4.7–5.8 times per trip in every advised condition, for the realistic driver too
+(ADR-0020; before that fix the re-plan planner changed it 21–27 times per trip for the realistic driver).
 
 \*Stops at a signal the advice had planned as green (trust metric). All advised actuated conditions: 0.00.
 
@@ -127,36 +146,38 @@ The options (means over 51 departures):
 | Route, driving | Stops | Travel (s) | Fuel (g) | EV battery (Wh) |
 |---|---|---|---|---|
 | A at limit | 1.92 | 332.8 | 220.7 | 377 |
-| A advised (eco) | 0.37 | 345.5 | 212.8 | 308 |
+| A advised (eco) | 0.25 | 348.4 | 212.3 | 302 |
 | B at limit | 0.29 | 327.5 | 286.0 | 645 |
-| B advised (eco) | 0.00 | 336.1 | 283.3 | 625 |
+| B advised (eco) | 0.00 | 335.6 | 284.0 | 625 |
 
-- **Advice saves an EV far more energy than a fuel car** on A: −18% vs −4%. An engine burns ~0.5 g/s just to
+- **Advice saves an EV far more energy than a fuel car** on A: −20% vs −4%. An engine burns ~0.5 g/s just to
   run, so a slower trip costs fuel by the second. EV consumption is mostly speed-dependent drag, with no idle loss.
-- **The bypass costs an EV twice the energy of the arterial** (fuel car: +33%): drag grows with speed², and B
+- **The bypass costs an EV twice the energy of the arterial** (fuel car: +34%): drag grows with speed², and B
   is both longer and faster.
 
 Route-choice policies, advised driving. Cost in equivalent seconds per trip; lower is better.
 
 | Powertrain, profile | Always A | Always B | Signal-aware | Oracle |
 |---|---|---|---|---|
-| Fuel, eco | 823.2 | 952.4 | **823.2** | 823.2 |
-| Fuel, balanced | 507.8 | 541.6 | 509.4 | 504.5 |
-| Fuel, fastest | 347.8 | 333.9 | **329.3** | 329.1 |
-| EV, eco | 443.6 | 504.8 | 450.1 | 440.3 |
-| EV, balanced | 382.4 | 392.4 | **376.6** | 374.6 |
-| EV, fastest | 347.8 | 333.9 | **329.3** | 329.1 |
+| Fuel, eco | 820.9 | 953.3 | **820.9** | 820.9 |
+| Fuel, balanced | 507.3 | 541.5 | 508.3 | 505.5 |
+| Fuel, fastest | 349.6 | 335.6 | **333.5** | 332.6 |
+| EV, eco | 439.5 | 504.4 | 439.8 | 439.2 |
+| EV, balanced | 379.7 | 391.8 | **376.3** | 374.5 |
+| EV, fastest | 349.6 | 335.6 | **333.5** | 332.6 |
 
 Signal-aware routing picks the route with the lowest *predicted* cost at departure. Predictions come from the
 advisory controller rolled out in the planner model, corrected by each option's mean error measured on a
 history run. Uncorrected, the model underestimates the bypass's energy (−6 to −7%: real trips fluctuate behind
-traffic) and overestimates the arterial's stops (planned stops often become roll-throughs). That sent eco fuel
-cars onto the bypass on 39% of trips (cost 852 instead of 823). Corrected, mean energy error is below 1% for
-fuel cars and below 2.5% for EVs.
+traffic) and slightly overestimates the arterial's stops (0.31 predicted vs 0.25 real for eco). That sent eco fuel
+cars onto the bypass on 10% of trips (cost 825.6 instead of 820.9). Corrected, mean energy error is below 1% for
+fuel cars and below 2% for EVs. (Before the re-plan planner, ADR-0018, the arterial's stops were overestimated
+far more, 0.9 predicted vs 0.37 real, and the uncorrected model sent 39% of eco fuel cars to the bypass.)
 
-Where the best route depends on the departure, signal-aware routing captures most of the gain: 96% of the
-oracle's advantage over the best fixed route for *fastest*, 75% for *EV balanced*. Where one route nearly
-always wins (eco → A), there is little to gain, and per-trip prediction noise costs 0.3–1.5% (fuel balanced,
+Where the best route depends on the departure, signal-aware routing captures about two thirds of the gain: 70% of the
+oracle's advantage over the best fixed route for *fastest*, 67% for *EV balanced* (from `results/m3/policies.csv`;
+96% and 75% before the re-plan planner, whose better arterial trips leave less to gain). Where one route nearly
+always wins (eco → A), there is little to gain, and per-trip prediction noise costs 0.1–0.2% (fuel balanced,
 EV eco). The gain is mostly time, not energy.
 
 **M4 (signal timing from probe trajectories only; ADR-0015):** a share of ordinary cars (main road and cross
@@ -166,56 +187,82 @@ samples. Folding them over candidate cycle lengths recovers the cycle, then each
 
 | Condition | Stops | Broken promises | Travel (s) | Fuel (g) |
 |---|---|---|---|---|
-| Fixed-time: true timing plan | 0.57 | 0 | 350.9 | 215.4 |
-| Fixed-time: probes, 5% of cars, 1 h | 0.51 | 0 | 351.3 | 215.2 |
-| Actuated: controller logs | 0.27 | 0 | 322.8 | 204.0 |
-| Actuated: probes 10% | 0.27 | 0 | 329.9 | 207.3 |
-| Actuated: probes 25% | 0.24 | 0 | 325.0 | 204.4 |
+| Fixed-time: true timing plan | 0.27 | 0 | 352.4 | 214.3 |
+| Fixed-time: probes, 5% of cars, 1 h | 0.27 | 0 | 351.3 | 214.1 |
+| Actuated: controller logs | 0.12 | 0 | 323.5 | 203.5 |
+| Actuated: probes 10% | 0.16 | 0 | 335.4 | 209.4 |
+| Actuated: probes 25% | 0.12 | 0 | 325.6 | 204.2 |
 
 - **Fixed-time timing is recovered almost exactly:** cycle error 0.00 s; green start and end within 0.2 s
   on average from 10% probes over 30 min, or 5% over an hour. Advice from it matches advice from the plan.
 - **The end of green needs cross-street probes.** On a progressed arterial, platoons pass early and the end
   of green is empty in both directions. The main road alone estimated green ends 6–27 s early.
 - **Actuated signals need more probes:** cycle and yield point are as good as from controller logs, but each
-  cycle's start is harder. 10% probes match the logs on stops at +2% travel time; 5% still removes most
-  stops (0.22 vs 1.59 at the limit), but trips are 30 s slower.
+  cycle's start is harder. 25% probes match the logs (0.12 stops, +2.2 s); 10% come close (0.16 stops,
+  +11.9 s); 5% still removes most stops (0.22 vs 1.59 at the limit), but trips are 29.6 s slower than at the
+  limit.
 
-**M5 (evaluation matrix, ADR-0016):** one dial at a time around the deployed configuration, 5 seeds ×
-51 departures per point, each advised trip paired with a drive-at-limit trip on the same traffic.
+**M5 (evaluation matrix, ADR-0016):** one dial at a time around the deployed configuration (re-plan planner,
+horizon 4, p = 0.85, next-signal alignment check), 5 seeds × 51 departures per point, each advised trip paired
+with a drive-at-limit trip on the same traffic.
 
 | Deployed configuration vs limit | Stops | Travel time | Fuel | Broken promises |
 |---|---|---|---|---|
-| Fixed-time | 1.89 → 0.55 (−71%) | +4.4% | −2.9% | 0 |
-| Actuated | 1.50 → 0.26 (−83%) | +4.7% | −1.9% | 0 |
+| Fixed-time | 1.89 → 0.28 (−85%) | +16.1 s (+4.8%) | −7.5 g (−3.4%) | 0 |
+| Actuated | 1.50 → 0.13 (−91%) | +15.4 s (+5.0%) | −4.1 g (−2.0%) | 0 |
 
-- **The planning horizon of 4 is not the best; 3 is.** Stops 0.55 → 0.28 (fixed) and 0.26 → 0.18
-  (actuated) at about the same travel time (+0.1 s fixed, +1.0 s actuated) and fuel, and horizon 8 is worse still (0.89). The planner gives each candidate one constant speed through every signal in its horizon, so with a long horizon it
-  plans a stop to stay in sync with signals that it would re-plan for anyway. **Confirmed on 10 held-out
-  seeds** never used before, under a rule written down before the run (ADR-0017): stops −0.26 (fixed) / −0.10
-  (actuated), with small real costs (+0.4 g fuel fixed, +0.5 s actuated). The same held-out seeds reproduce
-  the headline effects (fixed −1.35 stops, actuated −1.23). Default left at 4 for now, because M1–M5 all report
-  at 4; see the open item below.
-- **Compliance matters most:** drivers who apply half the advised slow-down get ~40% of the benefit; a
-  quarter gives almost nothing on the actuated corridor.
-- **The realistic driver**, compared with the same drivers without advice: stops −38% (fixed) / −67%
-  (actuated), fuel −4.3% / −3.1%, travel time +4.5% / +3.8%. An earlier version compared it with a perfect
-  driver at the limit and reported −50% / −71% of stops and −6% fuel; about a third (fixed) to a half
-  (actuated) of that fuel saving was the driving style, not the advice.
-- **More traffic, less benefit:** stop reduction −88% → −46% (fixed) from 0.6× to 1.4× demand; fuel saving
-  fades to zero. p = 0.5 would give slightly fewer stops than 0.85 with no broken promises in simulation
-  (−0.07 on development seeds, −0.09 held out); 0.85 stays until real forecasts show how well calibrated they are.
-- **Live signal state does not help here** (actuated): the same stops on all 255 paired trips, +1.2 s and
-  +1.7 g per trip. A light still red near arrival pushes the reliable green start later and the advice slows
-  the car, without avoiding any stop: lost-alignment re-plans rise from 0.09 to 0.68 per trip.
-  Not a bug; ADR-0009 addendum.
+- **The planner plans for re-planning (ADR-0018).** It used to give each candidate one constant speed through
+  every signal in its horizon, so a long horizon planned stops to stay in sync with signals it would re-plan for
+  anyway (stops 0.28 / 0.55 / 0.89 at horizons 3 / 4 / 8, fixed corridor; ADR-0017 had adopted horizon 3 on
+  held-out seeds 1001–1010). Now only the first segment's speed is fixed; later segments each get their own speed
+  (dynamic programming). From horizon 3 up the horizon no longer matters (fixed 0.28 stops at 3–8; actuated
+  0.13), so it cannot be mis-tuned. Decided on held-out seeds 2001–2010 under a rule written before the run:
+  against the constant planner at horizon 3, actuated stops −0.05, fixed stops unchanged with −1.3 g fuel and
+  +2.3 s travel time. The `constant` rows of `results/m5/effects.csv` keep the old planner for comparison.
+- **Stable advice for imperfect drivers (ADR-0020).** Applying the new planner showed that a realistic driver
+  made it re-plan 30–40 times per trip: later segments are timed without margins, so any drift made a later
+  signal look red. The alignment check now covers the next signal only. On held-out seeds 3001–3010 the
+  realistic driver's advice changes per trip fell from 26 to 5.7 (fixed) and 23 to 5.8 (actuated), with fuel
+  −3.2 g and no more stops; the perfect driver is unaffected (+0.6 s on the fixed corridor).
+- **Compliance matters most:** drivers who apply half the advised slow-down get 40–46% of the stop reduction
+  (fixed 0.64 of 1.60; actuated 0.62 of 1.37); a quarter gives almost nothing on the actuated corridor (0.08).
+- **The realistic driver**, compared with the same drivers without advice: stops −62% (fixed) / −82%
+  (actuated), fuel −5.3% / −3.5%, travel time +4.7% / +4.2%. (Comparing with a perfect driver at the limit, as
+  an earlier version did, credits the advice with fuel the driving style saves.)
+- **More traffic, less fuel benefit:** the stop reduction holds from 0.6× to 1.4× demand (fixed −88% → −83%,
+  actuated −96% → −90%), but the fuel saving shrinks (fixed −5.2% → −1.8%; actuated −2.4% → −0.6%, trip
+  interval includes 0 at 1.4×). p = 0.5 gives about the same stops as 0.85 (−0.01, intervals include 0) and 0.8 s less
+  travel time; 0.85 stays until real forecasts show how well calibrated they are.
+- **Live signal state does not help here** (actuated): the same stops (+0.004, intervals include 0), +1.6 s and
+  +2.1 g per trip. A light still red near arrival pushes the reliable green start later and the advice slows the
+  car without avoiding any stop: lost-alignment re-plans rise from 0.02 to 0.61 per trip. Not a bug; ADR-0009
+  addendum.
 
 **How sure are these numbers? (ADR-0016 addendum.)** The 51 test cars of a run do meet: 18–34% of consecutive
 pairs come within 100 m. Re-running with every other car (none within 100 m) changes no effect beyond its
-interval: stops by at most 0.09 per trip (of −1.24 to −1.34), travel time by at most 2.5 s (of +14 s), fuel by
-at most 1.1 g (of −3.9 to −6.4 g; the actuated fuel saving is the least certain). Every effect has two 95%
-intervals: a bootstrap over trips and a t-interval over the 5 seeds. A difference is called real only if both
-exclude zero. The headline effects pass both (e.g. fixed-time stops −1.34, trips −1.46 to −1.21, seeds −1.45
-to −1.22).
+interval: stops by at most 0.012 per trip (of −1.37 to −1.60), travel time by at most 0.5 s (of +15 to +16 s),
+fuel by at most 0.4 g (of −4.1 to −7.5 g). Every effect has two 95% intervals: a bootstrap over trips and a
+t-interval over the 5 seeds. A difference is called real only if both exclude zero. The headline effects pass
+both (e.g. fixed-time stops −1.60, trips −1.73 to −1.47, seeds −1.68 to −1.53).
+
+**M6 (NGSIM Lankershim Blvd, Los Angeles; real trajectories, ADR-0019):** 1.6 million 0.1 s positions of 2,442
+vehicles over half an hour of congested morning traffic on 500 m with four signals. The public download has
+no signal timing, so nothing uses green onset and inferred timing cannot be scored against the truth.
+- **Driver assumptions:** real launches from a queue average 1.94 m/s² (planner: 2.0); real braking to a red
+  averages 1.52 m/s² (planner: 3.0, twice as hard). Queues discharge at 1.91 s per vehicle (1,761 veh/h/lane),
+  each car starting about 1.0 s after the one ahead. Start-up lost time cannot be measured without the timing.
+- **Signal timing from the trajectories (M4) fails here.** A 100 s cycle is clearly present, but timing
+  inferred from the first 17 minutes does not predict the next 17 (at one signal it is worse than chance). The
+  signals appear to vary cycle by cycle (traffic-responsive control), which a fixed-plan inference cannot follow.
+- **The advisory on a SUMO corridor built from the data** (layout, lanes, flows; a plausible fixed plan
+  inferred from the data, labelled as assumed): stops do not fall (−0.02 per trip, trip interval includes 0),
+  waiting falls 4.2 s, but travel time rises 6.2 s (+7.9%) and fuel 1.6 g (+2.9%). A negative result: the
+  only long red is at one signal, too long to absorb at the lowest allowed advice over the short approach,
+  and there are few stops to remove (0.45 per trip). The simulated corridor is also less congested than the
+  real one (0.42 stops and 32 s vs 0.74 stops and 49.5 s observed over the same stretch).
+
+NGSIM data: US DOT Federal Highway Administration, "Next Generation Simulation (NGSIM) Vehicle Trajectories and
+Supporting Data", doi:10.21949/1504477, licensed CC BY-SA 3.0.
 
 ## Layout
 | Path | Role |
@@ -234,7 +281,10 @@ to −1.22).
 | `greenwave/advisory.py` | Turns plans into advice, decides when to re-plan |
 | `greenwave/evaluation.py` | M5 evaluation matrix: cells, worker runner, paired effects with bootstrap CIs |
 | `greenwave/viz/` | Plotly charts (time-space, speed-vs-cost, sweeps, Pareto, condition bars, probe accuracy) |
-| `greenwave/viz/replay.py` | Animated trip replay: light states over time, recorded trips resampled for playback |
+| `greenwave/viz/replay.py` | Animated trip replay (2D): light states over time, recorded trips resampled for playback |
+| `greenwave/viz/replay3d.py`, `viz/static/` | 3D trip replay: scene data in Python, three.js page (`replay3d.html`, vendored three.js r170, MIT) |
+| `greenwave/ngsim.py` | NGSIM Lankershim: loading, stop lines, queue discharge, launches, braking, M4 events, corridor (ADR-0019) |
+| `data/` | Downloaded datasets (git-ignored, never committed) |
 | `dashboard/` | Streamlit app: `app.py` (navigation), `views/` (one page per milestone question) |
 | `scripts/` | Experiments |
 | `docs/decisions/` | Architecture Decision Records: why every major choice was made |
@@ -256,7 +306,12 @@ to −1.22).
 - [x] **M5** Evaluation matrix + Streamlit dashboard (ADR-0016)
   - done: dashboard pages for M2–M4 (Robustness, Route choice & energy, Timing from probes)
   - done: test-car independence and seed-level intervals (ADR-0016 addendum); horizon 3 confirmed on held-out
-    seeds (ADR-0017)
-  - open: apply horizon 3 as the default and re-run M1–M5, or make the planner re-plan-aware (a speed per
-    segment, chosen again at each signal); interactions between dials are not measured
-- [ ] **M6** L3: NGSIM Lankershim Blvd (ADR-0004)
+    seeds (ADR-0017); re-plan-aware planner adopted on a second held-out set (ADR-0018) and its alignment check
+    narrowed on a third (ADR-0020); M1–M5 re-run with both
+  - open: interactions between dials are not measured; a fourth decision from M5 needs another unused seed set
+- [x] **M6** L3: NGSIM Lankershim Blvd (ADR-0004, ADR-0019)
+  - done: driver assumptions checked against real trajectories; M4 timing inference tried on real data (fails a
+    split-half check); advisory run on a SUMO corridor built from the data (negative result)
+  - open: the LADOT timing reports (US DOT Research Data Exchange, registration needed) would let the inferred
+    timing be scored and the corridor rebuilt on the real per-cycle plan; the planner's braking rate (3.0 vs
+    1.5 m/s² observed) is untested as a change

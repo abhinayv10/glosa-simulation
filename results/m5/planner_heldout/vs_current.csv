@@ -1,0 +1,9 @@
+scenario,a,b,metric,n,mean_a,mean_b,delta,delta_lo,delta_hi,seeds,delta_seed_lo,delta_seed_hi
+fixed,replan=4,horizon=3,stops,510,0.2804,0.2765,0.0039,0.0,0.0098,10,-0.0049,0.0128
+fixed,replan=4,horizon=3,travel_time,510,351.4431,349.1725,2.2706,1.645,2.9785,10,1.4917,3.0495
+fixed,replan=4,horizon=3,fuel_g,510,214.1832,215.507,-1.3238,-1.5735,-1.05,10,-1.6714,-0.9762
+fixed,replan=4,horizon=3,broken_promises,510,0.0,0.0,0.0,0.0,0.0,10,0.0,0.0
+actuated,replan=4,horizon=3,stops,510,0.1294,0.1824,-0.0529,-0.0784,-0.0314,10,-0.0705,-0.0354
+actuated,replan=4,horizon=3,travel_time,510,324.4147,324.1108,0.3039,0.0235,0.5882,10,-0.0296,0.6374
+actuated,replan=4,horizon=3,fuel_g,510,203.774,203.6152,0.1588,-0.0391,0.339,10,0.0383,0.2793
+actuated,replan=4,horizon=3,broken_promises,510,0.0,0.0,0.0,0.0,0.0,10,0.0,0.0

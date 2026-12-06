@@ -1,0 +1,55 @@
+{
+  "script": "scripts/m5_alignment.py",
+  "command": [
+    "m5_alignment.py"
+  ],
+  "date_utc": "2026-12-05T19:06:27+00:00",
+  "git_commit": "80c8e29b90537e0519b6e8f2e5bb0e9168b3eec2",
+  "git_branch": "fix/f8-replan-planner",
+  "git_uncommitted_changes": true,
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "history": 101,
+    "development": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "config": {
+    "reference": {
+      "planner": "replan",
+      "horizon": 4,
+      "p_required": 0.85,
+      "compliance": 1.0,
+      "driver": "perfect",
+      "demand": 1.0,
+      "live_state": false
+    },
+    "rule": {
+      "candidate": "next",
+      "current": "horizon",
+      "max_stop_increase": 0.02,
+      "max_travel_increase_pct": 1.0,
+      "max_fuel_increase_pct": 1.0,
+      "max_broken_promise_increase": 0.01
+    },
+    "cells": 60,
+    "cells_simulated_this_run": 0,
+    "workers": 6
+  }
+}

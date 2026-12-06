@@ -1,0 +1,387 @@
+{
+  "data": {
+    "source": "NGSIM Vehicle Trajectories and Supporting Data (US DOT FHWA)",
+    "doi": "10.21949/1504477",
+    "licence": "CC BY-SA 3.0",
+    "rows": 1607319,
+    "sha256": "4bca0c5ba6cdc357f9c571da768a4a39dd1374dfa21f875a97dab8d49eb5bc51",
+    "trips": 2442,
+    "period_local": "2005-06-16 08:28:00 to 09:02:27 (two 15-minute files)",
+    "conditions": "described by the data provider as primarily congested"
+  },
+  "stop_lines_m": {
+    "I1_NB": 4.45,
+    "I1_SB": 27.73,
+    "I2_NB": 105.17,
+    "I2_SB": 146.46,
+    "I3_NB": 313.27,
+    "I3_SB": 339.25,
+    "I4_NB": 452.01,
+    "I4_SB": 483.44
+  },
+  "crossings": [
+    {
+      "k": 1,
+      "direction": 2,
+      "n": 44,
+      "stopped_share": 0.364
+    },
+    {
+      "k": 1,
+      "direction": 4,
+      "n": 759,
+      "stopped_share": 0.237
+    },
+    {
+      "k": 2,
+      "direction": 2,
+      "n": 809,
+      "stopped_share": 0.635
+    },
+    {
+      "k": 2,
+      "direction": 4,
+      "n": 1135,
+      "stopped_share": 0.469
+    },
+    {
+      "k": 3,
+      "direction": 2,
+      "n": 735,
+      "stopped_share": 0.14
+    },
+    {
+      "k": 3,
+      "direction": 4,
+      "n": 1202,
+      "stopped_share": 0.057
+    },
+    {
+      "k": 4,
+      "direction": 2,
+      "n": 708,
+      "stopped_share": 0.26
+    },
+    {
+      "k": 4,
+      "direction": 4,
+      "n": 1146,
+      "stopped_share": 0.101
+    }
+  ],
+  "queue_discharge": {
+    "sequences": 336,
+    "saturation_headway_s": {
+      "n": 349,
+      "median": 1.91,
+      "ci95_median": [
+        1.85,
+        1.99
+      ],
+      "p25": 1.59,
+      "p75": 2.32,
+      "mean": 2.044
+    },
+    "saturation_flow_vphpl": 1761.0,
+    "start_delay_s_positions_2plus": {
+      "n": 842,
+      "median": 1.0,
+      "ci95_median": [
+        1.0,
+        1.1
+      ],
+      "p25": 0.5,
+      "p75": 1.6
+    },
+    "note": "headway between successive stop-line crossings of queued vehicles in one lane; position 5 onward is stable discharge (HCM). Start delay: how long after its leader began to move a queued vehicle began to move."
+  },
+  "launch_from_standstill": {
+    "definition": "queue heads, mean acceleration while smoothed speed rises 1.0 -> 8.0 m/s, uninterrupted launches only",
+    "candidates": 350,
+    "clean": 320,
+    "mean_accel_mps2": {
+      "n": 320,
+      "median": 1.94,
+      "ci95_median": [
+        1.892,
+        2.029
+      ],
+      "p25": 1.63,
+      "p75": 2.41
+    },
+    "peak_accel_mps2": {
+      "n": 320,
+      "median": 3.08,
+      "ci95_median": [
+        2.98,
+        3.164
+      ],
+      "p25": 2.67,
+      "p75": 3.56
+    },
+    "model": {
+      "planner_and_test_car_accel": 2.0,
+      "sumo_background_accel": 2.6
+    }
+  },
+  "braking_to_stop": {
+    "definition": "queue heads, mean deceleration while smoothed speed falls 8.0 -> 1.0 m/s before the stop, uninterrupted only",
+    "candidates": 340,
+    "clean": 333,
+    "mean_decel_mps2": {
+      "n": 333,
+      "median": 1.52,
+      "ci95_median": [
+        1.458,
+        1.591
+      ],
+      "p25": 1.21,
+      "p75": 1.94
+    },
+    "peak_decel_mps2": {
+      "n": 333,
+      "median": 2.44,
+      "ci95_median": [
+        2.336,
+        2.519
+      ],
+      "p25": 2.04,
+      "p75": 3.04
+    },
+    "model": {
+      "planner_and_test_car_decel": 3.0,
+      "sumo_background_decel": 4.5
+    }
+  },
+  "free_cruising": {
+    "definition": "main-road through, mid-block, time headway > 4.0 s or no leader, |acceleration| < 0.3 m/s^2 for >= 3.0 s",
+    "episodes": 43,
+    "drivers": 42,
+    "speed_kmh": {
+      "n": 43,
+      "median": 33.0,
+      "ci95_median": [
+        27.353,
+        36.662
+      ],
+      "p25": 24.7,
+      "p75": 39.0
+    },
+    "speed_p85_kmh": 41.0,
+    "driver_offset_sd_kmh": 6.09,
+    "model": {
+      "realistic_driver_bias_sd_kmh": 2.0,
+      "sumo_background_speed_dev": 0.1
+    },
+    "caveat": "few vehicles cruise freely in this congested half hour and blocks are 80-200 m long, so these speeds are mostly reached on the way between queues, not chosen cruise speeds"
+  },
+  "corridor_trips": {
+    "definition": "through trips that crossed every observed stop line of their direction (NB: I2-I4, I1 is at the NB entry; SB: I4-I1); stops counted with the simulation's rule",
+    "NB": {
+      "n": 495,
+      "travel_time_s": {
+        "n": 495,
+        "median": 31.4,
+        "ci95_median": [
+          27.939,
+          39.86
+        ],
+        "p25": 23.8,
+        "p75": 61.3
+      },
+      "stops_mean": 1.457,
+      "zero_stop_share": 0.067
+    },
+    "SB": {
+      "n": 662,
+      "travel_time_s": {
+        "n": 662,
+        "median": 49.5,
+        "ci95_median": [
+          46.705,
+          53.79
+        ],
+        "p25": 34.9,
+        "p75": 73.7
+      },
+      "stops_mean": 0.736,
+      "zero_stop_share": 0.381
+    }
+  },
+  "inferred_signal_timing": {
+    "method": "M4 probe inference (ADR-0015) on all main-road crossings and cross-street entries",
+    "cycle_s": 100.14,
+    "cycle_score_best": 0.208,
+    "cycle_score_median_over_40_150s": 0.066,
+    "signals": [
+      {
+        "signal": "I1",
+        "green_start_phase_s": 32.86,
+        "green_end_phase_s": 20.87,
+        "main_green_s": 88.15,
+        "green_end_from": "main",
+        "n_main_samples": 999,
+        "n_cross_samples": 0
+      },
+      {
+        "signal": "I2",
+        "green_start_phase_s": 53.64,
+        "green_end_phase_s": 1.4,
+        "main_green_s": 47.9,
+        "green_end_from": "cross",
+        "n_main_samples": 2417,
+        "n_cross_samples": 197
+      },
+      {
+        "signal": "I3",
+        "green_start_phase_s": 43.28,
+        "green_end_phase_s": 75.72,
+        "main_green_s": 32.44,
+        "green_end_from": "cross",
+        "n_main_samples": 2015,
+        "n_cross_samples": 23
+      },
+      {
+        "signal": "I4",
+        "green_start_phase_s": 32.88,
+        "green_end_phase_s": 99.8,
+        "main_green_s": 66.92,
+        "green_end_from": "cross",
+        "n_main_samples": 2004,
+        "n_cross_samples": 25
+      }
+    ],
+    "consistency": {
+      "cycle_first_s": 99.48,
+      "cycle_second_s": 100.95,
+      "t_split_s": 1019.8,
+      "signals": {
+        "I1": {
+          "n_test": 552,
+          "predicted_red_share": 0.108,
+          "test_samples_in_predicted_red": 0.027,
+          "green_end_from": "main",
+          "n_cross_train": 0
+        },
+        "I2": {
+          "n_test": 1425,
+          "predicted_red_share": 0.546,
+          "test_samples_in_predicted_red": 0.337,
+          "green_end_from": "cross",
+          "n_cross_train": 90
+        },
+        "I3": {
+          "n_test": 1066,
+          "predicted_red_share": 0.667,
+          "test_samples_in_predicted_red": 0.736,
+          "green_end_from": "cross",
+          "n_cross_train": 14
+        },
+        "I4": {
+          "n_test": 1082,
+          "predicted_red_share": 0.037,
+          "test_samples_in_predicted_red": 0.012,
+          "green_end_from": "main",
+          "n_cross_train": 0
+        }
+      }
+    },
+    "ground_truth": "not available: the LADOT timing sheets and cycle-by-cycle split reports are on the US DOT Research Data Exchange, which needs a registered account"
+  },
+  "scenario_inputs": {
+    "cycle_s": 100.0,
+    "signals_sb": [
+      {
+        "signal": "I1",
+        "stop_line_y_m": 27.73,
+        "green_start_phase_s": 33.98,
+        "main_green_s": 87.89,
+        "green_end_from": "main",
+        "n_main": 939,
+        "n_cross": 0
+      },
+      {
+        "signal": "I2",
+        "stop_line_y_m": 146.46,
+        "green_start_phase_s": 43.2,
+        "main_green_s": 60.3,
+        "green_end_from": "cross",
+        "n_main": 1319,
+        "n_cross": 197
+      },
+      {
+        "signal": "I3",
+        "stop_line_y_m": 339.25,
+        "green_start_phase_s": 44.9,
+        "main_green_s": 91.47,
+        "green_end_from": "main",
+        "n_main": 1220,
+        "n_cross": 0
+      },
+      {
+        "signal": "I4",
+        "stop_line_y_m": 483.44,
+        "green_start_phase_s": 33.58,
+        "main_green_s": 84.47,
+        "green_end_from": "main",
+        "n_main": 1210,
+        "n_cross": 0
+      }
+    ],
+    "consistency_sb": {
+      "cycle_first_s": 99.73,
+      "cycle_second_s": 101.07,
+      "t_split_s": 1019.8,
+      "signals": {
+        "I1": {
+          "n_test": 499,
+          "predicted_red_share": 0.117,
+          "test_samples_in_predicted_red": 0.23,
+          "green_end_from": "main",
+          "n_cross_train": 0
+        },
+        "I2": {
+          "n_test": 823,
+          "predicted_red_share": 0.539,
+          "test_samples_in_predicted_red": 0.203,
+          "green_end_from": "cross",
+          "n_cross_train": 90
+        },
+        "I3": {
+          "n_test": 626,
+          "predicted_red_share": 0.67,
+          "test_samples_in_predicted_red": 0.768,
+          "green_end_from": "cross",
+          "n_cross_train": 14
+        },
+        "I4": {
+          "n_test": 612,
+          "predicted_red_share": 0.143,
+          "test_samples_in_predicted_red": 0.028,
+          "green_end_from": "main",
+          "n_cross_train": 0
+        }
+      }
+    },
+    "north_end_m": 505.8,
+    "main_lanes": 3,
+    "flow_sb_vph": 1916,
+    "flow_nb_vph": 1104,
+    "cross_each_vph": 172,
+    "speed_limit_kmh": 56,
+    "notes": {
+      "flows": "through vehicles per hour across the first fully observed stop line: SB at I4, NB at I2",
+      "cross_each_vph": "cross-street entries at I2 (the only cross street well in view), per direction; applied to all four signals",
+      "speed_limit_kmh": "assumed (35 mph); the posted limit is not in the dataset",
+      "main_lanes": "SB through lanes used by at least 5% of mid-block through samples",
+      "signals_sb": "M4 inference on SB crossings; green end from cross-street entries only with >= 50 of them, else from the last SB green sample. One plan for the whole half hour, which the split-half check says the real signals did not follow"
+    }
+  },
+  "speed_distribution_kmh": {
+    "p50": 36.0,
+    "p95": 57.2
+  },
+  "not_measurable_here": {
+    "startup_lost_s": "model 1.0 s from green onset to the first queued vehicle moving; needs the signal timing (green onset), which the download lacks"
+  }
+}
