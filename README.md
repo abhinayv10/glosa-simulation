@@ -4,7 +4,9 @@ GLOSA (Green Light Optimal Speed Advisory) tells a driver which speed to hold so
 arrival. This project builds the advice (robust speed *bands*, a planner that re-plans, signal forecasts, a queue
 model, signal-aware route choice), tunes and tests it in SUMO simulation, then tests it on real traffic: 662
 recorded trips on Lankershim Blvd, Los Angeles (NGSIM), with the signal timing the city recorded that morning.
-**In simulation the advice removes most stops. In the real traffic it adds stops.** *(Formerly GreenWave.)*
+**In simulation the advice removes most stops. In the real traffic it adds stops.** A corrected planner,
+tested once on real trips held back for it, removes that harm but does not beat driving without advice.
+*(Formerly GreenWave.)*
 
 ![The advice's effect on stops in every setting it was tested: about -85% to -91% in synthetic simulation, about -5% (interval includes zero) on a simulated copy of Lankershim, +12% to +18% in the real Lankershim traffic](docs/images/summary-effects.png)
 
@@ -27,9 +29,17 @@ ratio.*
   reconstructed from the vehicles instead, +12.4% to +13.2% stops. Advice from a fixed plan inferred from the data is
   worse again (+0.158 stops with the recorded timing). The reading rule and a realism gate were written before
   the test run.
-- **Likely why (an explanation, not a test, ADR-0021):** real traffic comes in dense platoons on short blocks
-  (119-193 m), so the car's arrival is set by the cars ahead; the planner's safety margins make it give up greens
-  a driver behind the platoon still makes; and the signals vary from cycle to cycle.
+- **Why, and the fix, tested on fresh data (M8, ADR-0023):** the planner was too cautious (safety margins, waiting
+  for queues to clear, steering towards stops it had planned) and ignored the line of cars ahead. Diagnosed on
+  southbound development trips, then pre-registered and tested once on 264 **northbound** trips that had never
+  been replayed: the corrected planner makes **0.226 fewer stops per trip (-21%)**, 8.2 s less and 1.4 g less
+  fuel than the original (all intervals exclude zero). The original planner's failure replicates northbound
+  (+27% stops). But against no advice the corrected planner shows **no clear effect on stops** (+0.008) and
+  +0.7 s: it stops doing harm, and does not help.
+- **When GLOSA can help:** speed advice can only avoid a stop where the car is first in line at a red. Of the
+  unadvised car's stops, 28% are like that on the southbound development trips and 37% on the northbound test
+  trips; the rest are in queues behind other cars, where speed advice cannot help. This is a likely reason the
+  simulated gains do not carry over to this road at rush hour, not a tested one.
 - **Real drivers differ from the model in one big way:** they launch as assumed (1.94 against 2.0 m/s²) but brake
   half as hard (1.52 against 3.0 m/s²).
 - **Every number here is re-runnable.** Each comes from a script in `scripts/` that writes `results/` with a
@@ -451,6 +461,8 @@ the ones that produced the saved results.
 .\.venv\Scripts\python.exe scripts\m7_calibrate.py      # M7: reconstruction check + car-following fit, first file only, ~12 min
 .\.venv\Scripts\python.exe scripts\m7_replay.py         # M7: ghost-car replay of every SB trip, ~5 min
 .\.venv\Scripts\python.exe scripts\m7_recorded.py       # M7 part 2: the same with recorded signal timing, ~8 min
+.\.venv\Scripts\python.exe scripts\m8_diagnose.py       # M8: planner variants, southbound development half only, ~1 min
+.\.venv\Scripts\python.exe scripts\m8_northbound.py     # M8: the pre-registered northbound test (ADR-0023), ~5 min
 ```
 The data is not in this repository (`data/` is git-ignored): the download script fetches it from the US DOT open
 data portal (data.transportation.gov, view 8ect-6jqj) and records its SHA-256. Only aggregates are committed.
@@ -548,3 +560,6 @@ coloured by its speed.
     advice adds stops, travel time and fuel (negative result confirmed)
   - open: a less cautious planner (margins, queue wait, car-following-aware arrivals) needs a new rule and unused
     data
+- [x] **M8** Diagnosis and a pre-registered northbound test of the corrected planner (ADR-0023)
+  - done: ten planner variants compared on southbound development trips; one chosen and tested once on the
+    unused northbound trips (signals I2-I4): it removes the harm of the M7 planner but does not beat no advice

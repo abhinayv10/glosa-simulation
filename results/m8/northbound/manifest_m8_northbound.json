@@ -1,0 +1,134 @@
+{
+  "script": "scripts/m8_northbound.py",
+  "command": [
+    "m8_northbound.py",
+    "--workers",
+    "4"
+  ],
+  "date_utc": "2026-12-10T12:16:15+00:00",
+  "git_commit": "9ca2078182d5766195b69a9fe9c41abcc3fe999f",
+  "git_branch": "master",
+  "git_uncommitted_changes": true,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "packages": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "sumolib": "1.28.0",
+    "traci": "1.28.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.3",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  },
+  "seeds": {
+    "bootstrap": 0
+  },
+  "config": {
+    "zip_sha256": "d615aae87efe0b845e46254da34ebe07bfa1f4ebc93206730230a7a6fca7240c",
+    "controllers_nb": {
+      "I2": [
+        "088",
+        2
+      ],
+      "I3": [
+        "089",
+        6
+      ],
+      "I4": [
+        "090",
+        6
+      ]
+    },
+    "shift_window_s": 20.0,
+    "fits": {
+      "I2": {
+        "shift_s": -29.5,
+        "anchor": "end"
+      },
+      "I3": {
+        "shift_s": -17.0,
+        "anchor": "end"
+      },
+      "I4": {
+        "shift_s": -26.5,
+        "anchor": "end"
+      }
+    },
+    "calibration_grid": {
+      "v0_kmh": [
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0
+      ],
+      "a": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "b": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "T": [
+        0.8,
+        1.2,
+        1.6
+      ]
+    },
+    "idm": {
+      "v0_kmh": 60.0,
+      "a": 2.0,
+      "b": 2.0,
+      "T": 0.8,
+      "s0": 2.0
+    },
+    "split_s": 1019.8,
+    "realism_gate": {
+      "max_travel_mae_pct": 20.0,
+      "max_stop_diff": 0.15,
+      "max_fuel_diff_pct": 10.0
+    },
+    "conditions": {
+      "none": null,
+      "m7": {
+        "margin_start_s": 1.0,
+        "margin_end_s": 2.0,
+        "queue": true,
+        "no_planned_stop": false,
+        "platoon_gap_s": null
+      },
+      "m8": {
+        "margin_start_s": 0.0,
+        "margin_end_s": 0.0,
+        "queue": false,
+        "no_planned_stop": true,
+        "platoon_gap_s": 4.0
+      }
+    },
+    "comparisons": {
+      "Q1_m8_vs_m7": [
+        "m8",
+        "m7"
+      ],
+      "Q2_m8_vs_none": [
+        "m8",
+        "none"
+      ],
+      "Q3_m7_vs_none": [
+        "m7",
+        "none"
+      ]
+    },
+    "clearance_s": {
+      "I2": 14.338000000000738,
+      "I3": 5.150000000000773,
+      "I4": 8.208000000000723
+    },
+    "workers": 4
+  }
+}

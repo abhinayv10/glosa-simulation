@@ -19,6 +19,9 @@ from ..ngsim import Interval
 
 # Trajectory intersection -> (ATSAC controller, southbound through phase); ADR-0022
 CONTROLLERS = {"I1": ("087", 2), "I2": ("088", 6), "I3": ("089", 2), "I4": ("090", 2)}
+# Northbound through phase (ADR-0023): the opposite of the SB phase in the NEMA ring (2 <-> 6), as ADR-0022 read
+# at 088 (phase 2 serves northbound). I1 is left out: its NB stop line is at the edge of the camera view.
+CONTROLLERS_NB = {"I2": ("088", 2), "I3": ("089", 6), "I4": ("090", 6)}
 T0_LOCAL_S = 8 * 3600 + 28 * 60 + 0.2   # trajectory t = 0 on the local clock (epoch 1118935680200 ms, PDT)
 ANCHORS = ("end", "start")
 SHIFT_GRID = np.arange(-150.0, 150.01, 0.5)
@@ -127,10 +130,10 @@ def fit_shift(cycles: pd.DataFrame, phase: int, t_cross: np.ndarray, t_wait: np.
 
 
 def recorded_timeline(cycles: dict[str, pd.DataFrame], fits: dict[str, dict], t_from: float,
-                      t_to: float) -> dict[str, list[Interval]]:
-    """Red intervals per signal from the RSM cycles and the fitted shifts."""
+                      t_to: float, controllers: dict | None = None) -> dict[str, list[Interval]]:
+    """Red intervals per signal from the RSM cycles and the fitted shifts (SB `CONTROLLERS` unless given)."""
     out = {}
-    for sid, (_, phase) in CONTROLLERS.items():
+    for sid, (_, phase) in (CONTROLLERS if controllers is None else controllers).items():
         gs, ge = greens(cycles[sid], phase, fits[sid]["shift"], fits[sid]["anchor"])
         out[sid] = reds(gs, ge, t_from, t_to)
     return out

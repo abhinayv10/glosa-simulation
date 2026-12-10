@@ -1,0 +1,36 @@
+{
+  "dev": {
+    "n": 231,
+    "travel_time_real_median": 26.21204701694967,
+    "travel_time_ghost_median": 26.036570556040147,
+    "travel_time_mae_s": 6.9752286081663675,
+    "stops_real": 0.6060606060606061,
+    "stops_ghost": 0.6017316017316018,
+    "fuel_real_g": 37.82055423450496,
+    "fuel_ghost_g": 34.628063084968616,
+    "travel_time_mae_pct": 26.61077405994247,
+    "stop_diff": -0.0043290043290042934,
+    "fuel_diff_pct": -8.441153796270198,
+    "passes": false
+  },
+  "test": {
+    "n": 264,
+    "travel_time_real_median": 51.635212929290674,
+    "travel_time_ghost_median": 49.96199002297237,
+    "travel_time_mae_s": 6.943878482925479,
+    "stops_real": 0.9545454545454546,
+    "stops_ghost": 0.8446969696969697,
+    "fuel_real_g": 41.17840226761714,
+    "fuel_ghost_g": 37.7806411651557,
+    "travel_time_mae_pct": 13.447951676764527,
+    "stop_diff": -0.10984848484848486,
+    "fuel_diff_pct": -8.251318446936079,
+    "passes": true
+  },
+  "gate": {
+    "max_travel_mae_pct": 20.0,
+    "max_stop_diff": 0.15,
+    "max_fuel_diff_pct": 10.0
+  },
+  "test_passes": true
+}
