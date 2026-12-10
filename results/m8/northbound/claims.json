@@ -1,0 +1,22 @@
+{
+  "claims": {
+    "Q1_m8_vs_m7": {
+      "stops": "lower",
+      "travel_time": "lower",
+      "fuel_g": "lower"
+    },
+    "Q2_m8_vs_none": {
+      "stops": "no clear effect",
+      "travel_time": "higher",
+      "fuel_g": "no clear effect"
+    },
+    "Q3_m7_vs_none": {
+      "stops": "higher",
+      "travel_time": "higher",
+      "fuel_g": "higher"
+    }
+  },
+  "realism_gate_passed_on_test": true,
+  "reading": "claims about real traffic",
+  "dropped_runs": 3
+}

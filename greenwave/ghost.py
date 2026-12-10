@@ -125,9 +125,12 @@ def lateral_path(trip_frames: pd.DataFrame):
 
 
 def simulate(trip_frames: pd.DataFrame, traffic: Traffic, signals, stop_lines: list[tuple[str, float]],
-             idm: IDM, y_end: float, controller=None, y_north: float = 0.0) -> GhostRun:
+             idm: IDM, y_end: float, controller=None, y_north: float = 0.0,
+             platoon_gap_s: float | None = None) -> GhostRun:
     """Replay one real trip (its frames, SB) with a ghost. `stop_lines` are (signal_id, y) in travel order.
-    `controller`: an AdvisoryController in corridor coordinates x = y_north - y, or None (no advice)."""
+    `controller`: an AdvisoryController in corridor coordinates x = y_north - y, or None (no advice).
+    `platoon_gap_s`: if set, advice is not followed while the ghost is in a platoon (time gap to its leader
+    below this); it then drives as without advice (ADR-0023)."""
     g = trip_frames.sort_values("t")
     trip = int(g.trip.iloc[0])
     path = lateral_path(g)
@@ -140,10 +143,12 @@ def simulate(trip_frames: pd.DataFrame, traffic: Traffic, signals, stop_lines: l
     red_passes: list[tuple[str, float]] = []
     complete = False
     while frame <= traffic.last_frame:
+        lead, overlap = traffic.leader(frame, y, path(y), trip)
         if controller is not None and t >= next_advice - 1e-9:
             v_des = min(idm.v0, controller.tick(t, y_north - y, v))
             next_advice += ADVICE_DT
-        lead, overlap = traffic.leader(frame, y, path(y), trip)
+            if platoon_gap_s is not None and lead is not None and lead[0] < platoon_gap_s * max(v, 1.0):
+                v_des = idm.v0
         overlaps += overlap
         acc = idm.accel(v, v_des, *lead) if lead is not None else idm.accel(v, v_des, None, 0.0)
         ahead = [(sid, yl) for sid, yl in stop_lines if yl < y]
@@ -304,19 +309,37 @@ class Replay:
         return self.stop_lines[-1][1]
 
 
-def build_replay(df: pd.DataFrame) -> Replay:
+def mirror_nb(df: pd.DataFrame) -> pd.DataFrame:
+    """NB rows with y negated, so a NB trip runs towards smaller y like a SB one and the replay code (written for
+    SB, ADR-0021) applies unchanged (ADR-0023). Fronts stay fronts: a NB rear at y - length becomes -y + length,
+    i.e. y' + length, as for SB. Lateral x and speeds signed along travel (vs) are unchanged."""
+    from . import ngsim as N
+    out = df[df.direction == N.NB].copy()
+    out["y"] = -out["y"]
+    return out
+
+
+def build_replay(df: pd.DataFrame, direction: int | None = None) -> Replay:
+    """Everything one Lankershim replay needs. direction: SB (default; ADR-0021) or NB (ADR-0023: signals I2-I4,
+    the NB stop line at I1 is at the edge of the camera view; trajectories mirrored by `mirror_nb`)."""
     from . import ngsim as N
     from .energy import ICE
+    direction = N.SB if direction is None else direction
     lines = N.stop_lines(df)
     cr = N.crossings(df, lines)
-    sb_lines = {k: v for k, v in lines.items() if k[1] == N.SB}
+    dir_lines = {k: v for k, v in lines.items() if k[1] == direction and k != (1, N.NB)}
     ct = N.corridor_trips(df, {k: v for k, v in lines.items() if k != (1, N.NB)}, cr)
-    sb = ct[ct.direction == N.SB].trip.to_numpy()
-    sub = df[df.trip.isin(sb) & (df.direction == N.SB)]
+    ids = ct[ct.direction == direction].trip.to_numpy()
+    view = df[df.direction == N.SB] if direction == N.SB else mirror_nb(df)
+    sgn = 1.0 if direction == N.SB else -1.0
+    sub = view[view.trip.isin(ids)]
     frames = {int(k): g.sort_values("t") for k, g in sub.groupby("trip")}
-    stop_lines = [(N.signal_id(k), y) for (k, _), y in sorted(sb_lines.items(), key=lambda kv: -kv[1])]
-    timeline = N.reconstruct_timeline(df, cr, lines)
-    cycle, plan = N.inferred_plan(df, cr, SPLIT_S)
+    stop_lines = sorted([(N.signal_id(k), sgn * y) for (k, _), y in dir_lines.items()], key=lambda sl: -sl[1])
+    sids = {sid for sid, _ in stop_lines}
+    timeline = {sid: iv for sid, iv in N.reconstruct_timeline(df, cr, lines, direction).items() if sid in sids}
+    cycle, plan = N.inferred_plan(df, cr, SPLIT_S)    # SB evidence; its cycle also clusters NB trips
+    if direction != N.SB:
+        plan = {}                             # no inferred-plan advice for NB (ADR-0023: recorded timing only)
     y_from, y_to = stop_lines[0][1], stop_lines[-1][1]
     trips, real = [], []
     for trip, g in frames.items():
@@ -328,9 +351,10 @@ def build_replay(df: pd.DataFrame) -> Replay:
         stops = stretch_metrics(t, -y, g.v.to_numpy(), -y_from, -y_to)      # raw speed, as in ADR-0019
         if m is not None and stops is not None:
             real.append(dict(trip=trip, travel_time=m["travel_time"], stops=stops["stops"], fuel_g=m["fuel_g"]))
-    return Replay(Traffic(df, N.SB), frames, stop_lines, float(df[df.direction.isin(N.MAIN_DIRS)].y.max()), timeline,
+    y_north = float(df[df.direction.isin(N.MAIN_DIRS)].y.max()) if direction == N.SB else float(view.y.max())
+    return Replay(Traffic(view, direction), frames, stop_lines, y_north, timeline,
                   pd.DataFrame(trips).set_index("trip"), pd.DataFrame(real).set_index("trip"),
-                  N.queue_clearance(cr, timeline, SPLIT_S), cycle, plan)
+                  N.queue_clearance(cr, timeline, SPLIT_S, direction), cycle, plan)
 
 
 def public_runs(runs: pd.DataFrame) -> pd.DataFrame:
@@ -343,8 +367,45 @@ def public_runs(runs: pd.DataFrame) -> pd.DataFrame:
     return out.sort_values(["trip", "unknown_as", "advice"], kind="stable").reset_index(drop=True)
 
 
-def run_trip(rp: Replay, trip: int, idm: IDM, unknown_as: str, advice: str | None) -> dict | None:
-    """One ghost run. advice: None (unadvised) | "oracle" | "plan" (see FORECASTERS)."""
+@dataclass(frozen=True)
+class Variant:
+    """Planner settings for the M8 diagnosis (ADR-0023). The default is the M7 reference planner."""
+    margin_start_s: float = 1.0      # BandConfig margins (ADR-0006)
+    margin_end_s: float = 2.0
+    queue: bool = True               # wait for the learned queue clearance (ADR-0010)
+    no_planned_stop: bool = False    # give no advice while the plan in force has the next signal red: the car
+                                     # then drives as it would without advice (it may still stop for a real red)
+    platoon_gap_s: float | None = None   # ignore advice while the time gap to the car ahead is below this
+                                     # (gap / max(speed, 1 m/s)): in a platoon, follow the platoon
+
+
+M7_PLANNER = Variant()
+
+
+class NoPlannedStop:
+    """Wraps an AdvisoryController: passes its advice through only while the plan in force has the next signal
+    planned green. If the plan expects a stop at the next signal, the driver gets no advice (infinite speed, so
+    the ghost's own free speed applies) instead of being slowed towards that stop."""
+
+    def __init__(self, ctl):
+        self.ctl = ctl
+
+    @property
+    def log(self):
+        return self.ctl.log
+
+    def tick(self, t: float, x: float, v: float) -> float:
+        target = self.ctl.tick(t, x, v)
+        nxt = self.ctl.first_ahead
+        if nxt is not None and self.ctl.expected.get(nxt) is False:
+            return float("inf")
+        return target
+
+
+def run_trip(rp: Replay, trip: int, idm: IDM, unknown_as: str, advice: str | None,
+             variant: Variant = M7_PLANNER) -> dict | None:
+    """One ghost run. advice: None (unadvised) | "oracle" | "plan" (see FORECASTERS). `variant`: planner
+    settings (M7_PLANNER, the reference, unless stated)."""
     from .advisory import AdvisoryController
     from .energy import ICE
     from .optimizer.band import BandConfig
@@ -364,14 +425,85 @@ def run_trip(rp: Replay, trip: int, idm: IDM, unknown_as: str, advice: str | Non
         else:
             raise ValueError(f"unknown advice source {advice!r}")
         ctl = AdvisoryController([(sid, rp.y_north - y) for sid, y in rp.stop_lines], fc,
-                                 BandConfig.for_limit(idm.v0), VehicleParams(accel=idm.a, decel=idm.b),
-                                 PROFILES["balanced"], QueueModel(dict(rp.clearance)))
+                                 BandConfig.for_limit(idm.v0, margin_start_s=variant.margin_start_s,
+                                                      margin_end_s=variant.margin_end_s),
+                                 VehicleParams(accel=idm.a, decel=idm.b), PROFILES["balanced"],
+                                 QueueModel(dict(rp.clearance)) if variant.queue else QueueModel.none())
+        if variant.no_planned_stop:
+            ctl = NoPlannedStop(ctl)
     r = simulate(rp.frames[trip], rp.traffic, signals, rp.stop_lines, idm, y_end=rp.y_to - 12.0, controller=ctl,
-                 y_north=rp.y_north)
+                 y_north=rp.y_north, platoon_gap_s=variant.platoon_gap_s)
     m = trip_metrics(r.t, r.y, r.v, r.a, rp.y_from, rp.y_to, ICE)
     if m is None or not r.complete:
         return None
     late = [s for _, s in r.red_passes if not (s <= YELLOW_S)]
-    return dict(trip=trip, unknown_as=unknown_as, advice=advice or "none", **m,
+    head, queue = stop_positions(r, rp.stop_lines)
+    return dict(trip=trip, unknown_as=unknown_as, advice=advice or "none", **m, stops_first_in_line=head,
+                stops_in_queue=queue,
                 red_passes=len(r.red_passes), red_passes_after_yellow=len(late), overlaps=r.overlaps,
                 plans=0 if ctl is None else sum(1 for a in ctl.log if a.reason != "past last signal"))
+
+
+# ------------------------------------------------------------------ M8 (ADR-0023): planner variants compared
+
+M8_PLANNER = Variant(margin_start_s=0.0, margin_end_s=0.0, queue=False, no_planned_stop=True, platoon_gap_s=4.0)
+
+
+def paired_effects(runs: pd.DataFrame, a: str, b: str, metrics: tuple[str, ...] = EFFECT_METRICS) -> pd.DataFrame:
+    """Condition `a` minus condition `b` on the same trip (column `condition`), per half: mean, and 95% intervals
+    by trip bootstrap and by signal-cycle bootstrap (as `effects`, which compares every advice source with no
+    advice)."""
+    from .evaluation import bootstrap_ci
+    rows = []
+    for half, g in runs.groupby("half"):
+        ja = g[g.condition == a].set_index("trip")
+        jb = g[g.condition == b].set_index("trip")
+        j = ja[list(metrics)].join(jb[list(metrics) + ["cycle"]].add_suffix("_b"), how="inner")
+        for m in metrics:
+            d = (j[m] - j[f"{m}_b"]).to_numpy(float)
+            lo, hi = bootstrap_ci(d)
+            clo, chi = cluster_ci(d, j["cycle_b"].to_numpy())
+            base = j[f"{m}_b"].mean()
+            rows.append(dict(half=half, a=a, b=b, metric=m, n=len(j), cycles=j.cycle_b.nunique(), base=base,
+                             mean=j[m].mean(), delta=d.mean(), delta_lo=lo, delta_hi=hi, delta_cyc_lo=clo,
+                             delta_cyc_hi=chi, delta_pct=100 * d.mean() / base if base else np.nan))
+    return pd.DataFrame(rows)
+
+
+def read_claim(eff: pd.DataFrame, metric: str) -> str:
+    """The ADR-0021 reading of one comparison: "lower" if both 95% intervals (trip, cycle) lie below 0, "higher"
+    if both lie above, else "no clear effect"."""
+    r = eff[eff.metric == metric]
+    if len(r) != 1:
+        raise ValueError(f"expected one row for {metric}, got {len(r)}")
+    r = r.iloc[0]
+    if r.delta_hi < 0 and r.delta_cyc_hi < 0:
+        return "lower"
+    if r.delta_lo > 0 and r.delta_cyc_lo > 0:
+        return "higher"
+    return "no clear effect"
+
+
+def stop_positions(run: GhostRun, stop_lines: list[tuple[str, float]], before_m: float = 10.0,
+                   head_m: float = 8.0) -> tuple[int, int]:
+    """(first-in-line stops, stops in a queue) of one ghost run over the measured stretch. A stop is counted as in
+    `stretch_metrics` (below STOP_SPEED, then above RESUME_SPEED before the next); it is first-in-line if the
+    ghost stands within `head_m` of the next stop line (nobody between it and the line), else it is in a queue
+    behind other cars. Only first-in-line stops can be avoided by speed advice."""
+    from .sim.ego import RESUME_SPEED, STOP_SPEED
+    y_from, y_to = stop_lines[0][1], stop_lines[-1][1]
+    head = queue = 0
+    stopped = False
+    for y, v in zip(run.y, run.v):
+        if y > y_from + before_m or y < y_to:
+            continue
+        if not stopped and v < STOP_SPEED:
+            stopped = True
+            ahead = [yl for _, yl in stop_lines if yl < y + 0.01]
+            if ahead and y - ahead[0] < head_m:
+                head += 1
+            else:
+                queue += 1
+        elif stopped and v > RESUME_SPEED:
+            stopped = False
+    return head, queue
